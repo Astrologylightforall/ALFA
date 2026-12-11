@@ -1,0 +1,47 @@
+# Tracking and Google Ads setup
+
+Everything is driven by environment variables (see `.env.example`). With none set, the site works and tracking is simply off.
+
+## What fires, and where
+
+All events go through one helper, `trackEvent()` in `lib/tracking.ts`. It pushes to `window.dataLayer` and, when GTM is **not** used, also calls `gtag()`.
+
+| Event | Fires when | `location` parameter examples |
+|---|---|---|
+| `whatsapp_click` | any WhatsApp link | `hero`, `sticky_bar`, `floating_button`, `footer`, `service_<slug>`, `lp_hero`, `lp_header` |
+| `call_click` | any `tel:` link | `top_bar`, `hero`, `sticky_bar`, `footer`, `cta_banner`, `service_page` |
+| `email_click` | any `mailto:` link | `footer` |
+| `directions_click` | Get Directions | `location`, `lp_<slug>_location` |
+| `lead_form_submit` | lead form accepted by the server (just before redirect to `/thank-you`) | `hero_form`, `cta_banner_form`, `lp_<slug>`, `free_analysis_page`, `service_<slug>_form` |
+| `cta_click` | header "Book Free Consultation"; `thank_you_view` on the thank-you page | `header`, `mobile_menu` |
+
+WhatsApp messages carry a `(Source: <location>)` suffix so you can see where a chat came from.
+
+Click IDs and UTMs (`gclid`, `gbraid`, `wbraid`, `utm_source/medium/campaign/term/content`) are saved in localStorage and a cookie for 90 days on first visit and sent with every lead (visible in the lead email / webhook payload).
+
+## Option A: Google Tag Manager (recommended)
+
+1. Set `NEXT_PUBLIC_GTM_ID`.
+2. In GTM create a **Custom Event** trigger for each event name above (`whatsapp_click`, `call_click`, `lead_form_submit`).
+3. Create a **Google Ads Conversion Tracking** tag per trigger and a **Conversion Linker** tag (All Pages). Optionally a GA4 config tag with `GA4` event tags.
+4. Primary conversions in Google Ads: `whatsapp_click`, `lead_form_submit`, `call_click`. Mark `directions_click` and `email_click` as secondary.
+
+## Option B: gtag.js without GTM
+
+1. Set `NEXT_PUBLIC_GA4_ID` and/or `NEXT_PUBLIC_GADS_ID`.
+2. In Google Ads create conversion actions, copy each **conversion label**, and set `NEXT_PUBLIC_GADS_LABEL_LEAD`, `..._WHATSAPP`, `..._CALL`.
+3. The lead conversion fires once on `/thank-you`; WhatsApp and call conversions fire on click.
+
+Do not set a GTM ID and Ads labels together, or conversions will be double counted.
+
+## Testing with Tag Assistant
+
+1. Open https://tagassistant.google.com, click **Add domain**, enter the site URL (add `?gclid=test123` to test attribution).
+2. In the connected tab: click a WhatsApp button, a Call button and Get Directions; each should show the matching event in the left panel with its `location`.
+3. Submit the form with test data (name, a valid 10-digit mobile starting 6–9, consent ticked). You should see `lead_form_submit`, then the `/thank-you` page. Confirm the lead email arrives and contains the `gclid`.
+4. In Google Ads → Goals → Conversions, status becomes "Recording conversions" after the first real event (can take up to 24h).
+5. DevTools check without any tool: in the console run `dataLayer` and confirm the events above are present.
+
+## Consent
+
+Nothing loads if `localStorage["alfa-consent"] === "denied"`. No cookie banner is shipped; add one only if required for your audience and have it set that key.

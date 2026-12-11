@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Video, Mic, CalendarClock, PhoneOff, Shield, Copy, CheckCircle2, Lock } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { SweepHeading } from "@/components/ui/AnimatedText";
+const SweepHeading = ({ children, className = "", as: Tag = "h2" }: { children: React.ReactNode; className?: string; as?: "h1" | "h2" | "h3" }) => <Tag className={className}>{children}</Tag>;
 
 interface Appointment {
   id: string;

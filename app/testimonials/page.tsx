@@ -9,20 +9,13 @@ export default function TestimonialsPage() {
   const hasAny = TESTIMONIALS.length >= MIN_TESTIMONIALS;
   return (
     <>
-      <section className="px-4 py-16 text-center bg-primary-bg mt-[-6rem] pt-32">
-        <h1 className="font-display text-4xl md:text-5xl font-bold text-white">Client Reviews</h1>
+      <section className="border-b border-border-accent bg-primary-bg py-14 md:py-20">
+        <div className="wrap"><p className="eyebrow">Reviews</p><h1 className="mt-3 font-display text-4xl font-semibold text-white md:text-5xl">Client reviews</h1></div>
       </section>
-      {hasAny ? (
-        <Testimonials />
-      ) : (
-        <section className="px-4 py-16 text-center bg-secondary-bg border-t border-border-accent">
-          <p className="text-cream/80 max-w-xl mx-auto">
-            Client reviews will appear here.
-            {SITE.googleReviewsUrl && (
-              <> You can also <a className="underline text-gold-primary" href={SITE.googleReviewsUrl} target="_blank" rel="noopener noreferrer">read our Google reviews</a>.</>
-            )}
-          </p>
-        </section>
+      {hasAny ? <Testimonials /> : (
+        <section className="section bg-secondary-bg"><div className="wrap">
+          <p className="lead max-w-xl">Client reviews will appear here.{SITE.googleReviewsUrl && <> You can also <a className="underline text-gold-primary" href={SITE.googleReviewsUrl} target="_blank" rel="noopener noreferrer">read our Google reviews</a>.</>}</p>
+        </div></section>
       )}
     </>
   );

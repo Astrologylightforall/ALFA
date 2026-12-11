@@ -37,10 +37,10 @@ export default async function LandingPageRoute({ params }: { params: Promise<{ s
     <div className="-mt-24">
       <LandingHeader waMessage={page.waMessage} />
       <LandingHero page={page} />
-      <section className="px-4 py-10 bg-secondary-bg border-t border-border-accent relative z-10">
-        <ul className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
+      <section className="border-b border-border-accent bg-secondary-bg py-10">
+        <ul className="wrap grid gap-4 md:grid-cols-3">
           {page.points.map((p) => (
-            <li key={p} className="bg-surface/30 border border-border-accent rounded-2xl p-5 text-center text-cream/90">✦ {p}</li>
+            <li key={p} className="card px-5 py-4 text-cream/90">{p}</li>
           ))}
         </ul>
       </section>
@@ -50,7 +50,7 @@ export default async function LandingPageRoute({ params }: { params: Promise<{ s
       <CTABanner defaultService={page.defaultService} location={`lp_${page.slug}_cta`} />
       <FAQSection />
       <LocationCard location={`lp_${page.slug}_location`} />
-      <div className="px-4 pb-10 max-w-3xl mx-auto text-center relative z-10"><Disclaimer /></div>
+      <div className="wrap pb-24 pt-8 md:pb-10"><Disclaimer /></div>
     </div>
   );
 }

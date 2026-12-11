@@ -7,8 +7,8 @@ export default function NotFound() {
         <h1 className="font-display text-5xl font-bold text-white">Page not found</h1>
         <p className="text-cream/70">The page you are looking for does not exist or has moved.</p>
         <div className="flex gap-3 justify-center">
-          <Link href="/" className="inline-flex items-center min-h-[48px] px-8 rounded-full bg-gradient-gold text-primary-bg font-bold">Back to home</Link>
-          <Link href="/services" className="inline-flex items-center min-h-[48px] px-8 rounded-full border border-gold-primary/50 text-gold-primary font-bold">Our services</Link>
+          <Link href="/" className="btn btn-gold">Back to home</Link>
+          <Link href="/services" className="btn btn-line">Our services</Link>
         </div>
       </div>
     </section>

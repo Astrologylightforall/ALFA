@@ -6,18 +6,8 @@ import Footer from "@/components/layout/Footer";
 import StickyMobileBar from "@/components/layout/StickyMobileBar";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
-import MysticBall from "@/components/ui/MysticBall";
-import CustomCursor from "@/components/ui/CustomCursor";
-import LenisProvider from "@/components/providers/LenisProvider";
-import PageTransitionProvider from "@/components/providers/PageTransitionProvider";
-import ScrollTimelineProvider from "@/components/providers/ScrollTimelineProvider";
-import ScrollProgress from "@/components/ui/ScrollProgress";
-import AnimatedGrain from "@/components/ui/AnimatedGrain";
-import AmbientBackground from "@/components/background/AmbientBackground";
 
-import ParticleCursor from "@/components/ui/ParticleCursor";
 import Tracking from "@/components/analytics/Tracking";
-import Chrome from "@/components/layout/Chrome";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -89,33 +79,17 @@ export default function RootLayout({
       <body
         className={`${cormorant.variable} ${dmSans.variable} ${notoDevanagari.variable} antialiased`}
       >
-        <LenisProvider>
-          <LanguageProvider>
-            <ScrollTimelineProvider>
-              <Tracking />
-              <SchemaMarkup />
-              <Chrome>
-                <AmbientBackground />
-                <ParticleCursor />
-                <ScrollProgress />
-                <Header />
-              </Chrome>
-              <PageTransitionProvider>
-                <main className="pt-24 pb-[60px] md:pb-0 min-h-screen relative z-10">
-                  {children}
-                </main>
-              </PageTransitionProvider>
-              <Footer />
-              <StickyMobileBar />
-              <FloatingWhatsApp />
-              <Chrome>
-                <MysticBall />
-                <CustomCursor />
-                <AnimatedGrain />
-              </Chrome>
-            </ScrollTimelineProvider>
-          </LanguageProvider>
-        </LenisProvider>
+        <LanguageProvider>
+          <Tracking />
+          <SchemaMarkup />
+          <Header />
+          <main className="pt-24 pb-[60px] md:pb-0 min-h-screen">
+            {children}
+          </main>
+          <Footer />
+          <StickyMobileBar />
+          <FloatingWhatsApp />
+        </LanguageProvider>
       </body>
     </html>
   );

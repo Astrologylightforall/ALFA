@@ -1,6 +1,6 @@
 "use client";
 
-import { Phone, MessageCircle, Wifi } from "lucide-react";
+import { Phone, MessageCircle, Wifi, Check } from "lucide-react";
 import { useTranslation } from "@/components/providers/LanguageProvider";
 import { copy } from "@/lib/copy";
 import { SITE, hasRating } from "@/lib/site";
@@ -12,34 +12,28 @@ export default function LandingHero({ page }: { page: LandingPage }) {
   const { language } = useTranslation();
   const c = copy[language];
   return (
-    <section className="px-4 py-10 md:py-16 bg-primary-bg relative z-10">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-        <div className="space-y-5 text-center lg:text-left">
-          <h1 className="font-display text-3xl md:text-5xl font-bold text-white leading-tight">{page.h1}</h1>
-          <p className="text-cream/80 text-base md:text-lg leading-relaxed">{page.sub}</p>
+    <section className="border-b border-border-accent bg-primary-bg">
+      <div className="wrap grid items-start gap-10 py-10 md:py-16 lg:grid-cols-2 lg:gap-14">
+        <div>
+          <h1 className="font-display text-[2.2rem] leading-[1.1] font-semibold text-white md:text-5xl">{page.h1}</h1>
+          <p className="lead mt-4">{page.sub}</p>
           {page.online ? (
-            <p className="inline-flex items-center gap-2 rounded-full border border-gold-primary/40 px-4 py-2 text-gold-primary text-sm font-semibold">
-              <Wifi size={16} /> {language === "hi" ? "पूरे भारत में ऑनलाइन उपलब्ध" : "Available online across India"}
-            </p>
+            <p className="mt-5 inline-flex items-center gap-2 rounded-md border border-gold-primary/40 px-3 py-2 text-sm font-semibold text-gold-primary"><Wifi size={16} /> {language === "hi" ? "पूरे भारत में ऑनलाइन उपलब्ध" : "Available online across India"}</p>
           ) : (
-            <p className="text-gold-primary text-sm font-semibold">{SITE.address.full} · {language === "hi" ? "ऑनलाइन भी उपलब्ध" : "Online also available"}</p>
+            <p className="mt-5 text-sm font-semibold text-gold-primary">{SITE.address.full} · {language === "hi" ? "ऑनलाइन भी उपलब्ध" : "Online also available"}</p>
           )}
-          <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-            <WhatsAppLink location="lp_hero" message={page.waMessage} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-full bg-[#25D366] text-white font-bold">
-              <MessageCircle size={18} /> {c.hero.primary}
-            </WhatsAppLink>
-            <CallLink location="lp_hero" className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-full border-2 border-gold-primary text-gold-primary font-bold">
-              <Phone size={18} /> {c.hero.secondary}
-            </CallLink>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <WhatsAppLink location="lp_hero" message={page.waMessage} className="btn btn-wa"><MessageCircle size={18} /> {c.hero.primary}</WhatsAppLink>
+            <CallLink location="lp_hero" className="btn btn-line"><Phone size={18} /> {c.hero.secondary}</CallLink>
           </div>
-          <ul className="flex flex-wrap justify-center lg:justify-start gap-x-4 gap-y-1 text-xs text-cream/70">
-            {c.trust.map((x) => <li key={x}>✦ {x}</li>)}
-            {hasRating() && <li>★ {SITE.rating} on Google ({SITE.reviewCount} reviews)</li>}
+          <ul className="mt-6 grid gap-2 text-sm text-cream/80 sm:grid-cols-2">
+            {c.trust.map((x) => <li key={x} className="flex items-center gap-2"><Check size={16} className="text-gold-primary" /> {x}</li>)}
+            {hasRating() && <li className="flex items-center gap-2"><Check size={16} className="text-gold-primary" /> {SITE.rating} on Google ({SITE.reviewCount} reviews)</li>}
           </ul>
         </div>
-        <div className="glass-card rounded-2xl p-5 md:p-6 border border-gold-primary/20">
-          <p className="font-display text-xl text-white font-semibold mb-3">{c.hero.formTitle}</p>
-          <LeadForm variant="compact" defaultService={page.defaultService} location={`lp_${page.slug}`} />
+        <div className="card p-6 md:p-7">
+          <p className="font-display text-2xl font-semibold text-white">{c.hero.formTitle}</p>
+          <div className="mt-5"><LeadForm variant="compact" defaultService={page.defaultService} location={`lp_${page.slug}`} /></div>
         </div>
       </div>
     </section>

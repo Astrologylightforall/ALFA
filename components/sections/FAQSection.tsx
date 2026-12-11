@@ -8,17 +8,16 @@ export default function FAQSection() {
   const { language } = useTranslation();
   const c = copy[language].faq;
   const faqs = c.items.map(([q, a]) => ({ q, a }));
-  // FAQPage JSON-LD is always emitted in English (the indexed default language).
   const ld = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: copy.en.faq.items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   };
   return (
-    <section className="py-14 md:py-20 px-4 bg-primary-bg border-t border-border-accent relative z-10">
-      <div className="max-w-3xl mx-auto">
-        <h2 className="font-display text-3xl md:text-4xl font-bold text-white text-center mb-8">{c.title}</h2>
-        <FAQAccordion faqs={faqs} />
+    <section className="section bg-primary-bg border-b border-border-accent">
+      <div className="wrap grid gap-10 lg:grid-cols-12">
+        <h2 className="h2 lg:col-span-4">{c.title}</h2>
+        <div className="lg:col-span-8"><FAQAccordion faqs={faqs} /></div>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </section>

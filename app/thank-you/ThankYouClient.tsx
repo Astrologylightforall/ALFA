@@ -19,17 +19,17 @@ export default function ThankYouClient() {
   return (
     <section className="min-h-[70vh] flex items-center justify-center px-4 py-24">
       <div className="max-w-xl text-center space-y-6">
-        <h1 className="font-display text-4xl md:text-5xl font-bold text-white">{hi ? "धन्यवाद!" : "Thank you!"}</h1>
+        <h1 className="font-display text-4xl md:text-5xl font-semibold text-white">{hi ? "धन्यवाद!" : "Thank you!"}</h1>
         <p className="text-cream/80 text-base leading-relaxed">
           {hi
             ? "आपका अनुरोध मिल गया है। हम जल्द ही आपसे संपर्क करेंगे। तुरंत बात करने के लिए WhatsApp करें।"
             : "We have received your request and will contact you shortly. For a faster reply, message us on WhatsApp."}
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <WhatsAppLink location="thank_you" className="inline-flex items-center justify-center min-h-[48px] px-8 rounded-full bg-[#25D366] text-white font-bold">
+          <WhatsAppLink location="thank_you" className="btn btn-wa">
             WhatsApp
           </WhatsAppLink>
-          <Link href="/" className="inline-flex items-center justify-center min-h-[48px] px-8 rounded-full border border-gold-primary/50 text-gold-primary font-bold">
+          <Link href="/" className="btn btn-line">
             {hi ? "होम पर जाएँ" : "Back to home"}
           </Link>
         </div>

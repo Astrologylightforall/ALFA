@@ -8,17 +8,13 @@ import { WhatsAppLink } from '@/components/ui/ContactLinks';
 export default function FloatingWhatsApp() {
   const pathname = usePathname();
   if (pathname?.startsWith('/admin')) return null;
-
   return (
     <WhatsAppLink
       location="floating_button"
       aria-label="Chat with Manjul Ji on WhatsApp"
-      className="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-lg hover:scale-110 transition duration-300 hidden md:flex items-center justify-center border-2 border-gold-primary group"
+      className="fixed bottom-6 right-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-[#128C4A] text-white shadow-lg hover:bg-[#0f7a40] md:flex"
     >
       <MessageCircle size={24} />
-      <span className="absolute right-14 bg-white text-gray-800 text-xs font-semibold px-2 py-1 rounded shadow-md opacity-0 group-hover:opacity-100 transition duration-300 whitespace-nowrap">
-        Chat with Manjul Ji
-      </span>
     </WhatsAppLink>
   );
 }

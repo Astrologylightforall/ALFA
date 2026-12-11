@@ -77,9 +77,8 @@ export default function LeadForm({ variant = "full", defaultService = "Kundali r
     }
   }
 
-  const input =
-    "w-full min-h-[44px] bg-primary-bg/70 border border-border-accent rounded-lg px-3 py-2.5 text-cream text-sm placeholder:text-cream/40 focus:border-gold-primary focus:outline-none focus:ring-2 focus:ring-gold-primary/40";
-  const label = "block text-xs font-semibold text-cream/80 mb-1";
+  const input = "field";
+  const label = "mb-1 block text-xs font-semibold text-cream/80";
   const id = (n: string) => `${location}-${n}`;
 
   return (
@@ -95,12 +94,12 @@ export default function LeadForm({ variant = "full", defaultService = "Kundali r
       <div>
         <label htmlFor={id("name")} className={label}>{c.name} *</label>
         <input id={id("name")} name="name" autoComplete="name" required className={input} aria-invalid={!!errs.name} />
-        {errs.name && <p className="text-red-300 text-xs mt-1">{errs.name}</p>}
+        {errs.name && <p className="text-error text-xs mt-1">{errs.name}</p>}
       </div>
       <div>
         <label htmlFor={id("phone")} className={label}>{c.phone} *</label>
         <input id={id("phone")} name="phone" type="tel" inputMode="tel" autoComplete="tel" required placeholder="98765 43210" className={input} aria-invalid={!!errs.phone} />
-        {errs.phone && <p className="text-red-300 text-xs mt-1">{errs.phone}</p>}
+        {errs.phone && <p className="text-error text-xs mt-1">{errs.phone}</p>}
       </div>
       <div>
         <label htmlFor={id("service")} className={label}>{c.service}</label>
@@ -136,15 +135,15 @@ export default function LeadForm({ variant = "full", defaultService = "Kundali r
             <Link href="/privacy" className="underline text-gold-primary" target="_blank">{c.privacy}</Link>.
           </span>
         </label>
-        {errs.consent && <p className="text-red-300 text-xs">{errs.consent}</p>}
+        {errs.consent && <p className="text-error text-xs">{errs.consent}</p>}
       </div>
 
-      {error && <p role="alert" className="text-red-300 text-sm">{error}</p>}
+      {error && <p role="alert" className="text-error text-sm">{error}</p>}
 
       <button
         type="submit"
         disabled={busy}
-        className="w-full min-h-[48px] bg-gradient-gold text-primary-bg font-bold rounded-full px-6 py-3 text-[15px] hover:brightness-110 disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        className="btn btn-gold w-full disabled:opacity-60"
       >
         {busy ? c.submitting : c.submit}
       </button>

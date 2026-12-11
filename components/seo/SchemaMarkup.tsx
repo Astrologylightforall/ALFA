@@ -1,44 +1,56 @@
-import { CONTACT_INFO } from '@/lib/data';
+import { SITE, hasRating } from '@/lib/site';
 
 export default function SchemaMarkup() {
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Astrology Light For All (ALFA)",
-    "@id": "https://astrologylightforall.com",
-    "url": "https://astrologylightforall.com",
-    "telephone": CONTACT_INFO.phoneFull,
-    "address": {
+  const sameAs = [SITE.social.instagram, SITE.social.youtube, SITE.googleMapsUrl].filter(Boolean);
+
+  const business: Record<string, unknown> = {
+    "@type": "ProfessionalService",
+    "@id": `${SITE.url}/#business`,
+    name: `${SITE.name} (${SITE.shortName})`,
+    url: SITE.url,
+    image: `${SITE.url}/opengraph-image`,
+    telephone: SITE.phone.tel,
+    email: SITE.email,
+    description: "Vedic astrology consultations: kundali reading and matching, career and marriage guidance, gemstone consultation. Delhi and online across India.",
+    address: {
       "@type": "PostalAddress",
-      "streetAddress": "Subhash Nagar",
-      "addressLocality": "New Delhi",
-      "addressRegion": "Delhi",
-      "postalCode": "110027",
-      "addressCountry": "IN"
+      streetAddress: SITE.address.street,
+      addressLocality: SITE.address.locality,
+      addressRegion: SITE.address.region,
+      postalCode: SITE.address.postalCode,
+      addressCountry: SITE.address.country,
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 28.6441,
-      "longitude": 77.1082
-    },
-    "openingHoursSpecification": {
+    geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },
+    openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
-      ],
-      "opens": "10:00",
-      "closes": "21:00"
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: SITE.hours.opens,
+      closes: SITE.hours.closes,
     },
-    "sameAs": [
-      "https://www.instagram.com/astrologylight4all",
-      "https://www.youtube.com/@MANJULGMALHOTRA"
-    ]
+    areaServed: [{ "@type": "City", name: "Delhi" }, { "@type": "Country", name: "India" }],
+    knowsLanguage: ["hi", "en"],
+    sameAs,
+    founder: { "@id": `${SITE.url}/#manjul` },
+  };
+  // Only emitted once real, confirmed values are set in lib/site.ts and match Google reviews.
+  if (hasRating()) {
+    business.aggregateRating = { "@type": "AggregateRating", ratingValue: SITE.rating, reviewCount: SITE.reviewCount };
+  }
+
+  const person: Record<string, unknown> = {
+    "@type": "Person",
+    "@id": `${SITE.url}/#manjul`,
+    name: SITE.astrologer,
+    jobTitle: "Vedic Astrologer",
+    worksFor: { "@id": `${SITE.url}/#business` },
+    url: `${SITE.url}/about`,
+    image: `${SITE.url}/images/manjul-hero.png`,
   };
 
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [business, person] }) }}
     />
   );
 }

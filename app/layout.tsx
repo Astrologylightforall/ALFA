@@ -16,6 +16,9 @@ import AnimatedGrain from "@/components/ui/AnimatedGrain";
 import AmbientBackground from "@/components/background/AmbientBackground";
 
 import ParticleCursor from "@/components/ui/ParticleCursor";
+import Tracking from "@/components/analytics/Tracking";
+import Chrome from "@/components/layout/Chrome";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -47,46 +50,32 @@ export const viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: {
-    default: "Astrology Light For All (ALFA) | Best Astrologer in Delhi",
+    default: "Astrologer in Delhi | Vedic Astrology Consultation - ALFA",
     template: "%s | ALFA Astrology",
   },
-  description: "Consult Manjul Malhotra, Delhi's trusted Vedic astrologer for kundali reading, matching, career, and marriage guidance. 100% verified accurate predictions.",
-  keywords: ["best astrologer in delhi", "vedic astrology", "kundali matching", "career astrology", "vastu expert", "manjul malhotra", "online astrologer"],
-  authors: [{ name: "Manjul Malhotra" }],
-  creator: "Manjul Malhotra",
+  description:
+    "Vedic astrologer Manjul Malhotra in Subhash Nagar, Delhi. Free initial horoscope analysis, kundali matching, career and marriage guidance, gemstone consultation. Online across India in Hindi and English.",
+  alternates: { canonical: "./" },
+  authors: [{ name: SITE.astrologer }],
+  creator: SITE.astrologer,
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://astrologylight4all.com",
-    siteName: "Astrology Light For All",
-    title: "Astrology Light For All (ALFA) | Best Astrologer in Delhi",
-    description: "Expert Vedic astrology consultations by Manjul Malhotra. Get your Kundali, Career, Marriage, and Vastu analysis today.",
-    images: [
-      {
-        url: "/images/logo.png",
-        width: 800,
-        height: 600,
-        alt: "Astrology Light For All Logo",
-      },
-    ],
+    siteName: SITE.name,
+    title: "Astrologer in Delhi | Vedic Astrology Consultation - ALFA",
+    description: "Free initial horoscope analysis with Vedic astrologer Manjul Malhotra. Subhash Nagar, Delhi, or online across India.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Astrology Light For All (ALFA)",
-    description: "Expert Vedic astrology consultations by Manjul Malhotra.",
-    images: ["/images/logo.png"],
+    title: "Astrologer in Delhi | Vedic Astrology Consultation - ALFA",
+    description: "Free initial horoscope analysis with Vedic astrologer Manjul Malhotra.",
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 },
   },
 };
 
@@ -103,12 +92,14 @@ export default function RootLayout({
         <LenisProvider>
           <LanguageProvider>
             <ScrollTimelineProvider>
-              <AmbientBackground />
-
-              <ParticleCursor />
+              <Tracking />
               <SchemaMarkup />
-              <ScrollProgress />
-              <Header />
+              <Chrome>
+                <AmbientBackground />
+                <ParticleCursor />
+                <ScrollProgress />
+                <Header />
+              </Chrome>
               <PageTransitionProvider>
                 <main className="pt-24 pb-[60px] md:pb-0 min-h-screen relative z-10">
                   {children}
@@ -117,9 +108,11 @@ export default function RootLayout({
               <Footer />
               <StickyMobileBar />
               <FloatingWhatsApp />
-              <MysticBall />
-              <CustomCursor />
-              <AnimatedGrain />
+              <Chrome>
+                <MysticBall />
+                <CustomCursor />
+                <AnimatedGrain />
+              </Chrome>
             </ScrollTimelineProvider>
           </LanguageProvider>
         </LenisProvider>

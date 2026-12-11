@@ -1,25 +1,26 @@
 import { MetadataRoute } from 'next';
+import fs from 'fs';
+import path from 'path';
+import { SITE } from '@/lib/site';
+import { SERVICES_DATA } from '@/lib/data';
+import { LANDING_PAGES } from '@/lib/landing-pages';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://astrologylight4all.com';
+  const base = SITE.url;
+  const now = new Date();
 
-  const routes = [
-    '',
-    '/about',
-    '/services',
-    '/blog',
-    '/contact',
-    '/free-analysis',
-    '/testimonials',
-    '/consultation-room',
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: route === '' ? 1 : 0.8,
-  }));
+  const staticRoutes = ['', '/about', '/services', '/blog', '/contact', '/free-analysis', '/testimonials', '/privacy', '/terms'];
+  let blogSlugs: string[] = [];
+  try {
+    blogSlugs = fs.readdirSync(path.join(process.cwd(), 'content/blog')).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, ''));
+  } catch {}
 
-  // You would typically fetch dynamic routes here (e.g., /blog/post-1)
-  
-  return routes;
+  const entries = [
+    ...staticRoutes.map((r) => ({ url: `${base}${r}`, priority: r === '' ? 1 : 0.7 })),
+    ...SERVICES_DATA.map((s) => ({ url: `${base}${s.href}`, priority: 0.8 })),
+    ...LANDING_PAGES.map((l) => ({ url: `${base}/lp/${l.slug}`, priority: 0.9 })),
+    ...blogSlugs.map((s) => ({ url: `${base}/blog/${s}`, priority: 0.5 })),
+  ];
+  // /thank-you and /admin are intentionally excluded.
+  return entries.map((e) => ({ ...e, lastModified: now, changeFrequency: 'weekly' as const }));
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import en from '@/locales/en.json';
 import hi from '@/locales/hi.json';
 
@@ -17,21 +17,23 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 const translations = { en, hi };
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(() => {
-    if (typeof window !== 'undefined') {
-      const savedLang = localStorage.getItem('alfa-language') as Language;
-      if (savedLang && (savedLang === 'en' || savedLang === 'hi')) {
-        return savedLang;
-      }
-    }
-    return 'en';
-  });
+  // Start with 'en' on server and first client render (avoids hydration mismatch), then restore the saved choice.
+  const [language, setLanguageState] = useState<Language>('en');
+
+  useEffect(() => {
+    const saved = localStorage.getItem('alfa-language');
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restoring a saved preference after hydration
+    if (saved === 'hi' || saved === 'en') setLanguageState(saved);
+  }, []);
+
+  // Keep <html lang> in sync with the chosen language.
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('alfa-language', lang);
-    }
+    localStorage.setItem('alfa-language', lang);
   };
 
   const t = (key: string): string => {

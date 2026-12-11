@@ -35,7 +35,7 @@ export default function ServicesGrid() {
   const { t, language } = useTranslation();
   const sectionRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
-  const isMobile = useMediaQuery("(max-width: 768px)");
+  const isMobile = useMediaQuery("(max-width: 768px)", { initializeWithValue: false });
 
   // GSAP Entrance Choreography
   useGSAP(() => {

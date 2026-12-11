@@ -13,7 +13,7 @@ if (typeof window !== "undefined") {
 
 export default function WhyChooseALFA() {
   const sectionRef = useRef<HTMLElement>(null);
-  const isMobile = useMediaQuery("(max-width: 768px)");
+  const isMobile = useMediaQuery("(max-width: 768px)", { initializeWithValue: false });
   const [hoveredIndex] = useState<number | null>(null);
 
   useGSAP(() => {

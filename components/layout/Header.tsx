@@ -5,7 +5,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { useTranslation } from "@/components/providers/LanguageProvider";
 import { usePathname } from "next/navigation";
-import { Phone, Menu, X, Video } from "lucide-react";
+import { Phone, Menu, X } from "lucide-react";
+import { SITE, hasRating } from "@/lib/site";
+import { CallLink } from "@/components/ui/ContactLinks";
+import { trackEvent } from "@/lib/tracking";
+import { isBareRoute } from "@/lib/route-flags";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import gsap from "gsap";
 
@@ -33,25 +37,6 @@ export default function Header() {
     lastYRef.current = latest;
   });
 
-  const [panchang, setPanchang] = useState({ tithi: "...", nakshatra: "...", rahu: "..." });
-
-  useEffect(() => {
-    const calculatePanchang = () => {
-      const tithis = ["Shukla Ekadashi", "Krishna Dwitiya", "Shukla Chaturthi", "Purnima", "Krishna Ashtami"];
-      const nakshatras = ["Rohini", "Pushya", "Magha", "Chitra", "Swati"];
-      const rahuKaal = ["16:30–18:00", "07:30–09:00", "15:00–16:30", "12:00–13:30", "13:30–15:00", "10:30–12:00", "09:00–10:30"];
-      const now = new Date();
-      const dayOfYear = Math.floor((now.getTime() - new Date(now.getFullYear(), 0, 0).getTime()) / 86400000);
-      const dayOfWeek = now.getDay();
-      return {
-        tithi: tithis[dayOfYear % tithis.length],
-        nakshatra: nakshatras[dayOfYear % nakshatras.length],
-        rahu: rahuKaal[dayOfWeek]
-      };
-    };
-    setPanchang(calculatePanchang());
-  }, []);
-
   const navLinks = [
     { label: t("nav.home"), href: "/" },
     { label: t("nav.about"), href: "/about" },
@@ -61,31 +46,26 @@ export default function Header() {
     { label: t("nav.contact"), href: "/contact" },
   ];
 
-  if (pathname.startsWith('/admin')) return null;
+  if (isBareRoute(pathname)) return null;
 
   return (
     <>
       {/* Top Bar */}
       <div className="bg-secondary-bg text-cream text-[11px] py-2 px-4 hidden md:flex justify-between items-center z-50 fixed top-0 w-full font-body border-b border-white/5 shadow-sm">
         <div className="flex items-center gap-6">
-          <a href="tel:+919953746052" className="flex items-center gap-1.5 hover:text-gold-primary transition-colors">
+          <CallLink location="top_bar" className="flex items-center gap-1.5 hover:text-gold-primary transition-colors">
             <Phone size={12} className="text-gold-primary" />
-            <span className="font-semibold">099537 46052</span>
-          </a>
-          <span className="text-cream/50">Mon-Sun, 10 AM – 9 PM IST</span>
+            <span className="font-semibold">{SITE.phone.display}</span>
+          </CallLink>
+          <span className="text-cream/50">{SITE.hours.text}</span>
         </div>
 
-        <div className="flex items-center gap-4 text-gold-primary/90 font-medium tracking-wide">
-          <div className="flex items-center gap-2 bg-surface/50 px-3 py-1 rounded-full border border-white/5">
-            <span className="text-[10px] text-cream/40 uppercase">Tithi</span> {panchang.tithi}
-          </div>
-          <div className="flex items-center gap-2 bg-surface/50 px-3 py-1 rounded-full border border-white/5">
-            <span className="text-[10px] text-cream/40 uppercase">Nakshatra</span> {panchang.nakshatra}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <span className="text-gold-primary">★</span> 5.0 Google Rated
+        <div className="flex items-center gap-2 text-cream/70">
+          {hasRating() ? (
+            <><span className="text-gold-primary">★</span> {SITE.rating} on Google ({SITE.reviewCount} reviews)</>
+          ) : (
+            <span>Hindi &amp; English · Online across India</span>
+          )}
         </div>
       </div>
 
@@ -105,7 +85,7 @@ export default function Header() {
             <div className="relative">
               <Image
                 src="/images/logo.png"
-                alt="ALFA Logo"
+                alt="ALFA – Astrology Light For All logo"
                 width={50}
                 height={50}
                 className="w-10 h-10 md:w-12 md:h-12 object-contain rounded-full border border-gold-primary/30 group-hover:border-gold-primary transition-colors duration-500"
@@ -137,19 +117,21 @@ export default function Header() {
           <div className="flex items-center gap-5">
             <button
               onClick={() => setLanguage(language === "en" ? "hi" : "en")}
-              className="text-[11px] font-bold px-3 py-1.5 rounded-full border border-gold-primary/30 text-gold-primary hover:bg-gold-primary hover:text-primary-bg transition-all"
+              aria-label={language === "en" ? "Switch to Hindi" : "Switch to English"}
+              className="min-h-[44px] text-[11px] font-bold px-3 py-1.5 rounded-full border border-gold-primary/30 text-gold-primary hover:bg-gold-primary hover:text-primary-bg transition-all"
             >
               {language === "en" ? "EN | हिं" : "हिं | EN"}
             </button>
 
             <Link
-              href="/contact"
+              href="/#free-analysis"
+              onClick={() => trackEvent("cta_click", { location: "header" })}
               className="hidden md:flex items-center bg-gradient-gold text-primary-bg text-sm font-bold px-7 py-2.5 rounded-full shadow-lg hover:scale-[1.05] transition-all duration-300"
             >
               {t("nav.book_free")}
             </Link>
 
-            <button className="md:hidden text-gold-primary" onClick={() => setIsMobileMenuOpen(true)}>
+            <button className="md:hidden text-gold-primary min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Open menu" onClick={() => setIsMobileMenuOpen(true)}>
               <Menu size={28} />
             </button>
           </div>
@@ -163,7 +145,7 @@ export default function Header() {
             <Image src="/images/logo.png" alt="ALFA" width={32} height={32} className="rounded-full" />
             <span className="font-display text-xl text-white font-bold">ALFA</span>
           </div>
-          <button onClick={() => setIsMobileMenuOpen(false)} className="text-gold-primary p-2">
+          <button onClick={() => setIsMobileMenuOpen(false)} aria-label="Close menu" className="text-gold-primary p-2 min-w-[44px] min-h-[44px]">
             <X size={32} />
           </button>
         </div>
@@ -179,9 +161,9 @@ export default function Header() {
             </Link>
           ))}
           <Link
-            href="/contact"
+            href="/#free-analysis"
             className="w-full text-center bg-gradient-gold text-primary-bg text-xl font-bold py-5 rounded-full mt-10"
-            onClick={() => setIsMobileMenuOpen(false)}
+            onClick={() => { setIsMobileMenuOpen(false); trackEvent("cta_click", { location: "mobile_menu" }); }}
           >
             {t("nav.book_free")}
           </Link>

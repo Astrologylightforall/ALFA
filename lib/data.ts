@@ -1,4 +1,5 @@
-import { ShieldCheck, Star, Phone, Globe, Heart, BookOpen, Briefcase, MapPin, MessageCircle, Mail } from 'lucide-react';
+import { Phone, Globe, Heart, BookOpen, ShieldCheck } from 'lucide-react';
+import { SITE } from '@/lib/site';
 
 export interface Service {
   slug: string;
@@ -63,113 +64,73 @@ export const SERVICES_DATA: Service[] = [
     whatsapp_message: "Namaste Manjul ji, I need marriage astrology guidance. Please share your consultation details."
   },
   {
+    slug: "gemstone-consultation",
+    title: "Gemstone Consultation",
+    title_hindi: "रत्न परामर्श",
+    description: "Chart-based guidance on whether a gemstone may suit you, which one, and how to choose it responsibly.",
+    cta: "Learn More →",
+    href: "/services/gemstone-consultation",
+    icon: 'Gem',
+    category: "Astrology",
+    key_points: ["Review of Lagna, planets and Dasha before any gemstone is suggested", "Which stones to avoid for your chart", "Weight, metal and wearing guidance", "Honest advice, including when a gemstone is not needed"],
+    whatsapp_message: "Namaste Manjul ji, I would like a gemstone consultation based on my birth chart. My birth details are: date ___, time ___, place ___."
+  },
+  {
     slug: "vastu-remedies",
-    title: "Astrology Stones & Vastu",
-    title_hindi: "रत्न और वास्तु",
-    description: "Birth chart-based gemstone recommendations and Vastu Shastra guidance for home and business spaces.",
+    title: "Vastu Guidance",
+    title_hindi: "वास्तु मार्गदर्शन",
+    description: "Practical Vastu Shastra guidance for homes, offices and shops.",
     cta: "Learn More →",
     href: "/services/vastu-remedies",
     icon: 'Home',
     category: "Vastu",
-    key_points: ["Gemstone recommendation by Lagna and chart", "Home and office Vastu guidance", "Puja recommendations for planetary peace", "Rudraksha recommendations"],
-    whatsapp_message: "Namaste Manjul ji, I am interested in gemstone recommendations and Vastu guidance. Please help."
+    key_points: ["Home and office Vastu review", "Simple, low-cost corrections where possible", "Puja and Rudraksha suggestions where relevant"],
+    whatsapp_message: "Namaste Manjul ji, I am interested in Vastu guidance for my home/office. Please help."
   },
   {
-    slug: "horoscope-2026",
-    title: "2026 Horoscope",
-    title_hindi: "2026 राशिफल",
-    description: "Detailed yearly predictions for 2026 — Sun transit impact, Shani Dasha effects, and actionable remedies.",
+    slug: "horoscope-2027",
+    title: "2027 Horoscope",
+    title_hindi: "2027 राशिफल",
+    description: "Yearly guidance by moon sign: major transits, Dasha context and practical focus areas for 2027.",
     cta: "Learn More →",
-    href: "/services/horoscope-2026",
+    href: "/services/horoscope-2027",
     icon: 'Calendar',
     category: "Astrology",
-    key_points: ["All 12 Rashi covered", "Sun transit impact", "Shani Dasha analysis", "Actionable remedies for 2026"],
-    whatsapp_message: "Namaste Manjul ji, I want my detailed 2026 horoscope prediction. Please guide."
+    // TODO: no specific predictions supplied. Keep this a general yearly-guidance structure until the astrologer provides content.
+    key_points: ["Guidance for all 12 moon signs", "Major transits and how they relate to your chart", "Dasha context for the year", "Suggested focus areas and simple remedies"],
+    whatsapp_message: "Namaste Manjul ji, I would like yearly guidance for 2027 based on my chart. My birth details are: date ___, time ___, place ___."
   }
 ];
 
-export const TESTIMONIALS_DATA = [
-  {
-    name: "Prashant Singh",
-    source: "Google Review",
-    rating: 5,
-    text: "My sessions with Manjul ji were truly insightful and helpful. His predictions were incredibly accurate. I finally have clarity on my career path. Highly recommend to everyone.",
-    time: "7 months ago"
-  },
-  {
-    name: "Karan Sharma",
-    source: "WhatsApp",
-    rating: 5,
-    text: "We consulted Manjul ji for kundali matching before our son's wedding. He was extremely thorough in analysing Mangal Dosha and suggested simple, effective remedies. Very reliable.",
-    time: "Recent"
-  },
-  {
-    name: "Pooja Gupta",
-    source: "Google Review",
-    rating: 5,
-    text: "Called for a career consultation and was amazed at how accurate the reading was. Manjul ji's guidance gave me the confidence to make a decision I had been delaying for months.",
-    time: "Recent"
-  },
-  {
-    name: "Rahul Verma",
-    source: "Google Review",
-    rating: 5,
-    text: "Extremely detailed Kundali match. Manjul Malhotra was very patient. He explained terms beautifully without making them sound fatalistic. He focuses heavily on actionable remedies.",
-    time: "2 weeks ago"
-  },
-  {
-    name: "Nidhi Aggarwal",
-    source: "WhatsApp",
-    rating: 5,
-    text: "The Vastu advice for my new boutique has transformed the work environment. Within two weeks of placing remedies correctly, we noticed improved footfall and smoother sales cycles.",
-    time: "1 month ago"
-  },
-  {
-    name: "Sarthak Kapoor",
-    source: "Google Review",
-    rating: 5,
-    text: "I consulted for business astrology for entering a new partnership. The timing of execution he recommended saved me from taking a critical financial risk. Trust his guidance.",
-    time: "4 months ago"
-  },
-  {
-    name: "Rishi Kant",
-    source: "Google Review",
-    rating: 5,
-    text: "Great experience. Accurate reading with simple gemstone advice that I could easily follow without high costs. Highly accessible online consulting approach.",
-    time: "5 months ago"
-  },
-  {
-    name: "Anjali Mehta",
-    source: "WhatsApp",
-    rating: 5,
-    text: "The horoscope analysis provided for my daughter was so calm and reassuring. Clear, logical advice without exaggerating bad alignments. We are very satisfied with his reading.",
-    time: "Today"
-  }
-];
-
-export const STATS_DATA = [
-  { number: "5.0★", label: "Google Rating", sublabel: "20 Verified Reviews" },
-  { number: "100%", label: "Positive Feedback", sublabel: "Every review 5 stars" },
-  { number: "10+", label: "Years of Experience", sublabel: "Vedic Astrology" },
-  { number: "Free", label: "Initial Analysis", sublabel: "No commitment needed" }
+/** Only confirmed facts. Items with no confirmed value are omitted, never shown as 0. */
+export const STATS_DATA: { number: string; label: string; sublabel: string }[] = [
+  ...(SITE.rating !== null && SITE.reviewCount !== null
+    ? [{ number: `${SITE.rating.toFixed(1)}★`, label: "Google Rating", sublabel: `From ${SITE.reviewCount} Google reviews` }]
+    : []),
+  ...(SITE.yearsExperience !== null
+    ? [{ number: `${SITE.yearsExperience}+`, label: "Years of Experience", sublabel: "Vedic Astrology" }]
+    : []),
+  { number: "Free", label: "Initial Analysis", sublabel: "No commitment needed" },
+  { number: "2", label: "Languages", sublabel: "Hindi & English" },
+  { number: "Online", label: "Or In Person", sublabel: "Consult from anywhere in India" },
 ];
 
 export const FEATURES_DATA = [
-  { icon: ShieldCheck, title: "Google Verified Profile", desc: "Officially verified on Google My Business — your assurance of legitimacy." },
-  { icon: Star, title: "5-Star Rated Consistently", desc: "Every single review is 5 stars. Our reputation is built on results." },
-  { icon: Phone, title: "Free Initial Consultation", desc: "Begin your journey with zero risk — free horoscope analysis." },
-  { icon: Globe, title: "Serving All of India Online", desc: "Consult from anywhere via phone or video call." },
-  { icon: Heart, title: "Inclusive & Non-Judgmental", desc: "LGBTQ+ friendly. All backgrounds welcomed." },
-  { icon: BookOpen, title: "Classical Vedic Methodology", desc: "Rooted in authentic Jyotish Shastra — not generic signs." }
+  { icon: BookOpen, title: "Classical Vedic Methodology", desc: "Rooted in Jyotish Shastra (Parashari principles), not generic sun-sign horoscopes." },
+  { icon: Phone, title: "Free Initial Analysis", desc: "Share your birth details and get a free first look at your chart before you decide." },
+  { icon: Globe, title: "Online Across India", desc: "Consult by phone, WhatsApp or video from anywhere, or visit the Subhash Nagar office." },
+  { icon: Heart, title: "Respectful & Non-Judgmental", desc: "All backgrounds welcomed. Guidance is shared as perspective, not as fear or certainty." },
+  { icon: ShieldCheck, title: "Private & Confidential", desc: "Your birth details are used only for your consultation. See our Privacy Policy." },
 ];
 
+/** Legacy shape kept for existing imports; everything derives from lib/site.ts. */
 export const CONTACT_INFO = {
-  address: "10/17, Ground Floor, Subhash Nagar, New Delhi, Delhi 110027",
-  phone: "+91 99996 91464",
-  phoneFull: "+919999691464",
-  whatsapp: "09999691464",
-  whatsappFull: "+919999691464",
-  email: "astrologylightforall@gmail.com",
-  hours: "Monday to Sunday, 10:00 AM – 9:00 PM IST",
-  locationUrl: "https://share.google/aFHmQNSEbUpkLwG6E"
+  address: SITE.address.full,
+  phone: SITE.phone.display,
+  phoneFull: SITE.phone.tel,
+  whatsapp: SITE.whatsapp.number,
+  whatsappFull: `+${SITE.whatsapp.number}`,
+  email: SITE.email,
+  hours: SITE.hours.text,
+  locationUrl: SITE.googleMapsUrl,
 };

@@ -3,7 +3,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useTranslation } from '@/components/providers/LanguageProvider';
-import { CONTACT_INFO, SERVICES_DATA } from '@/lib/data';
+import { SERVICES_DATA } from '@/lib/data';
+import { SITE } from '@/lib/site';
+import { CallLink, WhatsAppLink, EmailLink } from '@/components/ui/ContactLinks';
+import Disclaimer from '@/components/sections/Disclaimer';
+import { isBareRoute } from '@/lib/route-flags';
 import { Phone, MessageCircle, Mail, MapPin, Instagram, Youtube } from 'lucide-react';
 
 import { usePathname } from 'next/navigation';
@@ -12,7 +16,7 @@ export default function Footer() {
   const { t } = useTranslation();
   const pathname = usePathname();
 
-  if (pathname.startsWith('/admin')) return null;
+  if (isBareRoute(pathname)) return null;
 
   return (
     <footer className="bg-primary-bg border-t border-border-accent text-cream pt-16 md:pt-24 pb-20 md:pb-8 relative overflow-hidden z-10">
@@ -39,12 +43,12 @@ export default function Footer() {
             </div>
           </Link>
           <p className="text-sm text-muted-text">
-            Ancient Wisdom. Accurate Guidance. Real Solutions. Empowering your journey with authentic Vedic Astrology in Delhi NCR.
+            Ancient wisdom. Honest guidance.
           </p>
           <div className="flex items-center gap-4 text-gold-primary">
-            <a href="https://www.instagram.com/astrologylight4all" target="_blank" className="hover:scale-110 transition"><Instagram size={20} /></a>
-            <a href="https://www.youtube.com/@MANJULGMALHOTRA" target="_blank" className="hover:scale-110 transition"><Youtube size={20} /></a>
-            <a href={CONTACT_INFO.locationUrl} target="_blank" className="hover:scale-110 transition"><MapPin size={20} /></a>
+            <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:scale-110 transition"><Instagram size={20} /></a>
+            <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="hover:scale-110 transition"><Youtube size={20} /></a>
+            <a href={SITE.googleMapsUrl} target="_blank" rel="noopener noreferrer" aria-label="Google Maps" className="hover:scale-110 transition"><MapPin size={20} /></a>
           </div>
         </div>
 
@@ -78,19 +82,19 @@ export default function Footer() {
           <ul className="space-y-3 text-sm text-muted-text">
             <li className="flex items-start gap-2">
               <MapPin size={16} className="text-gold-primary mt-0.5 shrink-0" />
-              <span>{CONTACT_INFO.address}</span>
+              <span>{SITE.address.full}</span>
             </li>
             <li className="flex items-center gap-2">
               <Phone size={16} className="text-gold-primary shrink-0" />
-              <a href={`tel:${CONTACT_INFO.phoneFull}`} className="hover:text-gold-primary">{CONTACT_INFO.phone}</a>
+              <CallLink location="footer" className="hover:text-gold-primary">{SITE.phone.display}</CallLink>
             </li>
             <li className="flex items-center gap-2">
               <MessageCircle size={16} className="text-gold-primary shrink-0" />
-              <a href={`https://wa.me/${CONTACT_INFO.whatsapp}?text=Namaste`} className="hover:text-gold-primary">WhatsApp Us</a>
+              <WhatsAppLink location="footer" className="hover:text-gold-primary">WhatsApp Us</WhatsAppLink>
             </li>
             <li className="flex items-center gap-2">
               <Mail size={16} className="text-gold-primary shrink-0" />
-              <a href={`mailto:${CONTACT_INFO.email}`} className="hover:text-gold-primary">{CONTACT_INFO.email}</a>
+              <EmailLink location="footer" className="hover:text-gold-primary">{SITE.email}</EmailLink>
             </li>
           </ul>
         </div>
@@ -98,7 +102,10 @@ export default function Footer() {
 
       {/* Bottom Strip */}
       <div className="border-t border-border-accent mt-12 pt-6 text-center text-xs text-muted-text px-4 flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto">
-        <p>&copy; 2026 ALFA. All rights reserved.</p>
+        <div className="space-y-2 md:max-w-xl text-center md:text-left">
+          <Disclaimer />
+          <p>&copy; {new Date().getFullYear()} ALFA. All rights reserved.</p>
+        </div>
         <div className="flex gap-4 mt-2 md:mt-0">
           <Link href="/privacy" className="hover:text-gold-primary">Privacy Policy</Link>
           <Link href="/terms" className="hover:text-gold-primary">Terms</Link>

@@ -20,7 +20,7 @@ interface ServiceHeroProps {
 export default function ServiceHero({ title, titleHindi }: ServiceHeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
-  const isMobile = useMediaQuery("(max-width: 768px)");
+  const isMobile = useMediaQuery("(max-width: 768px)", { initializeWithValue: false });
 
   useGSAP(() => {
     if (!sectionRef.current || !bgRef.current || isMobile) return;

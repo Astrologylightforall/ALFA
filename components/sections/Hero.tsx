@@ -2,13 +2,16 @@
 
 import { useRef, useState, useEffect } from "react";
 import { useTranslation } from "@/components/providers/LanguageProvider";
-import Link from "next/link";
+import { copy } from "@/lib/copy";
+import { SITE, hasRating } from "@/lib/site";
+import { CallLink, WhatsAppLink } from "@/components/ui/ContactLinks";
+import LeadForm from "@/components/forms/LeadForm";
+import { Phone, MessageCircle } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useMediaQuery } from "usehooks-ts";
 import CelestialBackground from "@/components/ui/CelestialBackground";
-import LiquidMagneticButton from "@/components/ui/LiquidMagneticButton";
 import Image from "next/image";
 
 if (typeof window !== "undefined") {
@@ -16,7 +19,8 @@ if (typeof window !== "undefined") {
 }
 
 export default function Hero() {
-  const { t } = useTranslation();
+  const { language } = useTranslation();
+  const c = copy[language];
   const heroRef = useRef<HTMLElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const isMobileQuery = useMediaQuery("(max-width: 1024px)");
@@ -95,10 +99,6 @@ export default function Hero() {
         // Advanced Mouse Parallax Trackers (desktop only)
         const xToAstro = gsap.quickTo(".hero-astrologer", "x", { duration: 0.8, ease: "power3" });
         const yToAstro = gsap.quickTo(".hero-astrologer", "y", { duration: 0.8, ease: "power3" });
-        const xToBadge1 = gsap.quickTo(".float-badge-1", "x", { duration: 1.5, ease: "power2" });
-        const yToBadge1 = gsap.quickTo(".float-badge-1", "y", { duration: 1.5, ease: "power2" });
-        const xToBadge2 = gsap.quickTo(".float-badge-2", "x", { duration: 1.2, ease: "power2" });
-        const yToBadge2 = gsap.quickTo(".float-badge-2", "y", { duration: 1.2, ease: "power2" });
 
         const handleMouseMove = (e: MouseEvent) => {
           const { innerWidth, innerHeight } = window;
@@ -107,10 +107,6 @@ export default function Hero() {
 
           xToAstro(xPos * 40);
           yToAstro(yPos * 40);
-          xToBadge1(xPos * -60);
-          yToBadge1(yPos * -60);
-          xToBadge2(xPos * 70);
-          yToBadge2(yPos * 70);
         };
 
         window.addEventListener("mousemove", handleMouseMove);
@@ -132,61 +128,41 @@ export default function Hero() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-secondary-bg/80 via-primary-bg to-primary-bg z-0" />
 
         <div ref={containerRef} className="relative z-10 flex flex-col w-full">
-          {/* ── Astrologer Image: FULL WIDTH, NO OVERLAP ── */}
-          <div className="hero-astrologer relative w-full flex items-end justify-center pt-4">
+          <div className="hero-astrologer relative w-full flex items-end justify-center pt-2">
             <Image
               src="/images/manjul-hero.png"
-              alt="Manjul Malhotra - Best Astrologer in Delhi"
+              alt="Manjul Malhotra, Vedic astrologer in Subhash Nagar, Delhi"
               width={600}
               height={800}
               priority
-              className="w-[85%] max-w-[340px] h-auto object-contain filter drop-shadow-[0_15px_40px_rgba(0,0,0,0.5)]"
+              sizes="(max-width: 1024px) 50vw, 600px"
+              className="w-[50%] max-w-[200px] h-auto object-contain filter drop-shadow-[0_15px_40px_rgba(0,0,0,0.5)]"
             />
           </div>
 
-          {/* ── Text Content: Below Image ── */}
-          <div className="flex flex-col items-center text-center px-5 pt-6 space-y-5">
-            <h1 className="hero-text-item font-display text-[2.2rem] leading-[1.1] font-bold tracking-tight">
-              <span className="text-gold-primary block mb-1 text-glow">
-                Manjul Malhotra
-              </span>
-              <span
-                className="tracking-normal opacity-95 bg-clip-text text-transparent bg-[length:200%_auto] text-lg font-medium leading-normal block mt-1"
-                style={{
-                  backgroundImage: "linear-gradient(to right, #ffffff 0%, #C9A84C 50%, #ffffff 100%)",
-                  animation: "shimmer 5s linear infinite"
-                }}
-              >
-                — Astrologer & Vastu Expert
-              </span>
+          <div className="flex flex-col items-center text-center px-5 pt-4 space-y-4">
+            <p className="hero-text-item text-[11px] uppercase tracking-[0.2em] text-gold-primary/90">{c.hero.eyebrow}</p>
+            <h1 className="hero-text-item font-display text-[1.9rem] leading-[1.15] font-bold tracking-tight text-white">
+              {c.hero.h1}
             </h1>
-
-            <p className="hero-text-item font-body text-[15px] text-cream/80 max-w-xs leading-relaxed">
-              Unlock Your True Potential — Professional Astrology & Vastu Consultations based on ancient Vedic wisdom.
-            </p>
-
-            <div className="hero-text-item w-full pt-2">
-              <LiquidMagneticButton size="lg" className="w-full shadow-gold-primary/20 shadow-lg">
-                Book Free Consultation →
-              </LiquidMagneticButton>
+            <p className="hero-text-item font-body text-[15px] text-cream/80 max-w-sm leading-relaxed">{c.hero.sub}</p>
+            <div className="hero-text-item flex flex-col sm:flex-row gap-3 w-full ">
+              <WhatsAppLink location="hero" className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-full bg-[#25D366] text-white font-bold text-[15px] shadow-lg hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                <MessageCircle size={18} /> {c.hero.primary}
+              </WhatsAppLink>
+              <CallLink location="hero" className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-full border-2 border-gold-primary text-gold-primary font-bold text-[15px] hover:bg-gold-primary/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                <Phone size={18} /> {c.hero.secondary}
+              </CallLink>
             </div>
-          </div>
-
-          {/* ── Mobile Stats Row ── */}
-          <div className="hero-text-item grid grid-cols-4 gap-2 px-4 pt-8 pb-2">
-            {[
-              { label: "Google", val: "5.0", unit: "★" },
-              { label: "Reviews", val: "100", unit: "%" },
-              { label: "Years", val: "10", unit: "+" },
-              { label: "Analysis", val: "Free", unit: "" }
-            ].map((stat, i) => (
-              <div key={i} className="flex flex-col items-center text-center">
-                <p className="text-lg font-bold text-gold-primary font-display leading-none">
-                  {stat.val}<span className="text-sm">{stat.unit}</span>
-                </p>
-                <p className="text-[9px] text-cream/50 uppercase tracking-wider font-body mt-1">{stat.label}</p>
-              </div>
-            ))}
+            <p className="hero-text-item text-xs text-cream/60 ">{c.hero.meta}</p>
+            <div className="hero-text-item w-full glass-card rounded-2xl p-4 text-left border border-gold-primary/20">
+              <p className="font-display text-lg text-white font-semibold mb-3">{c.hero.formTitle}</p>
+              <LeadForm variant="compact" location="hero_form" />
+            </div>
+            <ul className="hero-text-item flex flex-wrap justify-center gap-x-4 gap-y-1 text-[11px] text-cream/60">
+              {c.trust.map((x) => <li key={x}>✦ {x}</li>)}
+              {hasRating() && <li>★ {SITE.rating} on Google ({SITE.reviewCount} reviews)</li>}
+            </ul>
           </div>
         </div>
       </section>
@@ -197,7 +173,7 @@ export default function Hero() {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-[90vh] flex items-center justify-center pt-32 pb-24 overflow-hidden bg-primary-bg"
+      className="relative min-h-[90vh] flex items-center justify-center pt-28 pb-24 overflow-hidden bg-primary-bg"
     >
       {/* Absolute Background Layer */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-secondary-bg/80 via-primary-bg to-primary-bg z-0" />
@@ -225,39 +201,26 @@ export default function Hero() {
         ))}
       </div>
 
-      <div ref={containerRef} className="max-w-7xl mx-auto w-full grid grid-cols-12 gap-10 items-center z-10 pt-24">
+      <div ref={containerRef} className="max-w-7xl mx-auto w-full grid grid-cols-12 gap-10 items-center z-10 pt-10 px-16">
         {/* Left: Content */}
-        <div className="col-span-6 flex flex-col items-start text-left space-y-6 relative">
-          <h1 className="hero-text-item font-display text-6xl lg:text-[4.5rem] leading-[1.1] font-bold tracking-tight pb-3">
-            <span className="text-gold-primary block mb-2 text-glow">
-              Manjul Malhotra
-            </span>
-            <span
-              className="mt-2 tracking-normal opacity-95 bg-clip-text text-transparent bg-[length:200%_auto] text-3xl lg:text-[2.8rem] font-medium leading-normal"
-              style={{
-                backgroundImage: "linear-gradient(to right, #ffffff 0%, #C9A84C 50%, #ffffff 100%)",
-                animation: "shimmer 5s linear infinite"
-              }}
-            >
-              — Astrologer & Vastu Expert
-            </span>
+        <div className="col-span-6 flex flex-col items-start text-left space-y-4 relative">
+          <p className="hero-text-item text-xs uppercase tracking-[0.25em] text-gold-primary/90">{c.hero.eyebrow}</p>
+          <h1 className="hero-text-item font-display text-4xl lg:text-[2.7rem] leading-[1.12] font-bold tracking-tight text-white">
+            {c.hero.h1}
           </h1>
-
-          <p className="hero-text-item font-body text-[20px] text-cream/80 max-w-xl leading-relaxed">
-            Unlock Your True Potential - Professional Astrology & Vastu Consultations based on ancient Vedic wisdom.
-          </p>
-
-          <div className="hero-text-item flex items-center gap-4 pt-6">
-            <LiquidMagneticButton size="lg" className="shadow-gold-primary/20 shadow-lg">
-              Book Free Consultation →
-            </LiquidMagneticButton>
-          </div>
-
-          <div className="hero-text-item glass-card p-6 rounded-2xl max-w-sm mt-6 relative flex flex-col group border-gold-primary/20">
-            <div className="absolute -top-3 -left-3 w-10 h-10 bg-gradient-gold rounded-full flex items-center justify-center text-primary-bg text-2xl font-display shadow-lg">"</div>
-            <p className="font-body text-cream/90 italic text-[14px] leading-relaxed pl-4 pr-2 mt-2">
-              &quot;Jyotish Shastra is not about fatalism. It is the light that helps you navigate your path with clarity.&quot;
-            </p>
+          <p className="hero-text-item font-body text-[18px] text-cream/80 max-w-xl leading-relaxed">{c.hero.sub}</p>
+          <div className="hero-text-item flex flex-col sm:flex-row gap-3 w-full ">
+              <WhatsAppLink location="hero" className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-full bg-[#25D366] text-white font-bold text-[15px] shadow-lg hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                <MessageCircle size={18} /> {c.hero.primary}
+              </WhatsAppLink>
+              <CallLink location="hero" className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-full border-2 border-gold-primary text-gold-primary font-bold text-[15px] hover:bg-gold-primary/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                <Phone size={18} /> {c.hero.secondary}
+              </CallLink>
+            </div>
+            <p className="hero-text-item text-xs text-cream/60 ">{c.hero.meta}</p>
+          <div className="hero-text-item glass-card p-5 rounded-2xl max-w-md w-full border-gold-primary/20">
+            <p className="font-display text-xl text-white font-semibold mb-3">{c.hero.formTitle}</p>
+            <LeadForm variant="compact" location="hero_form" />
           </div>
         </div>
 
@@ -265,26 +228,11 @@ export default function Hero() {
         <div className="col-span-6 relative flex justify-center items-center w-full min-h-[550px]">
           <CelestialBackground />
 
-          <div className="float-badge-1 absolute top-10 -right-10 glass-card p-4 rounded-3xl z-30 animate-[float_6s_ease-in-out_infinite] flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-gold-primary/20 flex items-center justify-center text-gold-primary text-xl">✨</div>
-            <div>
-              <p className="text-white font-bold text-sm leading-tight">100% Verified</p>
-              <p className="text-gold-primary/80 text-[10px] uppercase tracking-wider">Vedic Solutions</p>
-            </div>
-          </div>
-
-          <div className="float-badge-2 absolute bottom-20 -left-12 glass-card p-4 rounded-3xl shadow-2xl z-30 animate-[float_7s_ease-in-out_infinite_reverse] flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-secondary-bg flex items-center justify-center text-gold-primary text-xl">🔮</div>
-            <div>
-              <p className="text-white font-bold text-sm leading-tight">Accurate</p>
-              <p className="text-gold-primary/80 text-[10px] uppercase tracking-wider">Predictions</p>
-            </div>
-          </div>
-
           <div className="hero-astrologer relative w-full h-[550px] flex items-end justify-center z-10 group">
             <Image
               src="/images/manjul-hero.png"
-              alt="Manjul Malhotra"
+              alt="Manjul Malhotra, Vedic astrologer in Subhash Nagar, Delhi"
+              sizes="(max-width: 1280px) 40vw, 520px"
               width={600}
               height={800}
               priority
@@ -294,25 +242,10 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Stats Bar (Desktop) */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 space-x-12 flex items-center text-center z-20 font-display">
-        {[
-          { label: "Google Rating", val: "5.0", unit: "★", color: "text-gold-primary" },
-          { label: "Satisfaction", val: "100", unit: "%" },
-          { label: "Years Experience", val: "10", unit: "+" },
-          { label: "Consultations", val: "Free", unit: "", color: "text-gold-primary" }
-        ].map((stat, i) => (
-          <div key={i} className="flex items-center gap-12">
-            <div>
-              <p className="text-2xl font-bold text-white flex justify-center gap-1">
-                {stat.val}<span className={stat.color || "text-white"}>{stat.unit}</span>
-              </p>
-              <p className="text-[10px] text-cream/60 uppercase tracking-widest font-body">{stat.label}</p>
-            </div>
-            {i < 3 && <div className="w-[1px] h-6 bg-white/10" />}
-          </div>
-        ))}
-      </div>
+      <ul className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-8 z-20 text-[12px] text-cream/70 font-body">
+        {c.trust.map((x) => <li key={x}>✦ {x}</li>)}
+        {hasRating() && <li>★ {SITE.rating} on Google ({SITE.reviewCount} reviews)</li>}
+      </ul>
     </section>
   );
 }

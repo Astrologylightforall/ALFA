@@ -1,5 +1,7 @@
 "use client";
 
+import { SITE } from "@/lib/site";
+
 export default function PrivacyPolicyPage() {
   return (
     <>
@@ -11,7 +13,7 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="font-body text-base md:text-lg text-cream/70 max-w-2xl mx-auto font-medium">
-            Last updated: March 2026
+            Last updated: December 2026
           </p>
         </div>
       </section>
@@ -33,7 +35,9 @@ export default function PrivacyPolicyPage() {
               <li>Date of Birth</li>
               <li>Time of Birth</li>
               <li>Place of Birth (City, Country)</li>
-              <li>Contact Details (Email Address, Whatsapp Number)</li>
+              <li>Contact Details (Mobile / WhatsApp Number, Email Address)</li>
+              <li>Service of interest and preferred consultation mode</li>
+              <li>Which page or advertisement brought you to the site (for example campaign and click identifiers such as gclid or utm tags)</li>
             </ul>
           </div>
 
@@ -72,9 +76,30 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div className="space-y-4">
-            <h2 className="font-display text-2xl md:text-3xl text-white font-bold">6. Contact Us</h2>
+            <h2 className="font-display text-2xl md:text-3xl text-white font-bold">6. How Long We Keep Your Details</h2>
             <p>
-              If you have any questions about this Privacy Policy or wish to have your birth details deleted from our private dashboard records after a consultation, please contact us at our support desk.
+              Birth details and contact details you submit are kept only as long as needed to respond to your request, prepare your consultation and handle follow-up questions. Enquiry emails and lead records are not published or used for any purpose other than your consultation.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            <h2 className="font-display text-2xl md:text-3xl text-white font-bold">7. Advertising Measurement</h2>
+            <p>
+              If you arrive from a Google advertisement, we may store the campaign and click identifiers from the link (such as gclid and utm tags) in your browser for up to 90 days, so we can understand which advertisements lead to enquiries. Your birth details are never sent to advertising platforms.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            <h2 className="font-display text-2xl md:text-3xl text-white font-bold">8. Deleting Your Information</h2>
+            <p>
+              You can ask us to delete your birth details and contact details at any time. Message us on WhatsApp or write to us at the email address below, mention the name and phone number you used, and we will delete them and confirm.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            <h2 className="font-display text-2xl md:text-3xl text-white font-bold">9. Contact Us</h2>
+            <p>
+              For any question about this Privacy Policy or to request deletion, contact us at <a className="text-gold-primary underline" href={`mailto:${SITE.email}`}>{SITE.email}</a> or on {SITE.phone.display}.
             </p>
           </div>
         </div>

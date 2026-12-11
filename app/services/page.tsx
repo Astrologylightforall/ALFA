@@ -6,6 +6,8 @@ import { SERVICES_DATA, type Service } from '@/lib/data';
 import Link from 'next/link';
 import * as LucideIcons from 'lucide-react';
 import { useState } from 'react';
+import { trackEvent } from "@/lib/tracking";
+import { telUrl, waUrl } from "@/lib/contact-links";
 
 export default function ServicesPage() {
   const { t, language } = useTranslation();
@@ -109,7 +111,8 @@ export default function ServicesPage() {
                       View Details
                     </Link>
                     <a
-                      href={`https://wa.me/919999691464?text=${encodeURIComponent(service.whatsapp_message)}`}
+                      href={waUrl(service.whatsapp_message, "services_list")}
+                      onClick={() => trackEvent("whatsapp_click", { location: "services_list" })}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex-1 text-center bg-gradient-gold text-primary-bg font-bold px-4 py-2.5 rounded-full hover:scale-105 transition text-sm shadow-md flex items-center justify-center gap-1"

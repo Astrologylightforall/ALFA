@@ -11,7 +11,7 @@ export default function CustomCursor() {
   const isHovering = useRef(false);
   const pathname = usePathname();
   // We use max-width 768px as a basic breakpoint for avoiding custom cursor on mobile
-  const isMobile = useMediaQuery("(max-width: 768px)");
+  const isMobile = useMediaQuery("(max-width: 768px)", { initializeWithValue: false });
 
   useEffect(() => {
     if (isMobile) return;

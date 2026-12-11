@@ -11,7 +11,7 @@ export default function TermsPage() {
             Terms & Conditions
           </h1>
           <p className="font-body text-base md:text-lg text-cream/70 max-w-2xl mx-auto font-medium">
-            Last updated: March 2026
+            Last updated: December 2026
           </p>
         </div>
       </section>

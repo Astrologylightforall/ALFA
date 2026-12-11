@@ -7,6 +7,8 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { MapPin, Phone, Clock, CheckCircle2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { trackEvent } from "@/lib/tracking";
+import { telUrl, waUrl } from "@/lib/contact-links";
 
 const contactSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters" }),
@@ -79,7 +81,7 @@ export default function ContactPage() {
                 <div className="text-gold-primary mt-1 p-3 bg-gold-primary/10 rounded-full"><Phone size={24} /></div>
                 <div>
                   <h4 className="font-display text-xl font-bold text-white mb-1">Call Us</h4>
-                  <a href={`tel:${CONTACT_INFO.phoneFull}`} className="font-body text-[15px] text-gold-primary hover:text-gold-light inline-block relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-[1px] after:bottom-0 after:left-0 after:bg-gold-primary after:origin-bottom-right hover:after:scale-x-100 hover:after:origin-bottom-left after:transition-transform after:duration-300 transition-colors">{CONTACT_INFO.phone}</a>
+                  <a href={telUrl} onClick={() => trackEvent("call_click", { location: "contact" })} className="font-body text-[15px] text-gold-primary hover:text-gold-light inline-block relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-[1px] after:bottom-0 after:left-0 after:bg-gold-primary after:origin-bottom-right hover:after:scale-x-100 hover:after:origin-bottom-left after:transition-transform after:duration-300 transition-colors">{CONTACT_INFO.phone}</a>
                 </div>
               </div>
 
@@ -95,12 +97,13 @@ export default function ContactPage() {
             <div className="h-[350px] rounded-[2rem] overflow-hidden border border-gold-primary/20 shadow-[0_20px_40px_rgba(0,0,0,0.3)] mt-8 p-1 bg-surface/50 backdrop-blur-md relative group">
               <div className="w-full h-full rounded-2xl overflow-hidden relative">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14006.1834!2d77.1082!3d28.6441!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d039f00000001%3A0x0!2sSubhash%20Nagar%20New%20Delhi!5e0!3m2!1sen!2sin!4v161234567890"
+                  src={`https://www.google.com/maps?q=${encodeURIComponent(CONTACT_INFO.address)}&output=embed`}
                   width="100%"
                   height="100%"
                   style={{ border: 0, filter: 'invert(90%) hue-rotate(180deg)', mixBlendMode: 'screen' }}
                   allowFullScreen={false}
                   loading="lazy"
+                  title="Map of our Subhash Nagar office"
                   className="group-hover:scale-[1.05] transition-transform duration-700 ease-out"
                 ></iframe>
                 <div className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-primary-bg/50 via-transparent to-transparent opacity-80 mix-blend-multiply"></div>
@@ -144,7 +147,7 @@ export default function ContactPage() {
                         type="tel"
                         {...register("phone")}
                         className="w-full bg-surface/50 border border-border-accent rounded-2xl p-4 text-cream text-[15px] focus:border-gold-primary focus:bg-surface/80 focus:ring-1 focus:ring-gold-primary/50 outline-none transition-all duration-300 shadow-inner group-hover:border-gold-primary/50"
-                        placeholder="099537 46052"
+                        placeholder="98765 43210"
                       />
                       {errors.phone && <p className="absolute -bottom-5 left-2 text-red-400 text-[11px] tracking-wide font-medium">{errors.phone.message}</p>}
                     </div>

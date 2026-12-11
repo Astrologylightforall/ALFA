@@ -23,7 +23,7 @@ export function SweepHeading({ children, className = "", delay = 0, as: Tag = "h
   const container = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLHeadingElement>(null);
   const sweepRef = useRef<HTMLDivElement>(null);
-  const isMobile = useMediaQuery("(max-width: 768px)");
+  const isMobile = useMediaQuery("(max-width: 768px)", { initializeWithValue: false });
 
   useGSAP(() => {
     if (isMobile) {
@@ -84,7 +84,7 @@ export function SweepHeading({ children, className = "", delay = 0, as: Tag = "h
 // Note: For full dynamic paragraphs Splitting.js is better, but this handles simple multi-line reveals
 export function LineReveal({ children, className = "", delay = 0 }: RevealProps) {
   const container = useRef<HTMLDivElement>(null);
-  const isMobile = useMediaQuery("(max-width: 768px)");
+  const isMobile = useMediaQuery("(max-width: 768px)", { initializeWithValue: false });
 
   // We assume children is a string for simplistic splitting or we use CSS lines if possible.
   // Using pure GSAP + Splitting inside useGSAP
@@ -123,7 +123,7 @@ export function LineReveal({ children, className = "", delay = 0 }: RevealProps)
 // Bullet Points / Numbered Lists: Slide in from left
 export function ListReveal({ children, className = "", delay = 0 }: RevealProps) {
   const container = useRef<HTMLUListElement | HTMLOListElement>(null);
-  const isMobile = useMediaQuery("(max-width: 768px)");
+  const isMobile = useMediaQuery("(max-width: 768px)", { initializeWithValue: false });
 
   useGSAP(() => {
     if (!container.current) return;
@@ -163,7 +163,7 @@ export function ListReveal({ children, className = "", delay = 0 }: RevealProps)
 export function CounterReveal({ value, suffix = "", prefix = "", decimal = false, duration = 2, className = "" }: { value: number, suffix?: string, prefix?: string, decimal?: boolean, duration?: number, className?: string }) {
   const container = useRef<HTMLSpanElement>(null);
   const [displayValue, setDisplayValue] = useState("0");
-  const isMobile = useMediaQuery("(max-width: 768px)");
+  const isMobile = useMediaQuery("(max-width: 768px)", { initializeWithValue: false });
 
   useGSAP(() => {
     if (!container.current) return;

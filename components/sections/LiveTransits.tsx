@@ -1,46 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Moon, Star, Orbit } from "lucide-react";
 
+function computeMoon(date = new Date()) {
+  const year = date.getFullYear();
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+  const yy = year - Math.floor((12 - month) / 10);
+  let mm = month + 9;
+  if (mm >= 12) mm -= 12;
+  const k1 = Math.floor(365.25 * (yy + 4712));
+  const k2 = Math.floor(30.6 * mm + 0.5);
+  const k3 = Math.floor(Math.floor((yy / 100) + 49) * 0.75) - 38;
+  const jd = k1 + k2 + day + 59 - k3;
+  let ip = (jd - 2451550.1) / 29.530588853;
+  ip -= Math.floor(ip);
+  const illumination = Math.round((1 - Math.abs(0.5 - ip) * 2) * 100);
+  const phase =
+    ip < 0.03 || ip > 0.97 ? "New Moon" :
+    ip < 0.22 ? "Waxing Crescent" :
+    ip < 0.28 ? "First Quarter" :
+    ip < 0.47 ? "Waxing Gibbous" :
+    ip < 0.53 ? "Full Moon" :
+    ip < 0.72 ? "Waning Gibbous" :
+    ip < 0.78 ? "Last Quarter" : "Waning Crescent";
+  return { phase, illumination };
+}
+
 export default function LiveTransits() {
-  const [moonPhase, setMoonPhase] = useState("");
-  const [illumination, setIllumination] = useState(0);
-
-  useEffect(() => {
-    // Simple Moon Phase Calculator (approximate via Synodic Month)
-    const getMoonPhase = (date = new Date()) => {
-      const year = date.getFullYear();
-      const month = date.getMonth() + 1;
-      const day = date.getDate();
-
-      const yy = year - Math.floor((12 - month) / 10);
-      let mm = month + 9;
-      if (mm >= 12) mm -= 12;
-
-      const k1 = Math.floor(365.25 * (yy + 4712));
-      const k2 = Math.floor(30.6 * mm + 0.5);
-      const k3 = Math.floor(Math.floor((yy / 100) + 49) * 0.75) - 38;
-
-      const jd = k1 + k2 + day + 59 - k3; // Julian Day
-      let ip = (jd - 2451550.1) / 29.530588853;
-      ip -= Math.floor(ip); // Normalize to 0-1
-
-      // Illumination logic
-      const illum = Math.abs(0.5 - ip) * 2; // peaks at 1 during full moon (ip=0.5)
-      setIllumination(Math.round((1 - illum) * 100));
-
-      if (ip < 0.03 || ip > 0.97) setMoonPhase("New Moon");
-      else if (ip < 0.22) setMoonPhase("Waxing Crescent");
-      else if (ip < 0.28) setMoonPhase("First Quarter");
-      else if (ip < 0.47) setMoonPhase("Waxing Gibbous");
-      else if (ip < 0.53) setMoonPhase("Full Moon");
-      else if (ip < 0.72) setMoonPhase("Waning Gibbous");
-      else if (ip < 0.78) setMoonPhase("Last Quarter");
-      else setMoonPhase("Waning Crescent");
-    };
-    getMoonPhase();
-  }, []);
+  // Computed synchronously so the server-rendered HTML never shows "Calculating..." or 0%.
+  const { phase: moonPhase, illumination } = computeMoon();
 
   return (
     <section className="py-16 md:py-24 bg-primary-bg relative overflow-hidden border-t border-white/5">
@@ -65,7 +54,7 @@ export default function LiveTransits() {
             <div className="bg-surface/50 border border-white/10 rounded-2xl p-4 md:p-6 hover:border-gold-primary/30 transition-colors group">
               <Star size={20} className="text-gold-primary mb-3 group-hover:scale-110 transition-transform" />
               <p className="text-[10px] text-cream/50 uppercase tracking-widest font-bold">Current Phase</p>
-              <h3 className="text-xl font-display font-medium text-white mt-1">{moonPhase || "Calculating..."}</h3>
+              <h3 className="text-xl font-display font-medium text-white mt-1"><span suppressHydrationWarning>{moonPhase}</span></h3>
             </div>
 
             <div className="bg-surface/50 border border-white/10 rounded-2xl p-4 md:p-6 hover:border-gold-primary/30 transition-colors group">

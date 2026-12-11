@@ -37,7 +37,7 @@ export default function ScrambleText({
   scrambleOnHover = false, // Explicitly disabled by default and logic removed
 }: ScrambleTextProps) {
   const containerRef = useRef<HTMLSpanElement>(null);
-  const isMobile = useMediaQuery("(max-width: 768px)");
+  const isMobile = useMediaQuery("(max-width: 768px)", { initializeWithValue: false });
   const [displayChars, setDisplayChars] = useState<string[]>([]);
   const [opacities, setOpacities] = useState<number[]>([]);
 

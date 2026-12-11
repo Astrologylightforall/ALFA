@@ -1,6 +1,11 @@
 import { SERVICES_DATA } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import { Phone, MessageCircle, Clock } from 'lucide-react';
+import { CallLink, WhatsAppLink } from '@/components/ui/ContactLinks';
+import Disclaimer from '@/components/sections/Disclaimer';
+import PricingBlock from '@/components/sections/PricingBlock';
+import LeadForm from '@/components/forms/LeadForm';
+import { SITE } from '@/lib/site';
 import type { Metadata } from 'next';
 import ServiceHero from '@/components/sections/ServiceHero';
 import FAQAccordion from '@/components/ui/FAQAccordion';
@@ -15,9 +20,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const service = SERVICES_DATA.find((s) => s.slug === slug);
+  if (!service) return {};
   return {
-    title: `${service?.title} | Astrology Light For All (ALFA)`,
-    description: service?.description,
+    title: `${service.title} in Delhi`,
+    description: `${service.description} Consult Manjul Malhotra in Subhash Nagar, Delhi, or online across India.`,
+    alternates: { canonical: `/services/${service.slug}` },
   };
 }
 
@@ -30,9 +37,10 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   }
 
   const faqs = [
-    { q: `What details do you need for ${service.title}?`, a: "I need your exact date of birth, time of birth, and place of birth to calculate your planetary chart accurately." },
-    { q: "Is the session recorded?", a: "Yes, you can request a recording of the session, or take notes during our call for future reference." },
-    { q: "Can I ask multiple questions?", a: "Absolutely. During your consultation, we can address specific questions about career, family, health, or remedies regarding the main topic." }
+    { q: `What details do you need for ${service.title}?`, a: "Your date of birth, time of birth and place of birth, so your chart can be calculated correctly." },
+    { q: "How long is a session?", a: SITE.pricing.sessionLength ? `A typical session is ${SITE.pricing.sessionLength}.` : "Session length is confirmed when you book." },
+    { q: "Can I ask multiple questions?", a: "Yes. During your consultation you can ask about career, family or other areas related to the main topic." },
+    { q: "Is this a guarantee of results?", a: "No. Astrology is offered as personal guidance to help you think through decisions." },
   ];
 
   return (
@@ -100,34 +108,37 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               </div>
 
               <div className="space-y-4 pt-6 border-t border-border-accent/50">
-                <a 
-                  href={`tel:+919953746052`} 
-                  className="magnetic relative overflow-hidden group w-full flex items-center justify-center gap-2 bg-gradient-gold text-primary-bg font-bold py-4 rounded-full hover:scale-105 transition-transform shadow-[0_10px_20px_rgba(201,168,76,0.3)] text-[15px]"
+                <CallLink
+                  location="service_page"
+                  className="magnetic relative overflow-hidden group w-full flex items-center justify-center gap-2 bg-gradient-gold text-primary-bg font-bold py-4 min-h-[48px] rounded-full hover:scale-105 transition-transform shadow-[0_10px_20px_rgba(201,168,76,0.3)] text-[15px]"
                 >
                   <span className="relative z-10 flex items-center gap-2">
                     <Phone size={18} /> Call Manjul Ji
                   </span>
-                  <span className="absolute top-0 -left-[100%] w-[50%] h-full bg-gradient-to-r from-transparent via-white/50 to-transparent skew-x-[-20deg] animate-[shimmer_3s_infinite_linear]" />
-                </a>
-                
-                <a 
-                  href={`https://wa.me/919999691464?text=${encodeURIComponent(service.whatsapp_message || "Namaste Manjul ji, I am interested in a consultation.")}`} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="magnetic w-full flex items-center justify-center gap-2 border-[1.5px] border-gold-primary/50 text-gold-primary font-bold py-4 rounded-full hover:bg-gold-primary/10 hover:border-gold-primary transition-colors text-[15px]"
+                </CallLink>
+
+                <WhatsAppLink
+                  location={`service_${service.slug}`}
+                  message={service.whatsapp_message}
+                  className="w-full flex items-center justify-center gap-2 border-[1.5px] border-gold-primary/50 text-gold-primary font-bold py-4 min-h-[48px] rounded-full hover:bg-gold-primary/10 hover:border-gold-primary transition-colors text-[15px]"
                 >
-                  <MessageCircle size={18} className="group-hover:animate-bounce" />
+                  <MessageCircle size={18} />
                   WhatsApp Message
-                </a>
+                </WhatsAppLink>
+                <div className="pt-4 border-t border-border-accent/50">
+                  <LeadForm variant="compact" defaultService={service.slug === "kundali-matching" ? "Kundali matching" : service.slug === "career-astrology" ? "Career" : service.slug === "marriage-astrology" ? "Marriage" : service.slug === "gemstone-consultation" ? "Gemstone consultation" : service.slug === "kundali-reading" ? "Kundali reading" : "Other"} location={`service_${service.slug}_form`} />
+                </div>
               </div>
 
               <p className="text-[11px] text-center text-cream/40 uppercase tracking-widest font-semibold pt-2">
-                100% Private & Confidential
+                Private &amp; Confidential
               </p>
+              <Disclaimer className="text-center" />
             </div>
           </div>
         </div>
       </section>
+      <PricingBlock />
     </>
   );
 }

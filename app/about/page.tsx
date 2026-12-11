@@ -2,20 +2,21 @@
 
 import { useRef, MouseEvent } from "react";
 import { useTranslation } from "@/components/providers/LanguageProvider";
-import { CONTACT_INFO } from "@/lib/data";
 import { Eye, Heart, Lightbulb, Shield } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useMediaQuery } from "usehooks-ts";
 import { SweepHeading, LineReveal } from "@/components/ui/AnimatedText";
 import Image from "next/image";
+import { trackEvent } from "@/lib/tracking";
+import { telUrl, waUrl } from "@/lib/contact-links";
 
 export default function AboutPage() {
   const { t } = useTranslation();
   const bioRef = useRef<HTMLElement>(null);
   const expertiseRef = useRef<HTMLElement>(null);
   const valuesRef = useRef<HTMLElement>(null);
-  const isMobile = useMediaQuery("(max-width: 768px)");
+  const isMobile = useMediaQuery("(max-width: 768px)", { initializeWithValue: false });
 
   const expertiseTags = [
     "Janam Kundali Analysis", "Ashtakoota Milan", "Mangal Dosha",
@@ -243,11 +244,11 @@ export default function AboutPage() {
           <h2 className="font-display text-4xl md:text-6xl font-bold text-[#0A0812] tracking-tight">Ready to Begin Your Journey?</h2>
           <p className="font-body text-lg font-bold text-primary-bg/80 max-w-lg mx-auto">Book your free initial horoscope analysis with Manjul ji today.</p>
           <div className="flex flex-col sm:flex-row justify-center gap-5 pt-8">
-            <a href={`tel:${CONTACT_INFO.phoneFull}`} className="magnetic relative overflow-hidden group bg-[#0A0812] text-gold-primary font-bold px-10 py-4 rounded-full hover:scale-105 transition-transform shadow-[0_10px_20px_rgba(10,8,18,0.2)] flex items-center justify-center text-[15px]">
+            <a href={telUrl} onClick={() => trackEvent("call_click", { location: "about" })} className="magnetic relative overflow-hidden group bg-[#0A0812] text-gold-primary font-bold px-10 py-4 rounded-full hover:scale-105 transition-transform shadow-[0_10px_20px_rgba(10,8,18,0.2)] flex items-center justify-center text-[15px]">
               <span className="relative z-10">Call Now</span>
               <span className="absolute top-0 -left-[100%] w-[50%] h-full bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[-20deg] animate-shimmer" />
             </a>
-            <a href={`https://wa.me/${CONTACT_INFO.whatsapp}?text=Namaste`} className="magnetic border-[2px] border-[#0A0812] text-[#0A0812] font-bold px-10 py-4 rounded-full hover:bg-[#0A0812]/5 transition flex items-center justify-center text-[15px]">
+            <a href={waUrl(undefined, "about")} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("whatsapp_click", { location: "about" })} className="magnetic border-[2px] border-[#0A0812] text-[#0A0812] font-bold px-10 py-4 rounded-full hover:bg-[#0A0812]/5 transition flex items-center justify-center text-[15px]">
               WhatsApp Now
             </a>
           </div>

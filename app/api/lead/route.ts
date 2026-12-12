@@ -51,7 +51,9 @@ export async function POST(req: Request) {
   const stored: Lead = { ...lead, id: `L-${randomBytes(4).toString("hex").toUpperCase()}`, status: "New", adminNotes: "" };
   try {
     await store.put("leads", stored.id, stored);
-    if (storageDurable) results.push(true);
+    // Even temporary storage means the lead reached the server; the admin panel warns when storage is not durable.
+    results.push(true);
+    if (!storageDurable) console.warn("Lead saved to temporary storage only. Set Upstash Redis env vars so leads survive restarts.");
   } catch (e) {
     console.error("lead store failed", e instanceof Error ? e.message : "unknown");
   }

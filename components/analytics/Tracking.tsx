@@ -21,25 +21,27 @@ export default function Tracking() {
   if (pathname?.startsWith("/admin") || pathname?.startsWith("/consultation-room")) return null;
   if (typeof window !== "undefined" && localStorage.getItem("alfa-consent") === "denied") return null;
 
-  if (GTM) {
-    return (
-      <Script id="gtm" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-var f=document.getElementsByTagName('script')[0],j=document.createElement('script');j.async=true;
-j.src='https://www.googletagmanager.com/gtm.js?id=${GTM}';f.parentNode.insertBefore(j,f);`}
-      </Script>
-    );
-  }
-
+  // GA4 is sent directly with gtag.js; GTM (if set) stays loaded for Google Ads and other tags.
+  // Do NOT also add a GA4 configuration or GA4 event tag in GTM, or every hit would be counted twice.
   const first = GA4 || ADS;
-  if (!first) return null;
   return (
     <>
-      <Script src={`https://www.googletagmanager.com/gtag/js?id=${first}`} strategy="afterInteractive" />
-      <Script id="gtag-init" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;
-gtag('js',new Date());${GA4 ? `gtag('config','${GA4}');` : ""}${ADS ? `gtag('config','${ADS}');` : ""}`}
-      </Script>
+      {GTM && (
+        <Script id="gtm" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+var f=document.getElementsByTagName('script')[0],j=document.createElement('script');j.async=true;
+j.src='https://www.googletagmanager.com/gtm.js?id=${GTM}';f.parentNode.insertBefore(j,f);`}
+        </Script>
+      )}
+      {first && (
+        <>
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${first}`} strategy="afterInteractive" />
+          <Script id="gtag-init" strategy="afterInteractive">
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;
+gtag('js',new Date());${GA4 ? `gtag('config','${GA4}');` : ""}${!GTM && ADS ? `gtag('config','${ADS}');` : ""}`}
+          </Script>
+        </>
+      )}
     </>
   );
 }

@@ -62,11 +62,12 @@ Nothing loads if `localStorage["alfa-consent"] === "denied"`. No cookie banner i
 
 ## Google Tag Manager (container GTM-WBF8LRG2) and GA4
 
-The site loads GTM-WBF8LRG2 on every public page (never on /admin or /consultation-room). Because GTM is used, GA4 and Google Ads
-tags are configured **inside the GTM container**, not in the site code. In GTM:
+The site loads GTM-WBF8LRG2 and sends GA4 (`G-XB0JNSVWBS`) **directly** with gtag.js on every public page (never on /admin or
+/consultation-room). **Do not add a GA4 Configuration or GA4 Event tag in GTM**, or every hit is counted twice. Use GTM for Google Ads
+conversion tags. The `dataLayer` events below are still pushed for GTM triggers. In GA4 the events arrive on their own;
+in GTM (Ads only):
 
-1. **GA4 Configuration tag**: Measurement ID `G-XXXXXXXXXX`, trigger All Pages. (Create the GA4 property and data stream first.)
-2. **GA4 Event tags** with Custom Event triggers. The site pushes these `dataLayer` events:
+1. The site pushes these `dataLayer` events (they also go to GA4 directly):
 
 | Event | When it fires | Parameters |
 |---|---|---|
@@ -78,9 +79,9 @@ tags are configured **inside the GTM container**, not in the site code. In GTM:
 | `whatsapp_click`, `call_click`, `email_click` | contact links tapped | location |
 | `cta_click`, `directions_click` | buttons | location |
 
-3. **Mark key events (conversions) in GA4**: Admin, Events, toggle "Mark as key event" for `generate_lead`, `booking_submit`,
+2. **Mark key events (conversions) in GA4**: Admin, Events, toggle "Mark as key event" for `generate_lead`, `booking_submit`,
    `whatsapp_click` and `call_click` (they appear after they have fired once).
-4. **Google Ads conversions**: create a Conversion Linker tag (All Pages) and Ads Conversion tags triggered by `generate_lead`
+3. **Google Ads conversions**: create a Conversion Linker tag (All Pages) and Ads Conversion tags triggered by `generate_lead`
    (lead), `whatsapp_click` and `call_click`. In GTM use Preview mode to confirm each fires once.
 
-The site's own gtag code is switched off while GTM is active, so nothing is double counted.
+GA4 events use the same names as the table, so reports and key events line up.

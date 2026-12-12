@@ -1,6 +1,6 @@
 "use client";
 
-import { GTM_ID } from "@/lib/ids";
+import { GTM_ID, GA4_ID } from "@/lib/ids";
 
 export type TrackEventName =
   | "booking_start"
@@ -29,8 +29,8 @@ export function trackEvent(event: TrackEventName, params: Params = {}) {
   const payload = { event, page_path: window.location.pathname, ...params };
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push(payload);
-  // gtag.js (when GTM is not used). With GTM, gtag is a dataLayer shim and would double-send, so only call if GTM absent.
-  if (typeof window.gtag === "function" && !GTM_ID) {
+  // GA4 is sent directly with gtag.js. (Ads conversions are fired by GTM when it is present.)
+  if (typeof window.gtag === "function" && GA4_ID) {
     const { event: _e, ...rest } = payload;
     void _e;
     window.gtag("event", event, rest);

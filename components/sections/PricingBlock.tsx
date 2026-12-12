@@ -1,13 +1,11 @@
 "use client";
 
-import { useTranslation } from "@/components/providers/LanguageProvider";
 import { copy } from "@/lib/copy";
 import { SITE } from "@/lib/site";
 
 /** Reads from lib/site.ts. Numbers stay hidden until confirmed. */
 export default function PricingBlock() {
-  const { language } = useTranslation();
-  const c = copy[language].pricing;
+  const c = copy.pricing;
   const { startingFrom, sessionLength } = SITE.pricing;
   return (
     <section className="border-b border-border-accent bg-secondary-bg py-12 md:py-16">

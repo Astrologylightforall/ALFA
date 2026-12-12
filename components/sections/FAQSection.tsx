@@ -1,17 +1,15 @@
 "use client";
 
-import { useTranslation } from "@/components/providers/LanguageProvider";
 import { copy } from "@/lib/copy";
 import FAQAccordion from "@/components/ui/FAQAccordion";
 
 export default function FAQSection() {
-  const { language } = useTranslation();
-  const c = copy[language].faq;
+  const c = copy.faq;
   const faqs = c.items.map(([q, a]) => ({ q, a }));
   const ld = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: copy.en.faq.items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+    mainEntity: copy.faq.items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   };
   return (
     <section className="section bg-primary-bg border-b border-border-accent">

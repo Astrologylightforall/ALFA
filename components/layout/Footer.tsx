@@ -21,7 +21,7 @@ export default function Footer() {
       <div className="wrap grid gap-10 md:grid-cols-4">
         <div className="space-y-4">
           <Link href="/" className="flex items-center gap-3" aria-label="ALFA home">
-            <Image src="/images/logo.png" alt="ALFA logo" width={40} height={40} className="h-10 w-10 rounded-full" />
+            <Image src="/images/logo.webp" alt="ALFA logo" width={40} height={40} className="h-10 w-10 rounded-full" />
             <span className="font-display text-xl font-semibold text-white">ALFA</span>
           </Link>
           <p className="text-sm text-cream/70">Ancient wisdom. Honest guidance.</p>
@@ -47,6 +47,7 @@ export default function Footer() {
             <li><Link href="/contact" className={a}>Contact</Link></li>
             <li><Link href="/privacy" className={a}>Privacy Policy</Link></li>
             <li><Link href="/terms" className={a}>Terms</Link></li>
+            <li><Link href="/site-map" className={a}>Sitemap</Link></li>
           </ul>
         </div>
 

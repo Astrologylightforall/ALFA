@@ -1,15 +1,13 @@
 "use client";
 
 import { MapPin, Clock, Phone } from "lucide-react";
-import { useTranslation } from "@/components/providers/LanguageProvider";
 import { copy } from "@/lib/copy";
 import { SITE } from "@/lib/site";
 import { CallLink, DirectionsLink } from "@/components/ui/ContactLinks";
 
 /** Location block. The map iframe is lazy-loaded and built from the exact address. */
 export default function LocationCard({ location = "location" }: { location?: string }) {
-  const { language } = useTranslation();
-  const c = copy[language].location;
+  const c = copy.location;
   const embed = `https://www.google.com/maps?q=${encodeURIComponent(SITE.address.full)}&output=embed`;
   return (
     <section className="section bg-secondary-bg border-b border-border-accent">

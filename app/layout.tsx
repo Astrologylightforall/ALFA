@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans, Noto_Sans_Devanagari } from "next/font/google";
-import { LanguageProvider } from "@/components/providers/LanguageProvider";
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import StickyMobileBar from "@/components/layout/StickyMobileBar";
@@ -21,13 +20,6 @@ const cormorant = Cormorant_Garamond({
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-});
-
-const notoDevanagari = Noto_Sans_Devanagari({
-  variable: "--font-noto-devanagari",
-  subsets: ["devanagari"],
   weight: ["400", "500", "700"],
   display: "swap",
 });
@@ -77,9 +69,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${cormorant.variable} ${dmSans.variable} ${notoDevanagari.variable} antialiased`}
+        className={`${cormorant.variable} ${dmSans.variable} antialiased`}
       >
-        <LanguageProvider>
           <Tracking />
           <SchemaMarkup />
           <Header />
@@ -89,7 +80,6 @@ export default function RootLayout({
           <Footer />
           <StickyMobileBar />
           <FloatingWhatsApp />
-        </LanguageProvider>
       </body>
     </html>
   );

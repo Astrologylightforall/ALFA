@@ -44,7 +44,7 @@ export default function SchemaMarkup() {
     jobTitle: "Vedic Astrologer",
     worksFor: { "@id": `${SITE.url}/#business` },
     url: `${SITE.url}/about`,
-    image: `${SITE.url}/images/manjul-hero.png`,
+    image: `${SITE.url}/images/manjul-hero.webp`,
   };
 
   return (

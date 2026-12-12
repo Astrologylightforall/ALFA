@@ -39,7 +39,7 @@ Do not set a GTM ID and Ads labels together, or conversions will be double count
 1. Open https://tagassistant.google.com, click **Add domain**, enter the site URL (add `?gclid=test123` to test attribution).
 2. In the connected tab: click a WhatsApp button, a Call button and Get Directions; each should show the matching event in the left panel with its `location`.
 3. Submit the form with test data (name, a valid 10-digit mobile starting 6–9, consent ticked). You should see `lead_form_submit`, then the `/thank-you` page. Confirm the lead email arrives and contains the `gclid`.
-4. In Google Ads → Goals → Conversions, status becomes "Recording conversions" after the first real event (can take up to 24h).
+4. In Google Ads → Goals, Conversions, status becomes "Recording conversions" after the first real event (can take up to 24h).
 5. DevTools check without any tool: in the console run `dataLayer` and confirm the events above are present.
 
 ## Consent

@@ -1,11 +1,9 @@
 "use client";
 
-import { useTranslation } from "@/components/providers/LanguageProvider";
 import { copy } from "@/lib/copy";
 
 export default function HowItWorks() {
-  const { language } = useTranslation();
-  const c = copy[language].how;
+  const c = copy.how;
   return (
     <section className="section bg-primary-bg border-b border-border-accent">
       <div className="wrap">

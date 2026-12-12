@@ -68,7 +68,7 @@ export default async function BlogListingPage({ searchParams }: PageProps) {
                 <Link href={`/blog/${featuredPost.slug}`} className="before:absolute before:inset-0">{featuredPost.title}</Link>
               </h2>
               <p className="mt-4 max-w-3xl text-cream/75">{featuredPost.excerpt}</p>
-              <span className="mt-5 inline-block text-sm font-semibold text-gold-primary">Read article →</span>
+              <span className="mt-5 inline-block text-sm font-semibold text-gold-primary">Read article</span>
             </article>
           )}
 
@@ -80,7 +80,7 @@ export default async function BlogListingPage({ searchParams }: PageProps) {
                   <Link href={`/blog/${post.slug}`} className="before:absolute before:inset-0">{post.title}</Link>
                 </h3>
                 <p className="mt-3 flex-1 text-sm text-cream/70">{post.excerpt}</p>
-                <span className="mt-5 text-sm font-semibold text-gold-primary">Read article →</span>
+                <span className="mt-5 text-sm font-semibold text-gold-primary">Read article</span>
               </article>
             ))}
           </div>

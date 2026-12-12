@@ -4,7 +4,6 @@ import { SITE } from '@/lib/site';
 export interface Service {
   slug: string;
   title: string;
-  title_hindi: string;
   description: string;
   cta: string;
   href: string;
@@ -18,9 +17,8 @@ export const SERVICES_DATA: Service[] = [
   {
     slug: "kundali-reading",
     title: "Kundali Reading",
-    title_hindi: "कुंडली पाठन",
     description: "In-depth analysis of your Janam Kundali — planetary positions, houses, doshas, and life path predictions.",
-    cta: "Learn More →",
+    cta: "Learn more",
     href: "/services/kundali-reading",
     icon: 'FileText', 
     category: "Astrology",
@@ -30,9 +28,8 @@ export const SERVICES_DATA: Service[] = [
   {
     slug: "kundali-matching",
     title: "Kundali Matching",
-    title_hindi: "कुंडली मिलान",
     description: "Expert Ashtakoota Milan across 36 gunas — Mangal Dosha, Nadi Dosha & Bhakoot Dosha analysis before marriage.",
-    cta: "Learn More →",
+    cta: "Learn more",
     href: "/services/kundali-matching",
     icon: 'Heart',
     category: "Marriage",
@@ -42,9 +39,8 @@ export const SERVICES_DATA: Service[] = [
   {
     slug: "career-astrology",
     title: "Career Astrology",
-    title_hindi: "कैरियर ज्योतिष",
     description: "Planetary guidance for career obstacles, job changes, business decisions, and financial investments.",
-    cta: "Learn More →",
+    cta: "Learn more",
     href: "/services/career-astrology",
     icon: 'Briefcase',
     category: "Astrology",
@@ -54,9 +50,8 @@ export const SERVICES_DATA: Service[] = [
   {
     slug: "marriage-astrology",
     title: "Marriage Astrology",
-    title_hindi: "विवाह ज्योतिष",
     description: "Horoscope compatibility, Vivah Muhurat selection, and Vedic remedies for delayed or troubled marriages.",
-    cta: "Learn More →",
+    cta: "Learn more",
     href: "/services/marriage-astrology",
     icon: 'UserPlus',
     category: "Marriage",
@@ -66,9 +61,8 @@ export const SERVICES_DATA: Service[] = [
   {
     slug: "gemstone-consultation",
     title: "Gemstone Consultation",
-    title_hindi: "रत्न परामर्श",
     description: "Chart-based guidance on whether a gemstone may suit you, which one, and how to choose it responsibly.",
-    cta: "Learn More →",
+    cta: "Learn more",
     href: "/services/gemstone-consultation",
     icon: 'Gem',
     category: "Astrology",
@@ -78,9 +72,8 @@ export const SERVICES_DATA: Service[] = [
   {
     slug: "vastu-remedies",
     title: "Vastu Guidance",
-    title_hindi: "वास्तु मार्गदर्शन",
     description: "Practical Vastu Shastra guidance for homes, offices and shops.",
-    cta: "Learn More →",
+    cta: "Learn more",
     href: "/services/vastu-remedies",
     icon: 'Home',
     category: "Vastu",
@@ -90,9 +83,8 @@ export const SERVICES_DATA: Service[] = [
   {
     slug: "horoscope-2027",
     title: "2027 Horoscope",
-    title_hindi: "2027 राशिफल",
     description: "Yearly guidance by moon sign: major transits, Dasha context and practical focus areas for 2027.",
-    cta: "Learn More →",
+    cta: "Learn more",
     href: "/services/horoscope-2027",
     icon: 'Calendar',
     category: "Astrology",
@@ -105,7 +97,7 @@ export const SERVICES_DATA: Service[] = [
 /** Only confirmed facts. Items with no confirmed value are omitted, never shown as 0. */
 export const STATS_DATA: { number: string; label: string; sublabel: string }[] = [
   ...(SITE.rating !== null && SITE.reviewCount !== null
-    ? [{ number: `${SITE.rating.toFixed(1)}★`, label: "Google Rating", sublabel: `From ${SITE.reviewCount} Google reviews` }]
+    ? [{ number: `${SITE.rating.toFixed(1)}`, label: "Google Rating", sublabel: `From ${SITE.reviewCount} Google reviews` }]
     : []),
   ...(SITE.yearsExperience !== null
     ? [{ number: `${SITE.yearsExperience}+`, label: "Years of Experience", sublabel: "Vedic Astrology" }]

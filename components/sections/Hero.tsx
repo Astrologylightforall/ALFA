@@ -2,15 +2,13 @@
 
 import Image from "next/image";
 import { Phone, MessageCircle, Check } from "lucide-react";
-import { useTranslation } from "@/components/providers/LanguageProvider";
 import { copy } from "@/lib/copy";
 import { SITE, hasRating } from "@/lib/site";
 import { CallLink, WhatsAppLink } from "@/components/ui/ContactLinks";
 import LeadForm from "@/components/forms/LeadForm";
 
 export default function Hero() {
-  const { language } = useTranslation();
-  const c = copy[language];
+  const c = copy;
   return (
     <section className="border-b border-border-accent bg-primary-bg">
       <div className="wrap grid items-start gap-10 py-12 md:py-20 lg:grid-cols-12 lg:gap-14">
@@ -33,10 +31,10 @@ export default function Hero() {
           </ul>
 
           <div className="mt-10 flex items-center gap-4 border-t border-border-accent pt-6">
-            <Image src="/images/manjul-hero.png" alt="Manjul Malhotra, Vedic astrologer in Subhash Nagar, Delhi" width={112} height={112} priority sizes="56px" className="h-14 w-14 rounded-full border border-border-accent bg-surface object-cover object-top" />
+            <Image src="/images/manjul-hero.webp" alt="Manjul Malhotra, Vedic astrologer in Subhash Nagar, Delhi" width={112} height={112} priority sizes="56px" className="h-14 w-14 rounded-full border border-border-accent bg-surface object-cover object-top" />
             <div>
               <p className="font-display text-xl font-semibold text-white">Manjul Malhotra</p>
-              <p className="text-sm text-muted-text">{language === "hi" ? "वैदिक ज्योतिषी · सुभाष नगर, नई दिल्ली" : "Vedic astrologer · Subhash Nagar, New Delhi"}</p>
+              <p className="text-sm text-muted-text">{"Vedic astrologer · Subhash Nagar, New Delhi"}</p>
             </div>
           </div>
         </div>

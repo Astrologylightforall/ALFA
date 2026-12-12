@@ -4,15 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**ALFA (Astrology Light For All)** is a modern Next.js 16 website for a Vedic astrology consultation service. It features a bilingual interface (English/Hindi), 3D visual effects, an admin dashboard, and a simple file-based CMS for blog management.
+**ALFA (Astrology Light For All)** is a modern Next.js 16 website for a Vedic astrology consultation service. It features an English-only interface, a quiet editorial design, an admin dashboard, and a simple file-based CMS for blog management.
 
 - **Framework**: Next.js 16 with App Router (React 19, TypeScript)
 - **Styling**: Tailwind CSS v4 with PostCSS
-- **Animations**: GSAP, Framer Motion, React Three Fiber (Three.js)
+- **Animations**: minimal CSS transitions (Framer Motion only on /consultation-room)
 - **Content**: MDX/markdown-based blog system
 - **Admin**: Protected dashboard for managing blogs and appointments
 - **Email**: Nodemailer integration for form submissions and notifications
-- **Internationalization**: Custom LanguageProvider (en/hi)
+- **Copy**: English only. Shared text lives in `lib/copy.ts`; business data in `lib/site.ts`
 
 ## Development Commands
 
@@ -81,7 +81,6 @@ components/
 - **Static Data**: `lib/data.ts` contains `SERVICES_DATA`, `TESTIMONIALS_DATA`, `STATS_DATA`, `CONTACT_INFO`
 - **Blog Content**: Markdown files in `content/blog/` with frontmatter (title, date, image, published)
 - **Blog API**: `app/api/blogs/route.ts` reads/writes to `content/blog/` directory (file-based CMS)
-- **Localization**: JSON files in `locales/` (`en.json`, `hi.json`) — accessed via LanguageProvider
 
 ### Key Utilities (`lib/`)
 - `data.ts`: Centralized static content (services, testimonials, contact info)
@@ -95,16 +94,6 @@ components/
 - **CSS Variables**: Font families use CSS custom properties (`--font-cormorant`, etc.)
 - **Custom UI**: MysticBall, CustomCursor, AnimatedGrain for visual flair
 
-### 3D & Advanced Graphics
-- `@react-three/fiber` + `@react-three/drei` for 3D scenes
-- Components: `HeroStars`, `Starfield` (Three.js scenes)
-- GSAP used for scroll-triggered animations (`@gsap/react`, `gsap`, `ScrollTrigger`)
-
-### Internationalization
-- `LanguageProvider` (components/providers/LanguageProvider.tsx) manages `lang` context
-- Languages: English ('en'), Hindi ('hi')
-- Static translations stored in `locales/*.json`
-- UI toggles language; text content switches accordingly
 
 ### Authentication & Middleware
 - Simple cookie-based session: `alfa_admin_session` = 'authenticated'
@@ -147,7 +136,6 @@ Required for email functionality (stored in `.env.local`):
 - **Authentication**: Cookie-based session is NOT secure for production; only suitable for demo/personal use. No password hashing beyond plain text comparison (admin login appears to be hardcoded or simple check).
 - **Email Configuration**: Without `GMAIL_APP_PASSWORD`, form submissions fail silently (returns 500 with warning in logs). Use a Google account with 2FA and generate App Password.
 - **Next.js Version**: 16.1.7 — ensure compatibility with React 19 and new features (e.g., `next/font`, `next/image` optimized)
-- **Three.js**: Large bundle; ensure lazy-loading if page performance suffers.
 - **Tailwind v4**: Uses `@tailwindcss/postcss` plugin; ensure PostCSS is configured correctly.
 
 ## File Locations of Interest
@@ -166,7 +154,6 @@ Required for email functionality (stored in `.env.local`):
 - **Test email locally**: Ensure `.env.local` has Gmail credentials; use real Gmail with App Password (not regular password)
 - **Add new service**: Add entry to `SERVICES_DATA` in `lib/data.ts`; create dynamic `[slug]` page will auto-render.
 - **Add new blog**: Use admin panel or manually create `.md` file in `content/blog/` with frontmatter.
-- **Internationalization**: Add new keys to `locales/en.json` and `locales/hi.json`; use `useLanguage()` hook to access `t()` function.
 
 ## Testing
 
@@ -190,3 +177,7 @@ No formal test suite exists. Manual testing approach:
 - Static assets in `public/`
 - Environment variables must be set in Vercel project settings for production email
 - Build command: `npm run build`, output in `.next/`
+
+## Images, sitemap and LLM files
+- Images are WebP in `public/images/` (the favicon `app/icon.png` must stay PNG).
+- `/sitemap.xml` (app/sitemap.ts), HTML sitemap at `/site-map`, `/llms.txt` and `/llms-full.txt` are generated from `lib/site.ts`, `lib/data.ts`, `lib/landing-pages.ts` and `content/blog`.

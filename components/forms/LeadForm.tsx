@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTranslation } from "@/components/providers/LanguageProvider";
 import { copy } from "@/lib/copy";
 import { trackEvent, getAttribution } from "@/lib/tracking";
 
@@ -23,8 +22,7 @@ interface Props {
 }
 
 export default function LeadForm({ variant = "full", defaultService = "Kundali reading", location, className = "" }: Props) {
-  const { language } = useTranslation();
-  const c = copy[language].form;
+  const c = copy.form;
   const router = useRouter();
   const full = variant === "full";
   const [busy, setBusy] = useState(false);
@@ -60,7 +58,6 @@ export default function LeadForm({ variant = "full", defaultService = "Kundali r
           website: v("website"), // honeypot
           source: location,
           page: window.location.pathname,
-          language,
           attribution: getAttribution(),
         }),
       });

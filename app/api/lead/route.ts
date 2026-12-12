@@ -50,7 +50,6 @@ export async function POST(req: Request) {
     pob: clip(body.pob, 100),
     source: clip(body.source, 60),
     page: clip(body.page, 100),
-    language: clip(body.language, 5),
     attribution: Object.fromEntries(
       Object.entries((body.attribution as Record<string, unknown>) || {}).slice(0, 10).map(([k, v]) => [clip(k, 30), clip(v, 200)])
     ),

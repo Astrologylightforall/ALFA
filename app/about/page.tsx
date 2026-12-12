@@ -28,7 +28,7 @@ export default function AboutPage() {
       <section className="section bg-secondary-bg border-b border-border-accent">
         <div className="wrap grid items-start gap-10 md:grid-cols-5 md:gap-14">
           <div className="md:col-span-2 overflow-hidden rounded-lg border border-border-accent bg-surface">
-            <Image src="/images/manjul-about.png" alt="Manjul Malhotra, Vedic astrologer in Subhash Nagar, Delhi" width={700} height={700} priority sizes="(max-width: 768px) 90vw, 400px" className="h-auto w-full" />
+            <Image src="/images/manjul-about.webp" alt="Manjul Malhotra, Vedic astrologer in Subhash Nagar, Delhi" width={700} height={700} priority sizes="(max-width: 768px) 90vw, 400px" className="h-auto w-full" />
           </div>
           <div className="space-y-5 md:col-span-3 lead">
             <p>With deep roots in classical Jyotish Shastra, my journey into Vedic astrology began with a commitment to understanding the patterns of human life. Astrology is not merely a tool for prediction, but a science of awareness that helps people navigate their decisions with insight.</p>

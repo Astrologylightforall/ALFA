@@ -1,17 +1,14 @@
 "use client";
 
 import { FEATURES_DATA } from "@/lib/data";
-import { useTranslation } from "@/components/providers/LanguageProvider";
 
 export default function WhyChooseALFA() {
-  const { language } = useTranslation();
-  const hi = language === "hi";
   return (
     <section className="section bg-primary-bg border-b border-border-accent">
       <div className="wrap">
         <div className="max-w-2xl">
-          <p className="eyebrow">{hi ? "हमारा तरीका" : "Our approach"}</p>
-          <h2 className="h2 mt-3">{hi ? "ALFA क्यों" : "Why consult ALFA"}</h2>
+          <p className="eyebrow">{"Our approach"}</p>
+          <h2 className="h2 mt-3">{"Why consult ALFA"}</h2>
         </div>
         <div className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
           {FEATURES_DATA.map((f) => {

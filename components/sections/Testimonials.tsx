@@ -1,14 +1,12 @@
 "use client";
 
-import { useTranslation } from "@/components/providers/LanguageProvider";
 import { copy } from "@/lib/copy";
 import { SITE } from "@/lib/site";
 import { TESTIMONIALS, MIN_TESTIMONIALS } from "@/data/testimonials";
 
 /** Hidden until at least MIN_TESTIMONIALS real reviews exist in data/testimonials.ts. */
 export default function Testimonials() {
-  const { language } = useTranslation();
-  const c = copy[language].testimonials;
+  const c = copy.testimonials;
   if (TESTIMONIALS.length < MIN_TESTIMONIALS) return null;
   return (
     <section className="section bg-primary-bg border-b border-border-accent">

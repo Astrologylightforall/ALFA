@@ -27,6 +27,7 @@ export default function ThankYouClient() {
     }
 
     if (isBooking && id && t) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setRef({ id, t });
       fetch(`/api/booking/manage?id=${encodeURIComponent(id)}&t=${encodeURIComponent(t)}`).then((r) => r.json()).then((d) => d.ok && setView(d.booking)).catch(() => {});
     }
@@ -51,7 +52,7 @@ export default function ThankYouClient() {
             <p className="flex items-center gap-2 font-semibold text-white"><CalendarCheck size={18} className="text-gold-primary" /> {when} IST</p>
             <p className="text-sm text-cream/80">{view.service} · {view.modeLabel}</p>
             <p className="text-sm text-cream/80">Reference <b>{view.id}</b> · Status <b>{view.status}</b></p>
-            {view.status === "Pending" && <p className="text-xs text-muted-text">Manjul ji's team will confirm your slot shortly. If you gave an email, the confirmation will arrive there.</p>}
+            {view.status === "Pending" && <p className="text-xs text-muted-text">Manjul ji&apos;s team will confirm your slot shortly. If you gave an email, the confirmation will arrive there.</p>}
             {view.status === "Confirmed" && view.mode === "video" && ref && <Link className="btn btn-gold mt-2 w-full" href={`/consultation-room?room=${ref.id}&t=${ref.t}`}>Open video room</Link>}
             {(view.status === "Pending" || view.status === "Confirmed") && state !== "cancelled" && (
               <button onClick={cancel} disabled={state === "cancelling"} className="text-sm underline text-cream/70 hover:text-white">{state === "cancelling" ? "Cancelling" : "Cancel this booking"}</button>

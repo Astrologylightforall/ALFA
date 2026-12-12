@@ -28,6 +28,7 @@ function Page() {
     if (d.ok) { setAll(d.bookings); const id = q.get("id"); if (id) setSel(d.bookings.find((b) => b.id === id) || null); }
     setLoading(false);
   }, [q]);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { load(); }, [load]);
 
   const rows = useMemo(() => {

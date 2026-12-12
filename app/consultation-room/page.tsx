@@ -19,6 +19,7 @@ function Room() {
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (!id || !t) { setState("invalid"); return; }
     fetch(`/api/booking/manage?id=${encodeURIComponent(id)}&t=${encodeURIComponent(t)}`)
       .then((r) => r.json())

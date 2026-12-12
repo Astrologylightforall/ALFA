@@ -211,7 +211,7 @@ export default function BookingWizard({ defaultService = "" }: { defaultService?
         <div className="space-y-1 text-sm">
           <p className="flex items-center gap-2 text-white"><CalendarDays size={16} className="text-gold-primary" /> {date && time ? `${fmtDay(date).wd} ${fmtDay(date).dn} ${fmtDay(date).mo}, ${fmtTime(time)} IST` : "Choose a date and time"}</p>
           <p className="flex items-center gap-2 text-cream/80"><Clock size={16} className="text-gold-primary" /> {service} · {MODE_INFO[mode]?.label}</p>
-          <p className="text-xs text-muted-text">Free to request. Manjul ji's team confirms your slot.</p>
+          <p className="text-xs text-muted-text">Free to request. Manjul ji&apos;s team confirms your slot.</p>
         </div>
         <button type="submit" disabled={busy} className="btn btn-gold w-full md:w-auto md:min-w-[220px]">
           {busy ? <><Loader2 className="animate-spin" size={18} /> Booking</> : "Request this consultation"}

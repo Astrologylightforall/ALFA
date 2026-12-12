@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, CalendarDays, Users, FileText, Settings, LogOut, Menu, X, Bell } from "lucide-react";
+import { LayoutDashboard, CalendarDays, Users, Star, FileText, Settings, LogOut, Menu, X, Bell } from "lucide-react";
 import { useState } from "react";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -20,6 +20,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { label: "Dashboard Overview", href: "/admin", icon: <LayoutDashboard size={18} /> },
     { label: "Consultations", href: "/admin/appointments", icon: <CalendarDays size={18} /> },
     { label: "Leads", href: "/admin/leads", icon: <Users size={18} /> },
+    { label: "Reviews", href: "/admin/reviews", icon: <Star size={18} /> },
     { label: "Blog Content", href: "/admin/blogs", icon: <FileText size={18} /> },
     { label: "Booking Settings", href: "/admin/settings", icon: <Settings size={18} /> },
   ];

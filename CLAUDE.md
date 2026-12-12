@@ -188,3 +188,4 @@ No formal test suite exists. Manual testing approach:
 - Auth: signed HMAC cookie (`lib/auth.ts`). Needs `ADMIN_PASS` and `SESSION_SECRET` in production; login is refused otherwise.
 - Storage: `lib/store.ts`. Upstash Redis in production (env in `.env.example`), JSON files in `./.data` locally. Double booking is prevented with an atomic slot claim. Times are India time (IST).
 - Email: `lib/notify.ts` (Resend or SMTP). Booking and lead alerts, client confirmations and cancellations.
+- Reviews: visitors submit at `/testimonials#write-review` -> `POST /api/review` (stored as Pending, rate limited, no links). Only reviews set to Published in `/admin/reviews` (or added there with client permission) are shown. Never write reviews yourself.

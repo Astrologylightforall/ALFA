@@ -185,7 +185,7 @@ No formal test suite exists. Manual testing approach:
 ## Booking system and backend
 - Public booking: `/book` (`components/booking/BookingWizard.tsx`) -> `POST /api/booking`; slots from `GET /api/booking/slots`. Clients view or cancel from the `/thank-you?type=booking&ref=&t=` link; the video room is `/consultation-room?room=&t=`.
 - Admin: `/admin` (dashboard), `/admin/appointments`, `/admin/leads`, `/admin/settings` (working hours, slot length, days off, modes, auto-confirm), `/admin/blogs`. Admin APIs live under `/api/admin/*` and `/api/blogs/*`; `middleware.ts` rejects unsigned requests.
-- Auth: signed HMAC cookie (`lib/auth.ts`). Needs `ADMIN_PASS` and `SESSION_SECRET` in production; login is refused otherwise.
+- Auth: Google sign-in only (`/api/auth/google` -> `/api/auth/google/callback`), allowed account `ADMIN_EMAIL` (default astrologylightforall@gmail.com). Signed HMAC cookie (`lib/auth.ts`). Needs `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `SESSION_SECRET` in production; login is refused otherwise. There is no password login.
 - Storage: `lib/store.ts`. Upstash Redis in production (env in `.env.example`), JSON files in `./.data` locally. Double booking is prevented with an atomic slot claim. Times are India time (IST).
 - Email: `lib/notify.ts` (Resend or SMTP). Booking and lead alerts, client confirmations and cancellations.
 - Reviews: visitors submit at `/testimonials#write-review` -> `POST /api/review` (stored as Pending, rate limited, no links). Only reviews set to Published in `/admin/reviews` (or added there with client permission) are shown. Never write reviews yourself.

@@ -4,10 +4,17 @@ const WEEK = 7 * 24 * 60 * 60 * 1000;
 const enc = new TextEncoder();
 
 const isProd = process.env.NODE_ENV === "production";
-export const adminConfigured = !!process.env.ADMIN_PASS || !isProd;
+export const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "astrologylightforall@gmail.com").trim().toLowerCase();
+export const googleConfigured = !!process.env.GOOGLE_CLIENT_ID && !!process.env.GOOGLE_CLIENT_SECRET;
+export const adminConfigured = googleConfigured && (!isProd || !!process.env.SESSION_SECRET);
+
+/** True only for the one Google account allowed into the admin panel. */
+export function isAdminEmail(email: unknown, verified: unknown) {
+  return typeof email === "string" && email.trim().toLowerCase() === ADMIN_EMAIL && verified === true;
+}
 
 function secret() {
-  return process.env.SESSION_SECRET || process.env.ADMIN_PASS || "dev-only-secret";
+  return process.env.SESSION_SECRET || "dev-only-secret";
 }
 
 function b64url(bytes: Uint8Array) {
@@ -56,15 +63,6 @@ export function cookieFrom(header: string | null, name = SESSION_COOKIE) {
 
 export async function requireAdmin(req: Request) {
   return verifySession(cookieFrom(req.headers.get("cookie")));
-}
-
-export function checkCredentials(user: string, pass: string): "ok" | "bad" | "unconfigured" {
-  if (!adminConfigured) return "unconfigured";
-  const u = process.env.ADMIN_USER || "admin";
-  const p = process.env.ADMIN_PASS || "alfa2026"; // development default only
-  const a = safeEqual(user, u);
-  const b = safeEqual(pass, p);
-  return a && b ? "ok" : "bad";
 }
 
 export const sessionCookie = {

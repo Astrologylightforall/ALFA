@@ -30,7 +30,7 @@ export default function AdminDashboard() {
   const warnings = s ? [
     !s.health.durable && "Data is stored on temporary disk. Connect Upstash Redis (Vercel Marketplace) so bookings are not lost.",
     !s.health.email && "Email is not configured, so no booking emails are sent. Set RESEND_API_KEY or EMAIL_USER and EMAIL_PASS.",
-    !s.health.adminPasswordSet && "ADMIN_PASS is not set. Using the development default is unsafe in production.",
+    !s.health.adminPasswordSet && "Google sign-in is not fully set up (GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SESSION_SECRET).",
     !s.health.sessionSecretSet && "SESSION_SECRET is not set. Add a long random value.",
   ].filter(Boolean) as string[] : [];
 

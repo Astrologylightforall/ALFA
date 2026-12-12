@@ -52,7 +52,7 @@ export default function SettingsPage() {
       </section>
 
       <div className="flex items-center gap-4"><button className="btn btn-gold">Save settings</button>{msg && <p role="status" className="text-sm text-cream/80">{msg}</p>}</div>
-      <p className="text-xs text-cream/50">Admin username and password are set in the hosting environment (ADMIN_USER, ADMIN_PASS, SESSION_SECRET).</p>
+      <p className="text-xs text-cream/50">Admin sign-in is Google only. The allowed account is set in the hosting environment (ADMIN_EMAIL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SESSION_SECRET).</p>
     </form>
   );
 }

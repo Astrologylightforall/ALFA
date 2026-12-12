@@ -25,6 +25,6 @@ Most live in **`lib/site.ts`** (single source of truth) unless noted.
 - Photos you are allowed to use (About section uses existing images only).
 
 ## Not done / decisions for you
-- Admin password defaults to `alfa2026` when `ADMIN_PASS` is not set (`app/api/auth/login/route.ts`). Set `ADMIN_PASS` in Vercel, or change the default.
+- Admin sign-in is Google only: create an OAuth client in Google Cloud and set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SESSION_SECRET` in Vercel.
 - The old `app/api/submit` (contact form) does not escape HTML in emails; the new `/api/lead` does. Worth fixing there too.
 - Lighthouse mobile scores were not measured (no Lighthouse available in the build environment). Run it on the Vercel preview.

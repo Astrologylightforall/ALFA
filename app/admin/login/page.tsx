@@ -1,120 +1,52 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { Lock, User, ShieldCheck } from "lucide-react";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import { ShieldCheck } from "lucide-react";
 
-export default function AdminLogin() {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const router = useRouter();
+const ERRORS: Record<string, string> = {
+  not_allowed: "This Google account is not allowed to open the admin panel.",
+  cancelled: "Sign-in was cancelled or expired. Please try again.",
+  google_failed: "Google sign-in failed. Please try again.",
+  rate_limited: "Too many attempts. Try again in a few minutes.",
+  not_configured: "Google sign-in is not set up on the server yet. Add GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and SESSION_SECRET in the hosting settings, then redeploy.",
+};
 
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setError("");
-
-    try {
-      const res = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
-      });
-
-      const data = await res.json();
-
-      if (res.ok && data.success) {
-        // Redirect to admin dashboard
-        router.push("/admin");
-        router.refresh();
-      } else {
-        setError(data.message || "Invalid credentials");
-      }
-    } catch (err) {
-      setError("An unexpected error occurred. Please try again.");
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
+function Inner() {
+  const code = useSearchParams().get("error");
+  const error = code ? ERRORS[code] || "Sign-in failed. Please try again." : "";
   return (
-    <main className="min-h-screen pt-32 pb-20 bg-primary-bg relative flex justify-center items-center">
-      {/* Dynamic Backgrounds */}
-      <div className="absolute top-0 right-0 w-full h-[500px] bg-gradient-to-b from-gold-primary/5 to-transparent pointer-events-none -z-10" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#0A0D0E] rounded-full filter blur-[100px] opacity-[0.5] -z-10 pointer-events-none" />
-
-      <div className="w-full max-w-md px-4 relative z-10">
-        <div className="bg-surface/40 backdrop-blur-2xl border border-white/10 rounded-3xl p-8 shadow-2xl relative overflow-hidden group">
-          
-          <div className="absolute top-0 right-0 w-32 h-32 bg-gold-primary/10 rounded-full filter blur-[40px] pointer-events-none transition-opacity duration-1000 group-hover:opacity-100 opacity-30" />
-
-          <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-[#111617] rounded-2xl mx-auto flex items-center justify-center border border-gold-primary/30 mb-4 shadow-[0_0_30px_rgba(201,168,76,0.1)]">
-              <ShieldCheck size={32} className="text-gold-primary" />
-            </div>
-            <h1 className="font-display text-2xl font-bold text-white tracking-tight">System Access</h1>
-            <p className="font-body text-cream/50 text-xs mt-2 font-mono uppercase tracking-widest">
-              ALFA Secure Administrator Portal
-            </p>
+    <main className="min-h-screen pt-32 pb-20 flex justify-center items-center">
+      <div className="w-full max-w-md px-4">
+        <div className="card p-8 text-center">
+          <div className="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center border border-gold-primary/30 mb-4">
+            <ShieldCheck size={32} className="text-gold-primary" />
           </div>
-
-          <form onSubmit={handleLogin} className="space-y-6 relative z-10">
-            {error && (
-              <div className="bg-red-500/10 border border-red-500/20 text-red-400 text-xs px-4 py-3 rounded-lg text-center animate-pulse">
-                {error}
-              </div>
-            )}
-
-            <div className="relative group/input">
-              <label className="block text-[10px] uppercase tracking-[0.2em] text-gold-primary mb-2 font-bold ml-1">Username</label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                  <User size={16} className="text-cream/40 group-focus-within/input:text-gold-primary transition-colors" />
-                </div>
-                <input 
-                  type="text" 
-                  required
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder="Enter administrator ID"
-                  className="w-full bg-[#111617]/80 backdrop-blur-md border border-white/10 rounded-xl pl-11 pr-5 py-4 text-white placeholder-cream/20 focus:outline-none focus:border-gold-primary/60 transition-all duration-300 text-sm shadow-inner"
-                />
-              </div>
-            </div>
-
-            <div className="relative group/input">
-              <label className="block text-[10px] uppercase tracking-[0.2em] text-gold-primary mb-2 font-bold ml-1">Passphrase</label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                  <Lock size={16} className="text-cream/40 group-focus-within/input:text-gold-primary transition-colors" />
-                </div>
-                <input 
-                  type="password" 
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
-                  className="w-full bg-[#111617]/80 backdrop-blur-md border border-white/10 rounded-xl pl-11 pr-5 py-4 text-white placeholder-cream/20 focus:outline-none focus:border-gold-primary/60 transition-all duration-300 text-sm shadow-inner font-mono tracking-widest"
-                />
-              </div>
-            </div>
-
-            <button 
-              type="submit"
-              disabled={isLoading || !username || !password}
-              className="w-full relative overflow-hidden group/btn bg-gradient-to-r from-gold-primary via-[#F5E1A4] to-gold-primary text-black font-display font-bold px-8 py-4 rounded-xl shadow-[0_10px_30px_rgba(201,168,76,0.2)] hover:shadow-[0_15px_40px_rgba(201,168,76,0.4)] transition-all duration-500 bg-[length:200%_auto] hover:bg-right disabled:opacity-50 disabled:cursor-not-allowed mt-4"
-            >
-              <div className="absolute top-0 -inset-full h-full w-1/2 z-0 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-40 group-hover/btn:animate-shine" />
-              <span className="relative z-10 flex items-center justify-center gap-2">
-                {isLoading ? "Authenticating..." : "Establish Connection"}
-              </span>
-            </button>
-          </form>
-
+          <h1 className="font-display text-2xl font-bold text-white tracking-tight">Admin sign-in</h1>
+          <p className="text-cream/60 text-sm mt-2 mb-6">Only the owner&apos;s Google account can open this panel.</p>
+          {error && <div role="alert" className="mb-5 border border-red-500/30 bg-red-500/10 text-red-500 text-sm px-4 py-3 rounded-lg">{error}</div>}
+          <a
+            href="/api/auth/google"
+            className="w-full inline-flex items-center justify-center gap-3 rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white hover:border-gold-primary/60 transition-colors"
+          >
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+              <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/>
+              <path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/>
+              <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.9 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/>
+            </svg>
+            Sign in with Google
+          </a>
         </div>
       </div>
     </main>
+  );
+}
+
+export default function AdminLogin() {
+  return (
+    <Suspense>
+      <Inner />
+    </Suspense>
   );
 }

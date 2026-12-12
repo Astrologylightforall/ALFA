@@ -32,6 +32,6 @@ export async function GET(req: Request) {
     newLeads: leads.filter((l) => l.status === "New").length,
     upcoming,
     trend,
-    health: { storage: storageMode, durable: storageDurable, email: emailConfigured, adminPasswordSet: adminConfigured && !!process.env.ADMIN_PASS, sessionSecretSet: !!process.env.SESSION_SECRET },
+    health: { storage: storageMode, durable: storageDurable, email: emailConfigured, adminPasswordSet: adminConfigured, sessionSecretSet: !!process.env.SESSION_SECRET },
   });
 }

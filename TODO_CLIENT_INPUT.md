@@ -23,10 +23,8 @@ Most live in **`lib/site.ts`** (single source of truth) unless noted.
 - **Testimonials**: add real, permission-cleared reviews to `data/testimonials.ts`. The section stays hidden until at least 3 exist. The earlier hard-coded reviews were removed because they could not be verified (they remain in git history if you can confirm them).
 - **2027 Horoscope** service: no specific predictions were supplied, so the page uses a general "yearly guidance by moon sign" structure. Provide content to expand it.
 - Photos you are allowed to use (About section uses existing images only).
-- **Hindi copy** in `lib/copy.ts` and the Hindi labels on new pages was written for this project; please have a native speaker review it.
 
 ## Not done / decisions for you
-- **Hindi URLs (`/hi` prefix) and hreflang tags** are not implemented. The EN | हिं toggle now translates the new pages and updates `<html lang>`, and the choice persists, but older pages (about, blog, services detail body) remain largely English. Real `/hi` routing is a larger change; say if you want it next.
 - Admin password defaults to `alfa2026` when `ADMIN_PASS` is not set (`app/api/auth/login/route.ts`). Set `ADMIN_PASS` in Vercel, or change the default.
 - The old `app/api/submit` (contact form) does not escape HTML in emails; the new `/api/lead` does. Worth fixing there too.
 - Lighthouse mobile scores were not measured (no Lighthouse available in the build environment). Run it on the Vercel preview.

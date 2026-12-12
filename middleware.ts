@@ -1,27 +1,22 @@
-import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { SESSION_COOKIE, verifySession } from "@/lib/auth";
 
-export function middleware(request: NextRequest) {
-  const session = request.cookies.get('alfa_admin_session')?.value;
-  
-  // Exclude the login page from checking if logged in, but redirect if already logged in
-  if (request.nextUrl.pathname === '/admin/login') {
-    if (session === 'authenticated') {
-      return NextResponse.redirect(new URL('/admin', request.url));
-    }
-    return NextResponse.next();
+export async function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const authed = await verifySession(request.cookies.get(SESSION_COOKIE)?.value);
+
+  // Admin APIs (and the blog editor API) answer 401 JSON.
+  if (pathname.startsWith("/api/")) {
+    return authed ? NextResponse.next() : NextResponse.json({ ok: false, success: false, error: "Unauthorized" }, { status: 401 });
   }
-  
-  // Protect all other /admin routes
-  if (request.nextUrl.pathname.startsWith('/admin')) {
-    if (session !== 'authenticated') {
-      return NextResponse.redirect(new URL('/admin/login', request.url));
-    }
+
+  if (pathname === "/admin/login") {
+    return authed ? NextResponse.redirect(new URL("/admin", request.url)) : NextResponse.next();
   }
-  
-  return NextResponse.next();
+  return authed ? NextResponse.next() : NextResponse.redirect(new URL("/admin/login", request.url));
 }
 
 export const config = {
-  matcher: ['/admin/:path*'],
+  matcher: ["/admin/:path*", "/api/admin/:path*", "/api/blogs/:path*"],
 };

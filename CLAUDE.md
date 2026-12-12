@@ -181,3 +181,10 @@ No formal test suite exists. Manual testing approach:
 ## Images, sitemap and LLM files
 - Images are WebP in `public/images/` (the favicon `app/icon.png` must stay PNG).
 - `/sitemap.xml` (app/sitemap.ts), HTML sitemap at `/site-map`, `/llms.txt` and `/llms-full.txt` are generated from `lib/site.ts`, `lib/data.ts`, `lib/landing-pages.ts` and `content/blog`.
+
+## Booking system and backend
+- Public booking: `/book` (`components/booking/BookingWizard.tsx`) -> `POST /api/booking`; slots from `GET /api/booking/slots`. Clients view or cancel from the `/thank-you?type=booking&ref=&t=` link; the video room is `/consultation-room?room=&t=`.
+- Admin: `/admin` (dashboard), `/admin/appointments`, `/admin/leads`, `/admin/settings` (working hours, slot length, days off, modes, auto-confirm), `/admin/blogs`. Admin APIs live under `/api/admin/*` and `/api/blogs/*`; `middleware.ts` rejects unsigned requests.
+- Auth: signed HMAC cookie (`lib/auth.ts`). Needs `ADMIN_PASS` and `SESSION_SECRET` in production; login is refused otherwise.
+- Storage: `lib/store.ts`. Upstash Redis in production (env in `.env.example`), JSON files in `./.data` locally. Double booking is prevented with an atomic slot claim. Times are India time (IST).
+- Email: `lib/notify.ts` (Resend or SMTP). Booking and lead alerts, client confirmations and cancellations.

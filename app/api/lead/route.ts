@@ -1,27 +1,17 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { randomBytes } from "crypto";
 import { SITE } from "@/lib/site";
+import { store, storageDurable } from "@/lib/store";
+import { adminEmail, emailConfigured, esc, sendMail } from "@/lib/notify";
+import { clientIp, limited } from "@/lib/ratelimit";
+import type { Lead } from "@/lib/leads";
 
 export const runtime = "nodejs";
 
-// Basic in-memory rate limit (per server instance): 5 requests / 10 min / IP.
-const hits = new Map<string, number[]>();
-function limited(ip: string) {
-  const now = Date.now();
-  const recent = (hits.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
-  recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 5000) hits.clear();
-  return recent.length > 5;
-}
-
-const esc = (s: unknown) =>
-  String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch] as string));
 const clip = (s: unknown, n = 200) => String(s ?? "").slice(0, n);
 
 export async function POST(req: Request) {
-  const ip = (req.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
-  if (limited(ip)) return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
+  if (limited(`lead:${clientIp(req)}`, 5)) return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
 
   let body: Record<string, unknown>;
   try {
@@ -57,47 +47,29 @@ export async function POST(req: Request) {
 
   const results: boolean[] = [];
 
-  // 1) Email: Resend (RESEND_API_KEY) or SMTP (EMAIL_USER/EMAIL_PASS or GMAIL_USER/GMAIL_APP_PASSWORD).
-  const to = process.env.EMAIL_TO || SITE.email;
-  const rows = Object.entries({ ...lead, ...lead.attribution, attribution: undefined })
-    .filter(([, v]) => v !== undefined && v !== "")
-    .map(([k, v]) => `<tr><td style="padding:6px 10px;font-weight:bold">${esc(k)}</td><td style="padding:6px 10px">${esc(v)}</td></tr>`)
-    .join("");
-  const html = `<h2>New ALFA lead</h2><table>${rows}</table>`;
-  const subject = `[ALFA lead] ${lead.name} – ${lead.service || "Enquiry"} (${lead.source})`;
-
-  if (process.env.RESEND_API_KEY) {
-    try {
-      const r = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from: process.env.RESEND_FROM || "ALFA Website <onboarding@resend.dev>", to: [to], subject, html }),
-      });
-      results.push(r.ok);
-    } catch {
-      results.push(false);
-    }
-  } else {
-    const user = process.env.EMAIL_USER || process.env.GMAIL_USER;
-    const pass = process.env.EMAIL_PASS || process.env.GMAIL_APP_PASSWORD;
-    if (user && pass) {
-      try {
-        const transporter = nodemailer.createTransport({
-          host: process.env.SMTP_HOST || "smtp.gmail.com",
-          port: Number(process.env.SMTP_PORT) || 465,
-          secure: true,
-          auth: { user, pass },
-        });
-        await transporter.sendMail({ from: `"ALFA Website" <${user}>`, to, subject, html });
-        results.push(true);
-      } catch (e) {
-        console.error("lead email failed", e instanceof Error ? e.message : "unknown");
-        results.push(false);
-      }
-    }
+  // 1) Persist so the lead shows in the admin panel (Redis in production).
+  const stored: Lead = { ...lead, id: `L-${randomBytes(4).toString("hex").toUpperCase()}`, status: "New", adminNotes: "" };
+  try {
+    await store.put("leads", stored.id, stored);
+    if (storageDurable) results.push(true);
+  } catch (e) {
+    console.error("lead store failed", e instanceof Error ? e.message : "unknown");
   }
 
-  // 2) Optional webhook (Google Sheet via Apps Script, Zapier, Make, ...).
+  // 2) Email notification (Resend or SMTP).
+  if (emailConfigured) {
+    const rows = Object.entries({ ...lead, ...lead.attribution, attribution: undefined })
+      .filter(([, v]) => v !== undefined && v !== "")
+      .map(([k, v]) => `<tr><td style="padding:6px 10px;font-weight:bold">${esc(k)}</td><td style="padding:6px 10px">${esc(v)}</td></tr>`)
+      .join("");
+    results.push(await sendMail({
+      to: adminEmail(),
+      subject: `[ALFA lead] ${lead.name} - ${lead.service || "Enquiry"} (${lead.source})`,
+      html: `<h2>New ALFA lead</h2><table>${rows}</table><p><a href="${SITE.url}/admin/leads">Open in admin panel</a></p>`,
+    }));
+  }
+
+  // 3) Optional webhook (Google Sheet via Apps Script, Zapier, Make, ...).
   if (process.env.LEAD_WEBHOOK_URL) {
     try {
       const r = await fetch(process.env.LEAD_WEBHOOK_URL, {

@@ -54,8 +54,8 @@ export default function Header() {
           <CallLink location="header" className="hidden xl:inline-flex items-center gap-2 min-h-[44px] px-3 text-sm text-cream/80 hover:text-white whitespace-nowrap">
             <Phone size={15} className="text-gold-primary" /> {SITE.phone.display}
           </CallLink>
-          <Link href="/#free-analysis" onClick={() => trackEvent("cta_click", { location: "header" })} className="btn btn-gold hidden lg:inline-flex !min-h-[44px] whitespace-nowrap">
-            Book Free Consultation
+          <Link href="/book" onClick={() => trackEvent("cta_click", { location: "header" })} className="btn btn-gold hidden lg:inline-flex !min-h-[44px] whitespace-nowrap">
+            Book Consultation
           </Link>
           <button className="lg:hidden flex min-h-[44px] min-w-[44px] items-center justify-center text-cream" aria-label="Open menu" onClick={() => setOpen(true)}>
             <Menu size={26} />
@@ -75,8 +75,8 @@ export default function Header() {
                 {l.label}
               </Link>
             ))}
-            <Link href="/#free-analysis" onClick={() => { setOpen(false); trackEvent("cta_click", { location: "mobile_menu" }); }} className="btn btn-gold mt-8">
-              Book Free Consultation
+            <Link href="/book" onClick={() => { setOpen(false); trackEvent("cta_click", { location: "mobile_menu" }); }} className="btn btn-gold mt-8">
+              Book Consultation
             </Link>
           </nav>
         </div>

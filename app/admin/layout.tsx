@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, CalendarDays, FileText, Settings, LogOut, Menu, X, Bell } from "lucide-react";
+import { LayoutDashboard, CalendarDays, Users, FileText, Settings, LogOut, Menu, X, Bell } from "lucide-react";
 import { useState } from "react";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -19,8 +19,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const navItems = [
     { label: "Dashboard Overview", href: "/admin", icon: <LayoutDashboard size={18} /> },
     { label: "Consultations", href: "/admin/appointments", icon: <CalendarDays size={18} /> },
+    { label: "Leads", href: "/admin/leads", icon: <Users size={18} /> },
     { label: "Blog Content", href: "/admin/blogs", icon: <FileText size={18} /> },
-    { label: "Site Settings", href: "/admin/settings", icon: <Settings size={18} /> },
+    { label: "Booking Settings", href: "/admin/settings", icon: <Settings size={18} /> },
   ];
 
   return (
@@ -35,7 +36,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       )}
 
       {/* Sidebar Navigation */}
-      <aside className={`fixed lg:static top-0 left-0 w-64 h-full bg-[#0A0D0E] border-r border-white/5 z-50 transform ${isSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"} transition-transform duration-300 flex flex-col`}>
+      <aside className={`fixed lg:sticky top-0 left-0 w-64 h-full lg:h-screen lg:shrink-0 bg-[#0A0D0E] border-r border-white/5 z-50 transform ${isSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"} transition-transform duration-300 flex flex-col`}>
         <div className="p-6 border-b border-white/5 flex items-center justify-between">
           <Link href="/admin" className="flex items-center gap-3">
              <div className="w-8 h-8 rounded-full border border-gold-primary/30 flex items-center justify-center bg-gold-primary/10">

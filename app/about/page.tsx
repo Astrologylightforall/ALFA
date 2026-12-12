@@ -76,7 +76,7 @@ export default function AboutPage() {
           <div className="flex flex-col gap-3 sm:flex-row">
             <CallLink location="about" className="btn btn-gold">Call</CallLink>
             <WhatsAppLink location="about" className="btn btn-wa">WhatsApp</WhatsAppLink>
-            <Link href="/#free-analysis" className="btn btn-line">Request analysis</Link>
+            <Link href="/book" className="btn btn-line">Book a consultation</Link>
           </div>
         </div>
       </section>

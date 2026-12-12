@@ -1,10 +1,8 @@
-import { NextResponse } from 'next/server';
+import { NextResponse } from "next/server";
+import { SESSION_COOKIE } from "@/lib/auth";
 
 export async function POST() {
-  const response = NextResponse.json({ success: true, message: 'Logged out successfully' });
-  
-  // Expire the cookie to remove session access
-  response.cookies.delete('alfa_admin_session');
-  
-  return response;
+  const res = NextResponse.json({ success: true });
+  res.cookies.delete(SESSION_COOKIE);
+  return res;
 }

@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE.url;
   const now = new Date();
 
-  const staticRoutes = ['', '/about', '/services', '/blog', '/contact', '/free-analysis', '/site-map', '/privacy', '/terms'];
+  const staticRoutes = ['', '/about', '/services', '/blog', '/contact', '/book', '/free-analysis', '/site-map', '/privacy', '/terms'];
   let blogSlugs: string[] = [];
   try {
     blogSlugs = fs.readdirSync(path.join(process.cwd(), 'content/blog')).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, ''));

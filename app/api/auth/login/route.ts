@@ -1,31 +1,25 @@
-import { NextResponse } from 'next/server';
+import { NextResponse } from "next/server";
+import { checkCredentials, createSession, sessionCookie } from "@/lib/auth";
+import { clientIp, limited } from "@/lib/ratelimit";
 
-// Default secure credentials if no .env variables are provided
-const ADMIN_USER = process.env.ADMIN_USER || "admin";
-const ADMIN_PASS = process.env.ADMIN_PASS || "alfa2026";
+export const runtime = "nodejs";
 
 export async function POST(request: Request) {
+  if (limited(`login:${clientIp(request)}`, 8)) {
+    return NextResponse.json({ success: false, message: "Too many attempts. Try again in a few minutes." }, { status: 429 });
+  }
   try {
     const { username, password } = await request.json();
-    
-    if (username === ADMIN_USER && password === ADMIN_PASS) {
-      const response = NextResponse.json({ success: true, message: 'Authenticated successfully' });
-      
-      response.cookies.set({
-        name: 'alfa_admin_session',
-        value: 'authenticated',
-        httpOnly: true,
-        path: '/',
-        maxAge: 60 * 60 * 24 * 7, // 1 week duration globally
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
-      });
-      
-      return response;
+    const r = checkCredentials(String(username ?? ""), String(password ?? ""));
+    if (r === "unconfigured") {
+      return NextResponse.json({ success: false, message: "Admin password is not set on the server. Add ADMIN_PASS (and SESSION_SECRET) in the hosting environment settings, then redeploy." }, { status: 503 });
     }
-    
-    return NextResponse.json({ success: false, message: 'Invalid credentials provided. Access denied.' }, { status: 401 });
-  } catch (error) {
-    return NextResponse.json({ success: false, message: 'Internal Server Error' }, { status: 500 });
+    if (r !== "ok") return NextResponse.json({ success: false, message: "Invalid credentials. Access denied." }, { status: 401 });
+
+    const res = NextResponse.json({ success: true });
+    res.cookies.set({ ...sessionCookie, value: await createSession(String(username)) });
+    return res;
+  } catch {
+    return NextResponse.json({ success: false, message: "Internal Server Error" }, { status: 500 });
   }
 }

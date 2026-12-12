@@ -8,6 +8,7 @@ import SchemaMarkup from "@/components/seo/SchemaMarkup";
 
 import Tracking from "@/components/analytics/Tracking";
 import { SITE } from "@/lib/site";
+import { GTM_ID } from "@/lib/ids";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -79,6 +80,11 @@ export default function RootLayout({
       <body
         className={`${cormorant.variable} ${dmSans.variable} antialiased`}
       >
+          {GTM_ID && (
+            <noscript>
+              <iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} title="Google Tag Manager" />
+            </noscript>
+          )}
           <Tracking />
           <SchemaMarkup />
           <Header />

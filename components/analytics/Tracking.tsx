@@ -4,19 +4,21 @@ import Script from "next/script";
 import { useEffect } from "react";
 import { captureAttribution } from "@/lib/tracking";
 
-const GTM = process.env.NEXT_PUBLIC_GTM_ID;
-const GA4 = process.env.NEXT_PUBLIC_GA4_ID;
-const ADS = process.env.NEXT_PUBLIC_GADS_ID;
+import { usePathname } from "next/navigation";
+import { GTM_ID as GTM, GA4_ID as GA4, ADS_ID as ADS } from "@/lib/ids";
 
 /**
  * Loads GTM (if NEXT_PUBLIC_GTM_ID) or gtag.js (GA4 + Google Ads). Renders nothing when no IDs are set.
  * Consent-aware: if localStorage "alfa-consent" is "denied", nothing loads.
  */
 export default function Tracking() {
+  const pathname = usePathname();
   useEffect(() => {
     captureAttribution();
   }, []);
 
+  // Never track the admin area or the private consultation room.
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/consultation-room")) return null;
   if (typeof window !== "undefined" && localStorage.getItem("alfa-consent") === "denied") return null;
 
   if (GTM) {

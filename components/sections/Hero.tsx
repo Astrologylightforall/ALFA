@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Phone, MessageCircle, Check } from "lucide-react";
 import { copy } from "@/lib/copy";
 import { SITE, hasRating } from "@/lib/site";
@@ -22,6 +23,7 @@ export default function Hero() {
             <CallLink location="hero" className="btn btn-line"><Phone size={18} /> {c.hero.secondary}</CallLink>
           </div>
           <p className="mt-3 text-sm text-muted-text">{c.hero.meta}</p>
+          <Link href="/book" className="mt-2 inline-flex min-h-[44px] items-center text-sm font-semibold text-gold-primary underline underline-offset-4">Or book a time online</Link>
 
           <ul className="mt-8 grid gap-2.5 text-sm text-cream/80 sm:grid-cols-2">
             {c.trust.map((x) => (

@@ -26,6 +26,7 @@ export const MAIN_PAGES: IndexLink[] = [
   { title: "Home", href: "/", description: "Free initial horoscope analysis with Vedic astrologer Manjul Malhotra." },
   { title: "About Manjul Malhotra", href: "/about", description: "Background and approach." },
   { title: "Services", href: "/services", description: "All consultation types." },
+  { title: "Book online consultation", href: "/book", description: "Choose a date and time for a video, phone, WhatsApp or office consultation." },
   { title: "Free horoscope analysis", href: "/free-analysis", description: "Request a free initial analysis." },
   { title: "Client reviews", href: "/testimonials" },
   { title: "Blog", href: "/blog" },

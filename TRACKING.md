@@ -59,3 +59,28 @@ Nothing loads if `localStorage["alfa-consent"] === "denied"`. No cookie banner i
 1. Create a GA4 property and a Web data stream for the live address.
 2. Copy the Measurement ID (`G-XXXXXXXXXX`) into `NEXT_PUBLIC_GA4_ID` in Vercel and redeploy.
 3. Check Realtime while you open the site. Events `lead_form_submit`, `whatsapp_click` and `call_click` appear under Events; mark them as key events.
+
+## Google Tag Manager (container GTM-WBF8LRG2) and GA4
+
+The site loads GTM-WBF8LRG2 on every public page (never on /admin or /consultation-room). Because GTM is used, GA4 and Google Ads
+tags are configured **inside the GTM container**, not in the site code. In GTM:
+
+1. **GA4 Configuration tag**: Measurement ID `G-XXXXXXXXXX`, trigger All Pages. (Create the GA4 property and data stream first.)
+2. **GA4 Event tags** with Custom Event triggers. The site pushes these `dataLayer` events:
+
+| Event | When it fires | Parameters |
+|---|---|---|
+| `booking_start` | first interaction on /book | location |
+| `booking_slot_selected` | a time is chosen | time |
+| `booking_submit` | booking request accepted | service, mode |
+| `generate_lead` | /thank-you opens after a booking or a form (once per session) | lead_source (`booking` or `form`), transaction_id |
+| `lead_form_submit` | lead form sent | location |
+| `whatsapp_click`, `call_click`, `email_click` | contact links tapped | location |
+| `cta_click`, `directions_click` | buttons | location |
+
+3. **Mark key events (conversions) in GA4**: Admin, Events, toggle "Mark as key event" for `generate_lead`, `booking_submit`,
+   `whatsapp_click` and `call_click` (they appear after they have fired once).
+4. **Google Ads conversions**: create a Conversion Linker tag (All Pages) and Ads Conversion tags triggered by `generate_lead`
+   (lead), `whatsapp_click` and `call_click`. In GTM use Preview mode to confirm each fires once.
+
+The site's own gtag code is switched off while GTM is active, so nothing is double counted.

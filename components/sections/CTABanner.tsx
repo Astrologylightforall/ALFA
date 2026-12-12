@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Phone, MessageCircle } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { CallLink, WhatsAppLink } from "@/components/ui/ContactLinks";
@@ -20,6 +21,7 @@ export default function CTABanner({ defaultService, location = "cta_banner" }: {
             <WhatsAppLink location={location} className="btn btn-wa"><MessageCircle size={18} /> {"WhatsApp us"}</WhatsAppLink>
             <CallLink location={location} className="btn btn-line"><Phone size={18} /> {SITE.phone.display}</CallLink>
           </div>
+          <p className="mt-5 text-sm text-cream/80">Want a fixed time? <Link href="/book" className="font-semibold text-gold-primary underline underline-offset-4">Book an online consultation</Link></p>
         </div>
         <div className="card p-6 md:p-8">
           <LeadForm variant="full" defaultService={defaultService} location={`${location}_form`} />

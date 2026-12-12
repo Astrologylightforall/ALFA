@@ -1,6 +1,12 @@
 "use client";
 
+import { GTM_ID } from "@/lib/ids";
+
 export type TrackEventName =
+  | "booking_start"
+  | "booking_slot_selected"
+  | "booking_submit"
+  | "generate_lead"
   | "whatsapp_click"
   | "call_click"
   | "email_click"
@@ -24,7 +30,7 @@ export function trackEvent(event: TrackEventName, params: Params = {}) {
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push(payload);
   // gtag.js (when GTM is not used). With GTM, gtag is a dataLayer shim and would double-send, so only call if GTM absent.
-  if (typeof window.gtag === "function" && !process.env.NEXT_PUBLIC_GTM_ID) {
+  if (typeof window.gtag === "function" && !GTM_ID) {
     const { event: _e, ...rest } = payload;
     void _e;
     window.gtag("event", event, rest);
@@ -38,7 +44,7 @@ export function trackEvent(event: TrackEventName, params: Params = {}) {
  * Labels come from NEXT_PUBLIC_GADS_LABEL_LEAD / _WHATSAPP / _CALL and NEXT_PUBLIC_GADS_ID.
  */
 export function fireAdsConversion(kind: "lead" | "whatsapp" | "call") {
-  if (typeof window === "undefined" || typeof window.gtag !== "function" || process.env.NEXT_PUBLIC_GTM_ID) return;
+  if (typeof window === "undefined" || typeof window.gtag !== "function" || GTM_ID) return;
   const id = process.env.NEXT_PUBLIC_GADS_ID;
   const label =
     kind === "lead" ? process.env.NEXT_PUBLIC_GADS_LABEL_LEAD :

@@ -45,3 +45,17 @@ Do not set a GTM ID and Ads labels together, or conversions will be double count
 ## Consent
 
 Nothing loads if `localStorage["alfa-consent"] === "denied"`. No cookie banner is shipped; add one only if required for your audience and have it set that key.
+
+## Google Search Console and Google Analytics 4 setup
+
+**Search Console** (needs the owner's Google login)
+1. Open Search Console, choose "URL prefix" and enter the live site address (it must match `NEXT_PUBLIC_SITE_URL`).
+2. Pick the "HTML tag" method and copy only the `content` value into `NEXT_PUBLIC_GSC_VERIFICATION` in Vercel. Redeploy, then click Verify.
+   (A "Domain" property verified by DNS needs no code change.)
+3. Under Sitemaps, submit `sitemap.xml`. It is also listed in `robots.txt`.
+4. Link Search Console to GA4 under GA4 Admin, Product links.
+
+**Google Analytics 4**
+1. Create a GA4 property and a Web data stream for the live address.
+2. Copy the Measurement ID (`G-XXXXXXXXXX`) into `NEXT_PUBLIC_GA4_ID` in Vercel and redeploy.
+3. Check Realtime while you open the site. Events `lead_form_submit`, `whatsapp_click` and `call_click` appear under Events; mark them as key events.

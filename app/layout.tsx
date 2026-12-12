@@ -41,6 +41,8 @@ export const metadata: Metadata = {
     "Consult Vedic astrologer Manjul Malhotra in Subhash Nagar, Delhi. Free initial horoscope analysis, kundali matching, career and marriage guidance.",
   alternates: { canonical: "/" },
   applicationName: SITE.name,
+  // Google Search Console "HTML tag" verification. Set NEXT_PUBLIC_GSC_VERIFICATION to the content value only.
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } } : {}),
   category: "Astrology",
   authors: [{ name: SITE.astrologer }],
   creator: SITE.astrologer,

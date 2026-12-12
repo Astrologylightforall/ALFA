@@ -160,3 +160,61 @@ html[data-theme="dark"] .hero-mesh {
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { body::before { display: none; } }
 @media print { main .card, main .h2 { animation: none !important; opacity: 1 !important; transform: none !important; } body::before { display: none; } }
+
+/* ───────────── Hero: aurora, rotating chart wheel, staged entrance, animated card border ───────────── */
+@property --hero-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+
+.hero-aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.hero-blob {
+  position: absolute; border-radius: 9999px; filter: blur(60px); opacity: .55; will-change: transform;
+  transform: translate3d(calc(var(--mx, 0) * var(--k, 20px)), calc(var(--my, 0) * var(--k, 20px)), 0);
+}
+.hero-blob > i { position: absolute; inset: 0; border-radius: inherit; animation: blob-drift var(--d, 18s) ease-in-out infinite alternate; }
+.hero-blob.b1 { --k: 26px; --d: 19s; width: 34rem; height: 34rem; right: -8rem; top: -10rem; }
+.hero-blob.b1 > i { background: radial-gradient(circle, rgba(196,162,101,.75), transparent 65%); }
+.hero-blob.b2 { --k: -18px; --d: 23s; width: 26rem; height: 26rem; left: -8rem; top: 30%; }
+.hero-blob.b2 > i { background: radial-gradient(circle, rgba(217,138,61,.5), transparent 65%); }
+.hero-blob.b3 { --k: 12px; --d: 27s; width: 22rem; height: 22rem; right: 28%; bottom: -10rem; }
+.hero-blob.b3 > i { background: radial-gradient(circle, rgba(142,106,34,.35), transparent 65%); }
+html[data-theme="dark"] .hero-blob { opacity: .35; }
+@keyframes blob-drift { from { transform: translate3d(-5%, -4%, 0) scale(1); } to { transform: translate3d(6%, 5%, 0) scale(1.12); } }
+
+.hero-wheel { position: absolute; right: -9rem; top: 50%; width: 38rem; height: 38rem; margin-top: -19rem; color: var(--color-gold-primary); opacity: .22; pointer-events: none; z-index: 0; }
+.hero-wheel .spin-slow { transform-origin: 50% 50%; animation: spin 120s linear infinite; }
+.hero-wheel .spin-rev { transform-origin: 50% 50%; animation: spin 80s linear infinite reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 1023px) { .hero-wheel { width: 26rem; height: 26rem; right: -10rem; top: 6rem; margin-top: 0; opacity: .16; } }
+
+/* Staged entrance. The h1 is intentionally not animated so the largest text paints immediately. */
+.hero-in { animation: hero-in .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--delay, 0s); }
+@keyframes hero-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Shimmering key phrase in the heading */
+.text-shine {
+  background: linear-gradient(100deg, var(--color-gold-light) 0%, var(--color-gold-primary) 30%, var(--color-saffron) 50%, var(--color-gold-primary) 70%, var(--color-gold-light) 100%);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  animation: shine 6s ease-in-out infinite;
+}
+@keyframes shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+
+/* Form card with a slowly travelling gold highlight on its border */
+.card-glow { position: relative; isolation: isolate; }
+.card-glow::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; z-index: -1;
+  background: conic-gradient(from var(--hero-angle), transparent 0deg, var(--color-gold-primary) 60deg, transparent 140deg, transparent 220deg, var(--color-saffron) 290deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: hero-angle 9s linear infinite;
+}
+@keyframes hero-angle { to { --hero-angle: 360deg; } }
+
+.chip-float { animation: float-y 5s ease-in-out infinite; }
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.pulse-dot { position: relative; }
+.pulse-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: ping-soft 2s ease-out infinite; }
+@keyframes ping-soft { from { transform: scale(1); opacity: .7; } to { transform: scale(2.6); opacity: 0; } }
+
+/* Sheen sweep on primary buttons */
+.btn-sheen { position: relative; overflow: hidden; }
+.btn-sheen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); }
+.btn-sheen:hover::after { transition: transform .8s ease; transform: translateX(120%); }
+@media (hover: none) { .hero-blob { transform: none; } }

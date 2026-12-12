@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   applicationName: SITE.name,
   // Google Search Console "HTML tag" verification. Set NEXT_PUBLIC_GSC_VERIFICATION to the content value only.
-  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } } : {}),
+  verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || "it3RGxuM1N4R5nLx0QytO3G0fQHwTU0YIjMdJhrYrC8" },
   category: "Astrology",
   authors: [{ name: SITE.astrologer }],
   creator: SITE.astrologer,

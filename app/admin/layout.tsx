@@ -24,7 +24,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   ];
 
   return (
-    <div className="min-h-screen bg-primary-bg flex font-body">
+    <div className="theme-dark -mt-24 -mb-[60px] md:mb-0 min-h-screen bg-primary-bg flex font-body">
       
       {/* Mobile Sidebar Overlay */}
       {isSidebarOpen && (

@@ -10,7 +10,7 @@ import LeadForm from "@/components/forms/LeadForm";
 export default function Hero() {
   const c = copy;
   return (
-    <section className="border-b border-border-accent bg-primary-bg">
+    <section className="hero-mesh border-b border-border-accent bg-primary-bg">
       <div className="wrap grid items-start gap-10 py-12 md:py-20 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-7">
           <p className="eyebrow">{c.hero.eyebrow}</p>
@@ -40,7 +40,7 @@ export default function Hero() {
         </div>
 
         <div className="lg:col-span-5">
-          <div className="card p-6 md:p-7">
+          <div className="card p-6 md:p-8 lg:sticky lg:top-28">
             <h2 className="font-display text-2xl font-semibold text-white">{c.hero.formTitle}</h2>
             <div className="mt-5"><LeadForm variant="compact" location="hero_form" /></div>
           </div>

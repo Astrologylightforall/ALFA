@@ -12,7 +12,7 @@ export default function FloatingWhatsApp() {
     <WhatsAppLink
       location="floating_button"
       aria-label="Chat with Manjul Ji on WhatsApp"
-      className="fixed bottom-6 right-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-[#128C4A] text-white shadow-lg hover:bg-[#0f7a40] md:flex"
+      className="fixed bottom-6 right-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-[#128C4A] text-[#fff] shadow-lg hover:bg-[#0f7a40] md:flex"
     >
       <MessageCircle size={24} />
     </WhatsAppLink>

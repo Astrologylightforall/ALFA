@@ -9,5 +9,5 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <div className="theme-dark -mt-24 -mb-[60px] md:mb-0">{children}</div>;
 }

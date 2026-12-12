@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const page = getLanding(slug);
   if (!page) return {};
   return {
-    title: { absolute: `${page.title} | ALFA` },
+    title: { absolute: page.title.includes('ALFA') ? page.title : `${page.title} | ALFA` },
     description: page.description,
     alternates: { canonical: `/lp/${page.slug}` },
     robots: { index: true, follow: true },

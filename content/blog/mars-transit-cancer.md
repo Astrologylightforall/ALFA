@@ -2,6 +2,8 @@
 title: "Mars Transit in Cancer 2026: Emotional Intensity and Action"
 date: "April 5, 2026"
 excerpt: "Mars, the planet of energy, enters the emotional sign of Cancer. Learn how to direct this intense energy constructively."
+seoTitle: "Mars Transit in Cancer 2026: What to Expect | ALFA"
+metaDescription: "Mars enters Cancer, its debilitated sign, in 2026. Learn what this emotional transit means in Vedic astrology and how to direct the energy constructively."
 author: "Manjul Malhotra"
 category: "Transits"
 ---

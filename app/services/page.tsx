@@ -1,14 +1,15 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SERVICES_DATA } from '@/lib/data';
 import PageHero from '@/components/sections/PageHero';
 import ServiceCardActions from '@/components/sections/ServiceCardActions';
 
-export const metadata: Metadata = {
-  title: 'Astrology Services in Delhi',
-  description: 'Kundali reading, kundali matching, career and marriage astrology, gemstone consultation and Vastu guidance with Manjul Malhotra, Delhi and online.',
-  alternates: { canonical: '/services' },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Astrology Services in Delhi | Kundali, Marriage, Career",
+  description: "Kundali reading and matching, marriage and career astrology, gemstone consultation and Vastu guidance with Manjul Malhotra, in Delhi or online across India.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

@@ -55,7 +55,7 @@ h1, h2, h3, h4 { font-family: var(--font-cormorant), Georgia, serif; letter-spac
   .btn-wa { @apply bg-[#128C4A] text-white hover:bg-[#0f7a40]; }
   .btn-line { @apply border border-gold-primary/60 text-cream hover:bg-gold-primary/10; }
 
-  .field { @apply w-full min-h-[46px] rounded-md border border-border-accent bg-primary-bg px-3 py-2.5 text-sm text-cream placeholder:text-cream/35 focus:border-gold-primary focus:outline-none; }
+  .field { @apply w-full min-h-[46px] rounded-md border border-border-accent bg-primary-bg px-3 py-2.5 text-base md:text-sm text-cream placeholder:text-cream/35 focus:border-gold-primary focus:outline-none; }
 }
 
 /* ───────────── Legacy utilities neutralised (old pages still reference them) ───────────── */

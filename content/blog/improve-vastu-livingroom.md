@@ -2,6 +2,8 @@
 title: "5 Simple Vastu Rules to Enhance Energy in Your Living Room"
 date: "April 18, 2026"
 excerpt: "The living room is the energetic hub of your home. Use these 5 Vastu rules to attract prosperity and health."
+seoTitle: "5 Vastu Tips for Your Living Room | ALFA Blog"
+metaDescription: "Five simple Vastu Shastra rules for your living room: direction, furniture, colours, light and clutter. Practical tips from Vedic astrologer Manjul Malhotra."
 author: "Manjul Malhotra"
 category: "Vastu"
 ---

@@ -1,13 +1,14 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/sections/PageHero";
 import { MAIN_PAGES, LEGAL_PAGES, serviceLinks, landingLinks, getBlogPosts, type IndexLink } from "@/lib/site-index";
 
-export const metadata: Metadata = {
-  title: "Sitemap",
-  description: "All pages on the Astrology Light For All (ALFA) website.",
-  alternates: { canonical: "/site-map" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Sitemap | All Pages | ALFA Astrology",
+  description: "Browse every page on the Astrology Light For All (ALFA) website: services, landing pages, blog articles, contact details and legal pages in one place.",
+  path: "/site-map",
+});
 
 function Group({ title, links }: { title: string; links: IndexLink[] }) {
   if (links.length === 0) return null;

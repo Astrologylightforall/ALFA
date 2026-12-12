@@ -26,7 +26,7 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     slug: "marriage-astrologer-delhi",
     title: "Marriage & Kundali Matching Astrologer in Delhi",
-    description: "Kundali matching and marriage astrology guidance in Delhi with Manjul Malhotra. Free initial analysis, Hindi and English.",
+    description: "Kundali matching and marriage astrology guidance in Delhi with Manjul Malhotra. Ashtakoota Milan and dosha review, free initial analysis, in Hindi and English.",
     h1: "Marriage and Kundali Matching Guidance in Delhi",
     sub: "Guna Milan, Mangal Dosha and Dasha review for a proposal or a delayed marriage, explained clearly and without fear.",
     defaultService: "Kundali matching",
@@ -46,7 +46,7 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     slug: "gemstone-consultation-delhi",
     title: "Gemstone Consultation in Delhi – Chart-Based Advice",
-    description: "Which gemstone suits your chart? Chart-based gemstone consultation in Delhi with Manjul Malhotra. Honest advice, no obligation to buy.",
+    description: "Which gemstone suits your chart? Chart-based gemstone consultation in Delhi with Manjul Malhotra. Honest advice, free first look, and no obligation to buy.",
     h1: "Which Gemstone Suits Your Chart? Consultation in Delhi",
     sub: "Your birth chart is reviewed first. A gemstone is suggested only if it fits, along with what to avoid.",
     defaultService: "Gemstone consultation",
@@ -55,7 +55,7 @@ export const LANDING_PAGES: LandingPage[] = [
   },
   {
     slug: "kundali-reading-online",
-    title: "Online Kundali Reading Across India – ALFA",
+    title: "Online Kundali Reading Across India",
     description: "Online kundali reading by Vedic astrologer Manjul Malhotra. Consult by phone, WhatsApp or video from anywhere in India. Hindi and English.",
     h1: "Online Kundali Reading Across India",
     sub: "Consult from anywhere in India by phone, WhatsApp or video call. Share your birth details and start with a free initial analysis.",

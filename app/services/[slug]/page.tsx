@@ -6,6 +6,8 @@ import Disclaimer from '@/components/sections/Disclaimer';
 import PricingBlock from '@/components/sections/PricingBlock';
 import LeadForm from '@/components/forms/LeadForm';
 import { SITE } from '@/lib/site';
+import { pageMeta, SERVICE_SEO } from '@/lib/seo';
+import { JsonLd, Breadcrumbs } from '@/components/seo/JsonLd';
 import type { Metadata } from 'next';
 import PageHero from '@/components/sections/PageHero';
 import FAQAccordion from '@/components/ui/FAQAccordion';
@@ -20,11 +22,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const service = SERVICES_DATA.find((s) => s.slug === slug);
   if (!service) return {};
-  return {
-    title: `${service.title} in Delhi`,
-    description: `${service.description} Consult Manjul Malhotra in Subhash Nagar, Delhi, or online across India.`,
-    alternates: { canonical: `/services/${service.slug}` },
-  };
+  const seo = SERVICE_SEO[service.slug];
+  return pageMeta({
+    title: seo?.title ?? `${service.title} in Delhi | ALFA`,
+    description: seo?.description ?? `${service.description} Consult Manjul Malhotra in Subhash Nagar, Delhi, or online across India.`,
+    path: `/services/${service.slug}`,
+  });
 }
 
 export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -51,6 +54,20 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
   return (
     <>
+      <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }, { name: service.title, path: `/services/${service.slug}` }]} />
+      <JsonLd data={{
+        '@type': 'Service',
+        name: service.title,
+        serviceType: service.title,
+        description: service.description,
+        provider: { '@id': `${SITE.url}/#business` },
+        areaServed: [{ '@type': 'City', name: 'Delhi' }, { '@type': 'Country', name: 'India' }],
+        url: `${SITE.url}/services/${service.slug}`,
+      }} />
+      <JsonLd data={{
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      }} />
       <PageHero eyebrow={service.category} title={service.title}>{service.description}</PageHero>
 
       <section className="section bg-secondary-bg border-b border-border-accent">

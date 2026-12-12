@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,11 +7,11 @@ import { SITE } from "@/lib/site";
 import { CallLink, WhatsAppLink } from "@/components/ui/ContactLinks";
 import Disclaimer from "@/components/sections/Disclaimer";
 
-export const metadata: Metadata = {
-  title: "About Manjul Malhotra, Vedic Astrologer in Delhi",
-  description: "Manjul Malhotra practises classical Vedic astrology (Jyotish Shastra) at Subhash Nagar, New Delhi, and online across India.",
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "About Manjul Malhotra | Vedic Astrologer in Delhi",
+  description: "Meet Manjul Malhotra, a Vedic astrologer in Subhash Nagar, New Delhi. Classical Jyotish, clear and honest guidance, online across India in Hindi and English.",
+  path: "/about",
+});
 
 const expertise = ["Janam Kundali analysis", "Ashtakoota Milan", "Mangal Dosha", "Nadi Dosha", "Vivah Muhurat", "Career and business astrology", "Gemstone consultation", "Vastu Shastra"];
 const values = [

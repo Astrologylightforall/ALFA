@@ -1,9 +1,16 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from 'next';
 import Testimonials from '@/components/sections/Testimonials';
 import { TESTIMONIALS, MIN_TESTIMONIALS } from '@/data/testimonials';
 import { SITE } from '@/lib/site';
 
-export const metadata: Metadata = { title: 'Client Reviews', description: 'Reviews from ALFA consultation clients.' };
+export const metadata: Metadata = pageMeta({
+  title: "Client Reviews | Astrologer Manjul Malhotra, Delhi",
+  description: "Read what consultation clients say about astrologer Manjul Malhotra at ALFA in Subhash Nagar, Delhi, and book your free initial horoscope analysis.",
+  path: "/testimonials",
+  // Thin until real reviews exist: keep it out of search results until then.
+  noindex: TESTIMONIALS.length < MIN_TESTIMONIALS,
+});
 
 export default function TestimonialsPage() {
   const hasAny = TESTIMONIALS.length >= MIN_TESTIMONIALS;

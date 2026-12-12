@@ -2,6 +2,8 @@
 title: "Sun Transit in Pisces 2026: What It Means for Your Zodiac"
 date: "March 15, 2026"
 excerpt: "The Sun enters the watery depths of Pisces. Discover how this spiritual transit affects your career, relationships, and energy."
+seoTitle: "Sun Transit in Pisces 2026 (Meena Sankranti) | ALFA"
+metaDescription: "The Sun enters Pisces in 2026. See how Meena Sankranti may influence intuition, career and relationships by sign, with calm Vedic astrology guidance."
 author: "Manjul Malhotra"
 category: "Astrology"
 ---

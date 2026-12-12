@@ -38,8 +38,10 @@ export const metadata: Metadata = {
     template: "%s | ALFA Astrology",
   },
   description:
-    "Vedic astrologer Manjul Malhotra in Subhash Nagar, Delhi. Free initial horoscope analysis, kundali matching, career and marriage guidance, gemstone consultation. Online across India in Hindi and English.",
-  alternates: { canonical: "./" },
+    "Consult Vedic astrologer Manjul Malhotra in Subhash Nagar, Delhi. Free initial horoscope analysis, kundali matching, career and marriage guidance.",
+  alternates: { canonical: "/" },
+  applicationName: SITE.name,
+  category: "Astrology",
   authors: [{ name: SITE.astrologer }],
   creator: SITE.astrologer,
   openGraph: {
@@ -48,6 +50,7 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: "Astrologer in Delhi | Vedic Astrology Consultation - ALFA",
     description: "Free initial horoscope analysis with Vedic astrologer Manjul Malhotra. Subhash Nagar, Delhi, or online across India.",
+    url: "/",
   },
   twitter: {
     card: "summary_large_image",

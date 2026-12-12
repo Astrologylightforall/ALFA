@@ -14,11 +14,11 @@ export default function Footer() {
   const pathname = usePathname();
   if (isBareRoute(pathname)) return null;
   const h = 'text-[12px] font-semibold uppercase tracking-[0.18em] text-gold-primary mb-4';
-  const a = 'text-sm text-cream/70 hover:text-white transition-colors';
+  const a = 'inline-block py-2 text-sm text-cream/70 hover:text-white transition-colors [overflow-wrap:anywhere]';
 
   return (
     <footer className="border-t border-border-accent bg-secondary-bg pt-16 pb-24 md:pb-10">
-      <div className="wrap grid gap-10 md:grid-cols-4">
+      <div className="wrap grid gap-10 sm:grid-cols-2 lg:grid-cols-4 [&>*]:min-w-0">
         <div className="space-y-4">
           <Link href="/" className="flex items-center gap-3" aria-label="ALFA home">
             <Image src="/images/logo.webp" alt="ALFA logo" width={40} height={40} className="h-10 w-10 rounded-full" />
@@ -33,7 +33,7 @@ export default function Footer() {
 
         <div>
           <h4 className={h}>Services</h4>
-          <ul className="space-y-2.5">
+          <ul className="space-y-1">
             {SERVICES_DATA.map((s) => <li key={s.slug}><Link href={s.href} className={a}>{s.title}</Link></li>)}
           </ul>
         </div>

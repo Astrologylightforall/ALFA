@@ -47,10 +47,12 @@ export default function SchemaMarkup() {
     image: `${SITE.url}/images/manjul-hero.webp`,
   };
 
+  const website = { "@type": "WebSite", "@id": `${SITE.url}/#website`, url: SITE.url, name: SITE.name, inLanguage: "en-IN", publisher: { "@id": `${SITE.url}/#business` } };
+
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [business, person] }) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [business, person, website] }) }}
     />
   );
 }

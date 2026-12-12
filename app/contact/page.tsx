@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { MapPin, Phone, Clock, Mail } from "lucide-react";
 import PageHero from "@/components/sections/PageHero";
@@ -7,11 +8,11 @@ import Disclaimer from "@/components/sections/Disclaimer";
 import { CallLink, WhatsAppLink, EmailLink } from "@/components/ui/ContactLinks";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact Manjul Malhotra, Astrologer in Subhash Nagar, Delhi",
-  description: "Call, WhatsApp or send a request. Office at Subhash Nagar, New Delhi, open Monday to Sunday 10 AM to 9 PM. Online consultations across India.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Contact Astrologer Manjul Malhotra | Subhash Nagar, Delhi",
+  description: "Call, WhatsApp or send a request to astrologer Manjul Malhotra. Office at Subhash Nagar, New Delhi, open daily 10 AM to 9 PM. Online consultations across India.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

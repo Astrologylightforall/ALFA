@@ -2,7 +2,15 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import Link from 'next/link';
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import PageHero from '@/components/sections/PageHero';
+
+export const metadata: Metadata = pageMeta({
+  title: "Vedic Astrology Blog | Transits, Vastu, Kundali | ALFA",
+  description: "Articles by Vedic astrologer Manjul Malhotra on planetary transits, Vastu tips, kundali basics and practical astrology guidance for everyday decisions.",
+  path: "/blog",
+});
 
 interface PageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>

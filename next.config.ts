@@ -10,7 +10,12 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
+    const noindex = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }];
     return [
+      { source: '/admin/:path*', headers: noindex },
+      { source: '/api/:path*', headers: noindex },
+      { source: '/thank-you', headers: noindex },
+      { source: '/consultation-room', headers: noindex },
       {
         source: '/:path*',
         headers: [

@@ -45,7 +45,7 @@ export default function LeadsPage() {
                 <a href={`tel:${l.phone}`} className="btn btn-line !min-h-[40px] !px-4 text-xs"><Phone size={14} /> Call</a>
                 <a href={`https://wa.me/${l.phone.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="btn btn-wa !min-h-[40px] !px-4 text-xs"><MessageCircle size={14} /> WhatsApp</a>
                 <select value={l.status} onChange={(e) => patch(l.id, { status: e.target.value })} aria-label="Lead status" className="field !min-h-[40px] !w-auto !py-1 text-xs">{STATUSES.map((s) => <option key={s}>{s}</option>)}</select>
-                <button onClick={() => remove(l.id)} aria-label="Delete lead" className="ml-auto p-2 text-red-300"><Trash2 size={16} /></button>
+                <button onClick={() => remove(l.id)} aria-label="Delete lead" className="ml-auto p-2 text-red-600"><Trash2 size={16} /></button>
               </div>
               <input defaultValue={l.adminNotes} onBlur={(e) => e.target.value !== l.adminNotes && patch(l.id, { adminNotes: e.target.value })} placeholder="Private note (saves when you click away)" className="field text-sm" />
             </li>

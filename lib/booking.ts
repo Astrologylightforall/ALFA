@@ -16,6 +16,9 @@ export const MODE_LABEL: Record<Mode, string> = {
   office: "Office visit (Subhash Nagar)",
 };
 
+export const LANGUAGES = ["Hindi", "English", "Hindi & English"];
+export const FOR_WHOM = ["Myself", "Family member", "Both of us (matching)"];
+
 export const SERVICE_OPTIONS = [...SERVICES_DATA.map((s) => s.title), "Other / not sure yet"];
 
 export type Booking = {
@@ -34,6 +37,10 @@ export type Booking = {
   tob: string;
   pob: string;
   notes: string;
+  language: string; // preferred language for the session
+  forWhom: string; // who the consultation is for
+  firstTime: boolean;
+  reminder: boolean; // wants a reminder before the session
   status: BookingStatus;
   adminNotes: string;
   meetingLink: string;
@@ -122,7 +129,10 @@ export async function availability(days: number) {
 
 /* ---------------- create / update ---------------- */
 const clip = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n);
-const newId = () => `ALFA-${randomBytes(3).toString("hex").toUpperCase()}`;
+/** Track ID shown to the client: ALFA- plus 6 characters, with look-alikes (0/O, 1/I) left out. */
+const TRACK_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const newId = () => `ALFA-${Array.from(randomBytes(6), (b) => TRACK_CHARS[b % TRACK_CHARS.length]).join("")}`;
+export const cleanTrackId = (v: unknown) => String(v ?? "").trim().toUpperCase().replace(/\s+/g, "");
 
 export type BookingInput = Record<string, unknown>;
 
@@ -177,6 +187,10 @@ export async function createBooking(
     tob: clip(input.tob, 20),
     pob: clip(input.pob, 100),
     notes: clip(input.notes, 600),
+    language: LANGUAGES.includes(String(input.language)) ? String(input.language) : "Hindi & English",
+    forWhom: FOR_WHOM.includes(String(input.forWhom)) ? String(input.forWhom) : "Myself",
+    firstTime: input.firstTime !== false,
+    reminder: input.reminder !== false,
     status: opts.admin ? "Confirmed" : s.autoConfirm ? "Confirmed" : "Pending",
     adminNotes: "",
     meetingLink: s.meetingLink,
@@ -200,7 +214,7 @@ export async function createBooking(
 export const listBookings = async () =>
   (await store.list<Booking>("bookings")).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
 
-export const getBooking = (id: string) => store.get<Booking>("bookings", id);
+export const getBooking = (id: string) => store.get<Booking>("bookings", cleanTrackId(id));
 
 /** What a client may see about their own booking. */
 export function publicView(b: Booking) {
@@ -208,6 +222,8 @@ export function publicView(b: Booking) {
   return {
     id: b.id,
     name: b.name,
+    language: b.language,
+    forWhom: b.forWhom,
     service: b.service,
     mode: b.mode,
     modeLabel: MODE_LABEL[b.mode],
@@ -228,4 +244,5 @@ export const formatWhen = (b: { date: string; time: string }) => {
 };
 
 export const roomUrl = (b: Booking) => `${SITE.url}/consultation-room?room=${b.id}&t=${b.token}`;
+export const trackUrl = () => `${SITE.url}/track`;
 export const manageUrl = (b: Booking) => `${SITE.url}/thank-you?type=booking&ref=${b.id}&t=${b.token}`;

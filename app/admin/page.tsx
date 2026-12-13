@@ -45,11 +45,11 @@ export default function AdminDashboard() {
       </div>
 
       {warnings.length > 0 && (
-        <div className="space-y-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">
+        <div className="space-y-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-800">
           {warnings.map((w) => <p key={w} className="flex gap-2"><AlertTriangle size={16} className="mt-0.5 shrink-0" /> {w}</p>)}
         </div>
       )}
-      {s && warnings.length === 0 && <p className="flex items-center gap-2 text-sm text-emerald-300"><CheckCircle2 size={16} /> Storage, email and admin security are configured.</p>}
+      {s && warnings.length === 0 && <p className="flex items-center gap-2 text-sm text-emerald-700"><CheckCircle2 size={16} /> Storage, email and admin security are configured.</p>}
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {cards.map((c) => (

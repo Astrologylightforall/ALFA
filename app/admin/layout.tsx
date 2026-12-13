@@ -40,19 +40,19 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   ];
 
   return (
-    <div className="theme-dark -mt-24 -mb-[60px] md:mb-0 min-h-screen bg-primary-bg flex font-body">
+    <div className="-mt-24 -mb-[60px] md:mb-0 min-h-screen bg-primary-bg flex font-body">
       
       {/* Mobile Sidebar Overlay */}
       {isSidebarOpen && (
         <div 
-          className="fixed inset-0 bg-black/60 z-40 lg:hidden backdrop-blur-sm"
+          className="fixed inset-0 bg-black/40 z-40 lg:hidden backdrop-blur-sm"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
 
       {/* Sidebar Navigation */}
-      <aside className={`fixed lg:sticky top-0 left-0 w-64 h-full lg:h-screen lg:shrink-0 bg-[#0A0D0E] border-r border-white/5 z-50 transform ${isSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"} transition-transform duration-300 flex flex-col`}>
-        <div className="p-6 border-b border-white/5 flex items-center justify-between">
+      <aside className={`fixed lg:sticky top-0 left-0 w-64 h-full lg:h-screen lg:shrink-0 bg-surface border-r border-border-accent z-50 transform ${isSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"} transition-transform duration-300 flex flex-col`}>
+        <div className="p-6 border-b border-border-accent flex items-center justify-between">
           <Link href="/admin" className="flex items-center gap-3">
              <div className="w-8 h-8 rounded-full border border-gold-primary/30 flex items-center justify-center bg-gold-primary/10">
                <span className="text-gold-primary font-bold font-display text-sm">A</span>
@@ -62,7 +62,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                <p className="text-[9px] text-gold-primary uppercase tracking-widest">Portal Access</p>
              </div>
           </Link>
-          <button className="lg:hidden text-white/50" onClick={() => setIsSidebarOpen(false)}>
+          <button className="lg:hidden text-cream/60" onClick={() => setIsSidebarOpen(false)}>
             <X size={20} />
           </button>
         </div>
@@ -75,7 +75,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsSidebarOpen(false)}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 font-medium text-sm ${isActive ? "bg-gold-primary text-black shadow-lg shadow-gold-primary/20" : "text-cream/60 hover:bg-white/5 hover:text-white"}`}
+                className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 font-medium text-sm ${isActive ? "bg-gold-primary text-[#FFFDF8] shadow-lg shadow-gold-primary/20" : "text-cream/60 hover:bg-black/5 hover:text-white"}`}
               >
                 {item.icon} {item.label}
                 {badges[item.href] > 0 && <span aria-label={`${badges[item.href]} new`} className="ml-auto rounded-full bg-red-500 px-2 py-0.5 text-[11px] font-bold text-white">{badges[item.href]}</span>}
@@ -84,10 +84,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           })}
         </nav>
 
-        <div className="p-4 border-t border-white/5">
+        <div className="p-4 border-t border-border-accent">
           <button 
             onClick={handleLogout}
-            className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-colors font-medium text-sm"
+            className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-red-600 hover:bg-red-500/10 hover:text-red-600 transition-colors font-medium text-sm"
           >
             <LogOut size={18} /> Terminate Session
           </button>
@@ -97,7 +97,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* Main UI Area */}
       <div className="flex-1 flex flex-col min-h-screen overflow-x-hidden relative">
         {/* Topbar */}
-        <header className="h-16 lg:h-20 bg-[#0A0D0E]/80 backdrop-blur-md border-b border-white/5 flex items-center justify-between px-6 sticky top-0 z-30">
+        <header className="h-16 lg:h-20 bg-surface backdrop-blur-md border-b border-border-accent flex items-center justify-between px-6 sticky top-0 z-30">
            <div className="flex items-center gap-4">
               <button 
                 className="lg:hidden text-white hover:text-gold-primary transition"
@@ -113,7 +113,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <Bell size={20} />
                 <span className="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full group-hover:animate-ping" />
               </button>
-              <Link href="/" target="_blank" className="text-xs font-bold uppercase tracking-widest border border-white/10 px-4 py-2 rounded-full hover:border-gold-primary hover:text-gold-primary transition">
+              <Link href="/" target="_blank" className="text-xs font-bold uppercase tracking-widest border border-border-accent px-4 py-2 rounded-full hover:border-gold-primary hover:text-gold-primary transition">
                 View Live Site
               </Link>
            </div>

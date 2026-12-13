@@ -5,6 +5,7 @@ import { Phone, MessageCircle } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { CallLink, WhatsAppLink } from "@/components/ui/ContactLinks";
 import LeadForm from "@/components/forms/LeadForm";
+import Orbit3D from "@/components/ui/Orbit3D";
 
 /** Main conversion block: full lead form + call + WhatsApp. */
 export default function CTABanner({ defaultService, location = "cta_banner" }: { defaultService?: string; location?: string }) {
@@ -21,6 +22,7 @@ export default function CTABanner({ defaultService, location = "cta_banner" }: {
             <WhatsAppLink location={location} className="btn btn-wa"><MessageCircle size={18} /> {"WhatsApp us"}</WhatsAppLink>
             <CallLink location={location} className="btn btn-line"><Phone size={18} /> {SITE.phone.display}</CallLink>
           </div>
+          <Orbit3D className="mt-10 hidden sm:block !mx-0 lg:!mx-0" />
           <p className="mt-5 text-sm text-cream/80">Want a fixed time? <Link href="/book" className="font-semibold text-gold-primary underline underline-offset-4">Book an online consultation</Link></p>
         </div>
         <div className="card p-6 md:p-8">

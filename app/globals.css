@@ -25,8 +25,8 @@
   --font-body: var(--font-dm-sans);
 }
 
-/* Dark scope: used by the optional dark mode, the admin area and the consultation room. */
-html[data-theme="dark"], .theme-dark {
+/* Dark scope: only the video consultation room (the site itself is light only). */
+.theme-dark {
   --background: #0B1011;
   --foreground: #E9ECE6;
   --color-primary-bg: #0B1011;
@@ -130,12 +130,6 @@ body { transition: background-color .25s ease, color .25s ease; }
     radial-gradient(rgba(64,54,44,.10) 1px, transparent 1px);
   background-size: auto, auto, 22px 22px;
 }
-html[data-theme="dark"] .hero-mesh {
-  background-image:
-    radial-gradient(60rem 28rem at 85% -10%, rgba(196,162,101,.16), transparent 60%),
-    radial-gradient(40rem 24rem at -5% 30%, rgba(217,138,61,.08), transparent 60%),
-    radial-gradient(rgba(233,236,230,.07) 1px, transparent 1px);
-}
 
 @supports (animation-timeline: scroll()) {
   /* Reading progress bar driven by scroll, no JavaScript. */
@@ -157,7 +151,7 @@ html[data-theme="dark"] .hero-mesh {
     animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%;
   }
 }
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
 @media (prefers-reduced-motion: reduce) { body::before { display: none; } }
 @media print { main .card, main .h2 { animation: none !important; opacity: 1 !important; transform: none !important; } body::before { display: none; } }
 
@@ -176,7 +170,6 @@ html[data-theme="dark"] .hero-mesh {
 .hero-blob.b2 > i { background: radial-gradient(circle, rgba(217,138,61,.5), transparent 65%); }
 .hero-blob.b3 { --k: 12px; --d: 27s; width: 22rem; height: 22rem; right: 28%; bottom: -10rem; }
 .hero-blob.b3 > i { background: radial-gradient(circle, rgba(142,106,34,.35), transparent 65%); }
-html[data-theme="dark"] .hero-blob { opacity: .35; }
 @keyframes blob-drift { from { transform: translate3d(-5%, -4%, 0) scale(1); } to { transform: translate3d(6%, 5%, 0) scale(1.12); } }
 
 .hero-wheel { position: absolute; right: -9rem; top: 50%; width: 38rem; height: 38rem; margin-top: -19rem; color: var(--color-gold-primary); opacity: .22; pointer-events: none; z-index: 0; }
@@ -218,3 +211,34 @@ html[data-theme="dark"] .hero-blob { opacity: .35; }
 .btn-sheen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); }
 .btn-sheen:hover::after { transition: transform .8s ease; transform: translateX(120%); }
 @media (hover: none) { .hero-blob { transform: none; } }
+
+/* ───────────── 3D and interactive layer ───────────── */
+/* Cards tilt toward the pointer (see InteractiveFx) and carry a soft moving highlight. */
+@media (hover: hover) and (pointer: fine) {
+  main .card { transition: transform .25s ease-out, box-shadow .25s, border-color .25s; }
+  main .card.is-tilting { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .06s linear, box-shadow .25s, border-color .25s; border-color: color-mix(in srgb, var(--color-gold-primary) 55%, transparent); box-shadow: 0 2px 4px rgba(60,45,20,.06), 0 24px 40px -16px rgba(60,45,20,.28); }
+  main .card.is-tilting::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,236,190,.38), transparent 55%); }
+  main .card { position: relative; }
+  .btn-gold, .btn-wa { transition: translate .15s ease-out, box-shadow .2s, background-color .2s; }
+}
+.btn-gold:active, .btn-wa:active { scale: .97; }
+
+/* Hero chart wheel follows the pointer in 3D. */
+.hero-wheel { transform: perspective(1100px) rotateX(calc(var(--my, 0) * -10deg)) rotateY(calc(var(--mx, 0) * 12deg)); transition: transform .2s ease-out; }
+
+/* 3D gyroscope */
+.orbit3d { width: 16rem; height: 16rem; perspective: 900px; margin-inline: auto; }
+.orbit3d-scene { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: orbit-turn 22s linear infinite; }
+.orbit3d-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--color-gold-primary); box-shadow: 0 0 22px rgba(196,162,101,.35), inset 0 0 22px rgba(196,162,101,.18); transform-style: preserve-3d; }
+.orbit3d-ring.r1 { transform: rotateX(70deg); }
+.orbit3d-ring.r2 { transform: rotateY(70deg) scale(.82); border-color: var(--color-saffron); }
+.orbit3d-ring.r3 { transform: rotateX(30deg) rotateY(30deg) scale(.64); border-style: dashed; opacity: .8; }
+.orbit3d-core { position: absolute; left: 50%; top: 50%; width: 3.2rem; height: 3.2rem; margin: -1.6rem 0 0 -1.6rem; border-radius: 50%; background: radial-gradient(circle at 30% 28%, #fff4d6, var(--color-gold-light) 35%, var(--color-gold-primary) 70%, #6b4c14); box-shadow: 0 0 40px 8px rgba(196,162,101,.55); animation: orbit-pulse 4s ease-in-out infinite; }
+.orbit3d-planet { position: absolute; width: .9rem; height: .9rem; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, var(--color-saffron)); left: 50%; top: 50%; margin: -.45rem; }
+.orbit3d-planet.p1 { animation: orbit-p1 9s linear infinite; }
+.orbit3d-planet.p2 { width: .6rem; height: .6rem; margin: -.3rem; background: radial-gradient(circle at 30% 30%, #fff, var(--color-gold-primary)); animation: orbit-p2 13s linear infinite reverse; }
+@keyframes orbit-turn { from { transform: rotateX(-18deg) rotateY(0deg); } to { transform: rotateX(-18deg) rotateY(360deg); } }
+@keyframes orbit-pulse { 50% { transform: scale(1.14); } }
+@keyframes orbit-p1 { from { transform: rotateX(70deg) rotateZ(0) translateX(8rem); } to { transform: rotateX(70deg) rotateZ(360deg) translateX(8rem); } }
+@keyframes orbit-p2 { from { transform: rotateY(70deg) rotateZ(0) translateX(6.5rem); } to { transform: rotateY(70deg) rotateZ(360deg) translateX(6.5rem); } }
+@media (max-width: 640px) { .orbit3d { width: 12rem; height: 12rem; } .orbit3d-planet.p1 { animation-name: orbit-p1s; } @keyframes orbit-p1s { from { transform: rotateX(70deg) rotateZ(0) translateX(6rem); } to { transform: rotateX(70deg) rotateZ(360deg) translateX(6rem); } } }

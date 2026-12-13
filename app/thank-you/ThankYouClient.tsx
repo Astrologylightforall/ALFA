@@ -2,16 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CalendarCheck } from "lucide-react";
 import { WhatsAppLink } from "@/components/ui/ContactLinks";
+import BookingManage, { type BookingView } from "@/components/booking/BookingManage";
 import { fireAdsConversion, trackEvent } from "@/lib/tracking";
 
-type View = { id: string; name: string; service: string; modeLabel: string; date: string; time: string; status: string; mode: string };
-
 export default function ThankYouClient() {
-  const [view, setView] = useState<View | null>(null);
-  const [ref, setRef] = useState<{ id: string; t: string } | null>(null);
-  const [state, setState] = useState<"idle" | "cancelling" | "cancelled" | "error">("idle");
+  const [view, setView] = useState<BookingView | null>(null);
+  const [token, setToken] = useState("");
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -28,37 +25,20 @@ export default function ThankYouClient() {
 
     if (isBooking && id && t) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setRef({ id, t });
+      setToken(t);
       fetch(`/api/booking/manage?id=${encodeURIComponent(id)}&t=${encodeURIComponent(t)}`).then((r) => r.json()).then((d) => d.ok && setView(d.booking)).catch(() => {});
     }
   }, []);
 
-  const cancel = async () => {
-    if (!ref || !confirm("Cancel this consultation?")) return;
-    setState("cancelling");
-    const r = await fetch("/api/booking/manage", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: ref.id, t: ref.t, action: "cancel" }) });
-    const d = await r.json();
-    if (d.ok) { setView(d.booking); setState("cancelled"); trackEvent("cta_click", { location: "booking_cancelled" }); } else setState("error");
-  };
-
-  const when = view ? new Date(`${view.date}T${view.time}:00+05:30`).toLocaleString("en-IN", { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" }) : "";
-
   return (
     <section className="flex min-h-[70vh] items-center justify-center px-4 py-24">
-      <div className="max-w-xl space-y-6 text-center">
+      <div className="w-full max-w-xl space-y-6 text-center">
         <h1 className="font-display text-4xl font-semibold text-white md:text-5xl">{view ? (view.status === "Cancelled" ? "Booking cancelled" : "Request received") : "Thank you!"}</h1>
         {view ? (
-          <div className="card space-y-2 p-6 text-left">
-            <p className="flex items-center gap-2 font-semibold text-white"><CalendarCheck size={18} className="text-gold-primary" /> {when} IST</p>
-            <p className="text-sm text-cream/80">{view.service} · {view.modeLabel}</p>
-            <p className="text-sm text-cream/80">Reference <b>{view.id}</b> · Status <b>{view.status}</b></p>
-            {view.status === "Pending" && <p className="text-xs text-muted-text">Manjul ji&apos;s team will confirm your slot shortly. If you gave an email, the confirmation will arrive there.</p>}
-            {view.status === "Confirmed" && view.mode === "video" && ref && <Link className="btn btn-gold mt-2 w-full" href={`/consultation-room?room=${ref.id}&t=${ref.t}`}>Open video room</Link>}
-            {(view.status === "Pending" || view.status === "Confirmed") && state !== "cancelled" && (
-              <button onClick={cancel} disabled={state === "cancelling"} className="text-sm underline text-cream/70 hover:text-white">{state === "cancelling" ? "Cancelling" : "Cancel this booking"}</button>
-            )}
-            {state === "error" && <p className="text-sm text-error">Could not cancel. Please call us.</p>}
-          </div>
+          <>
+            <p className="text-sm text-cream/80">Save your Track ID. You can check your status, reschedule or cancel with it any time at <Link href="/track" className="underline text-gold-primary">/track</Link>.</p>
+            <BookingManage view={view} token={token} onChange={setView} />
+          </>
         ) : (
           <p className="text-base leading-relaxed text-cream/80">We have received your request and will contact you shortly. For a faster reply, message us on WhatsApp.</p>
         )}

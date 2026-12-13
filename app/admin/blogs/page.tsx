@@ -60,7 +60,7 @@ export default function AdminBlogsManager() {
 
   return (
     <div className="space-y-6 animate-fade-in pb-20">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 bg-surface/40 p-6 rounded-2xl border border-white/5 relative overflow-hidden">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 bg-surface p-6 rounded-2xl border border-border-accent relative overflow-hidden">
         <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full filter blur-[80px]" />
         
         <div className="relative z-10">
@@ -81,7 +81,7 @@ export default function AdminBlogsManager() {
       </div>
 
       {/* Search and Filter */}
-      <div className="flex items-center gap-4 bg-[#0A0D0E]/60 border border-white/5 p-4 rounded-xl">
+      <div className="flex items-center gap-4 bg-surface border border-border-accent p-4 rounded-xl">
         <Search size={18} className="text-cream/40" />
         <input 
           type="text" 
@@ -93,7 +93,7 @@ export default function AdminBlogsManager() {
       </div>
 
       {/* Blogs List */}
-      <div className="bg-surface/40 border border-white/5 rounded-2xl overflow-hidden min-h-[400px]">
+      <div className="bg-surface border border-border-accent rounded-2xl overflow-hidden min-h-[400px]">
         {isLoading ? (
           <div className="flex flex-col items-center justify-center p-20 opacity-50">
             <div className="w-10 h-10 border-4 border-gold-primary border-t-transparent rounded-full animate-spin mb-4" />
@@ -109,37 +109,38 @@ export default function AdminBlogsManager() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-white/5 text-[10px] uppercase tracking-widest text-cream/60 font-bold border-b border-white/10">
+                <tr className="bg-black/5 text-[10px] uppercase tracking-widest text-cream/60 font-bold border-b border-border-accent">
                   <th className="p-4 pl-6">Title & Metadata</th>
-                  <th className="p-4">Date</th>
-                  <th className="p-4">Status</th>
-                  <th className="p-4">Size</th>
-                  <th className="p-4 text-right pr-6">Actions</th>
+                  <th className="hidden p-4 sm:table-cell">Date</th>
+                  <th className="hidden p-4 sm:table-cell">Status</th>
+                  <th className="hidden p-4 md:table-cell">Size</th>
+                  <th className="p-4 pr-4 text-right sm:pr-6">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredBlogs.map((blog) => (
-                  <tr key={blog.slug} className="border-b border-white/5 hover:bg-white/[0.02] transition-colors group">
+                  <tr key={blog.slug} className="border-b border-border-accent hover:bg-black/[0.02] transition-colors group">
                     <td className="p-4 pl-6">
                       <p className="text-white font-bold text-sm truncate max-w-sm">{blog.title}</p>
-                      <p className="text-cream/40 text-[10px] font-mono mt-1">{blog.filename}</p>
+                      <p className="text-cream/40 text-[10px] font-mono mt-1 break-all">{blog.filename}</p>
+                      <p className="mt-1 text-xs text-cream/70 sm:hidden">{blog.date} · {blog.published ? "Published" : "Draft"}</p>
                     </td>
-                    <td className="p-4">
+                    <td className="hidden p-4 sm:table-cell">
                       <p className="text-cream/80 text-xs font-mono">{blog.date}</p>
                     </td>
-                    <td className="p-4">
-                      <span className={`text-[9px] uppercase tracking-widest font-bold px-2 py-1 rounded ${blog.published ? 'bg-green-500/10 text-green-400' : 'bg-orange-500/10 text-orange-400'}`}>
+                    <td className="hidden p-4 sm:table-cell">
+                      <span className={`text-[9px] uppercase tracking-widest font-bold px-2 py-1 rounded ${blog.published ? 'bg-green-500/10 text-green-700' : 'bg-orange-500/10 text-orange-700'}`}>
                         {blog.published ? "Published" : "Draft"}
                       </span>
                     </td>
-                    <td className="p-4 text-xs text-cream/50">
+                    <td className="hidden p-4 text-xs text-cream/50 md:table-cell">
                       {(blog.size / 1024).toFixed(1)} KB
                     </td>
-                    <td className="p-4 pr-6 flex justify-end gap-2 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
-                      <Link href={`/blog/${blog.slug}`} target="_blank" className="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-cream transition" title="View Live">
+                    <td className="p-4 pr-4 sm:pr-6 flex justify-end gap-2 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+                      <Link href={`/blog/${blog.slug}`} target="_blank" className="p-2 bg-black/5 hover:bg-black/10 rounded-lg text-cream transition" title="View Live">
                         <Eye size={16} />
                       </Link>
-                      <Link href={`/admin/blogs/edit/${blog.slug}`} className="p-2 bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 rounded-lg transition" title="Edit">
+                      <Link href={`/admin/blogs/edit/${blog.slug}`} className="p-2 bg-blue-500/10 hover:bg-blue-500/20 text-blue-700 rounded-lg transition" title="Edit">
                         <Edit3 size={16} />
                       </Link>
                       <button onClick={() => handleDelete(blog.slug)} className="p-2 bg-red-500/10 hover:bg-red-500/20 text-red-500 rounded-lg transition" title="Delete">

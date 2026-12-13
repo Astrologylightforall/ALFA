@@ -27,7 +27,7 @@ function Inner() {
           {error && <div role="alert" className="mb-5 border border-red-500/30 bg-red-500/10 text-red-500 text-sm px-4 py-3 rounded-lg">{error}</div>}
           <a
             href="/api/auth/google"
-            className="w-full inline-flex items-center justify-center gap-3 rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white hover:border-gold-primary/60 transition-colors"
+            className="w-full inline-flex items-center justify-center gap-3 rounded-xl border border-border-accent bg-black/5 px-6 py-3.5 text-sm font-semibold text-white hover:border-gold-primary/60 transition-colors"
           >
             <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
               <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/>

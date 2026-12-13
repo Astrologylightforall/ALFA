@@ -6,7 +6,7 @@ import { api } from "@/components/admin/api";
 
 type R = { id: string; name: string; city: string; service: string; rating: number; text: string; contact: string; status: string; source: string; createdAt: string };
 const FILTERS = ["Pending", "Published", "Hidden", "All"];
-const BADGE: Record<string, string> = { Pending: "bg-amber-500/15 text-amber-300", Published: "bg-emerald-500/15 text-emerald-300", Hidden: "bg-zinc-500/20 text-zinc-300" };
+const BADGE: Record<string, string> = { Pending: "bg-amber-500/15 text-amber-800", Published: "bg-emerald-500/15 text-emerald-700", Hidden: "bg-zinc-500/20 text-zinc-600" };
 
 export default function ReviewsAdmin() {
   const [rows, setRows] = useState<R[]>([]);
@@ -52,9 +52,9 @@ export default function ReviewsAdmin() {
               <textarea defaultValue={r.text} rows={3} onBlur={(e) => e.target.value !== r.text && patch(r.id, { text: e.target.value })} className="field text-sm" aria-label="Review text (fix typos only)" />
               {r.contact && <p className="text-xs text-cream/50">Private contact: {r.contact}</p>}
               <div className="flex flex-wrap items-center gap-2">
-                {r.status !== "Published" && <button onClick={() => patch(r.id, { status: "Published" })} className="min-h-[40px] rounded-full border border-emerald-500/50 px-4 text-xs text-emerald-300">Publish</button>}
+                {r.status !== "Published" && <button onClick={() => patch(r.id, { status: "Published" })} className="min-h-[40px] rounded-full border border-emerald-500/50 px-4 text-xs text-emerald-700">Publish</button>}
                 {r.status === "Published" && <button onClick={() => patch(r.id, { status: "Hidden" })} className="min-h-[40px] rounded-full border border-border-accent px-4 text-xs">Hide</button>}
-                <button onClick={() => remove(r.id)} aria-label="Delete review" className="ml-auto p-2 text-red-300"><Trash2 size={16} /></button>
+                <button onClick={() => remove(r.id)} aria-label="Delete review" className="ml-auto p-2 text-red-600"><Trash2 size={16} /></button>
               </div>
             </li>
           ))}

@@ -42,6 +42,7 @@ export default function Footer() {
           <h4 className={h}>Company</h4>
           <ul className="space-y-2.5">
             <li><Link href="/about" className={a}>About Manjul Ji</Link></li>
+            <li><Link href="/track" className={a}>Track your booking</Link></li>
             <li><Link href="/testimonials" className={a}>Reviews</Link></li>
             <li><Link href="/blog" className={a}>Blog</Link></li>
             <li><Link href="/contact" className={a}>Contact</Link></li>

@@ -84,7 +84,7 @@ export default function EditBlogPost({ params }: { params: { slug: string } }) {
       <div className="absolute top-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full filter blur-[100px] pointer-events-none" />
 
       <div className="flex justify-between items-center mb-8 relative z-10">
-        <Link href="/admin/blogs" className="flex items-center gap-2 text-gold-primary hover:text-white transition-colors text-sm font-bold uppercase tracking-widest bg-white/5 px-4 py-2 rounded-lg">
+        <Link href="/admin/blogs" className="flex items-center gap-2 text-gold-primary hover:text-white transition-colors text-sm font-bold uppercase tracking-widest bg-black/5 px-4 py-2 rounded-lg">
            <ArrowLeft size={16} /> Back
         </Link>
         <div className="text-right">
@@ -97,7 +97,7 @@ export default function EditBlogPost({ params }: { params: { slug: string } }) {
 
       <form onSubmit={handleSave} className="relative z-10 flex flex-col min-h-[70vh]">
         {/* RAW Content Editor Block */}
-        <div className="bg-surface/60 backdrop-blur-md border border-white/10 rounded-2xl p-6 shadow-xl flex flex-col flex-1">
+        <div className="bg-surface backdrop-blur-md border border-border-accent rounded-2xl p-6 shadow-xl flex flex-col flex-1">
            <div className="flex justify-between items-center mb-4">
              <label className="text-[10px] uppercase tracking-widest text-gold-primary font-bold flex items-center gap-2">
                Raw Markdown & Frontmatter Editor
@@ -109,12 +109,12 @@ export default function EditBlogPost({ params }: { params: { slug: string } }) {
              required
              value={content}
              onChange={(e) => setContent(e.target.value)}
-             className="w-full flex-1 bg-[#111617]/90 backdrop-blur-xl border border-white/10 rounded-xl p-6 text-cream/90 focus:outline-none focus:border-gold-primary/60 transition-all font-mono text-sm leading-relaxed shadow-[inset_0_5px_30px_rgba(0,0,0,0.5)] resize-y min-h-[500px]"
+             className="w-full flex-1 bg-surface backdrop-blur-xl border border-border-accent rounded-xl p-6 text-cream/90 focus:outline-none focus:border-gold-primary/60 transition-all font-mono text-sm leading-relaxed shadow-[inset_0_5px_30px_rgba(0,0,0,0.5)] resize-y min-h-[500px]"
              spellCheck={false}
            />
         </div>
 
-        <div className="flex justify-end pt-6 mt-4 border-t border-white/5">
+        <div className="flex justify-end pt-6 mt-4 border-t border-border-accent">
            <button 
              type="submit"
              disabled={isSaving || !content}

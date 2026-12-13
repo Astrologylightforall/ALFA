@@ -39,7 +39,7 @@ export default function SettingsPage() {
           <div><label className={label}>Notice needed</label><select className="field" value={s.leadHours} onChange={(e) => up("leadHours", Number(e.target.value))}>{[0, 1, 2, 4, 12, 24, 48].map((h) => <option key={h} value={h}>{h} hours</option>)}</select></div>
         </div>
         <div><label className={label}>Closed on</label>
-          <div className="flex flex-wrap gap-2">{DAYS.map((d, i) => <button key={d} type="button" aria-pressed={s.closedWeekdays.includes(i)} onClick={() => up("closedWeekdays", toggle(s.closedWeekdays, i) as number[])} className={`min-h-[40px] rounded-full border px-4 text-xs ${s.closedWeekdays.includes(i) ? "border-red-400 bg-red-500/20 text-red-200" : "border-border-accent text-cream/80"}`}>{d}</button>)}</div></div>
+          <div className="flex flex-wrap gap-2">{DAYS.map((d, i) => <button key={d} type="button" aria-pressed={s.closedWeekdays.includes(i)} onClick={() => up("closedWeekdays", toggle(s.closedWeekdays, i) as number[])} className={`min-h-[40px] rounded-full border px-4 text-xs ${s.closedWeekdays.includes(i) ? "border-red-400 bg-red-500/20 text-red-600" : "border-border-accent text-cream/80"}`}>{d}</button>)}</div></div>
         <div><label className={label}>Bookable up to (days ahead)</label><input type="number" min={1} max={90} className="field !w-28" value={s.advanceDays} onChange={(e) => up("advanceDays", Number(e.target.value))} /></div>
         <div><label className={label}>Days off (one date per line, YYYY-MM-DD)</label><textarea rows={3} className="field" value={blocked} onChange={(e) => setBlocked(e.target.value)} placeholder="2026-12-25" /></div>
       </section>

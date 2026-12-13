@@ -8,6 +8,10 @@ import { SERVICES_DATA } from "@/lib/data";
 import { getAttribution, trackEvent } from "@/lib/tracking";
 
 const SERVICES = [...SERVICES_DATA.map((s) => s.title), "Other / not sure yet"];
+const LANGS = ["Hindi", "English", "Hindi & English"];
+const WHOM = ["Myself", "Family member", "Both of us (matching)"];
+const SAVE_KEY = "alfa_booking_details";
+
 const MODE_INFO: Record<string, { label: string; hint: string; icon: typeof Video }> = {
   video: { label: "Video call", hint: "Secure link by email", icon: Video },
   phone: { label: "Phone call", hint: "We call you", icon: Phone },
@@ -41,6 +45,11 @@ export default function BookingWizard({ defaultService = "" }: { defaultService?
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [f, setF] = useState({ name: "", phone: "", email: "", dob: "", tob: "", pob: "", notes: "", website: "" });
+  const [language, setLanguage] = useState("Hindi & English");
+  const [forWhom, setForWhom] = useState("Myself");
+  const [firstTime, setFirstTime] = useState(true);
+  const [reminder, setReminder] = useState(true);
+  const [remember, setRemember] = useState(true);
   const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<{ field?: string; msg: string } | null>(null);
@@ -57,7 +66,17 @@ export default function BookingWizard({ defaultService = "" }: { defaultService?
       })
       .catch(() => setLoadErr(true));
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { load(); }, []);
+
+  // Returning visitors get their details filled in (stored only in this browser).
+  useEffect(() => {
+    try {
+      const s = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (s) { setF((p) => ({ ...p, name: s.name || "", phone: s.phone || "", email: s.email || "", dob: s.dob || "", tob: s.tob || "", pob: s.pob || "" })); setFirstTime(false); }
+    } catch {}
+  }, []);
 
   const start = () => {
     if (!started.current) { started.current = true; trackEvent("booking_start", { location: "book_page" }); }
@@ -82,11 +101,12 @@ export default function BookingWizard({ defaultService = "" }: { defaultService?
       const r = await fetch("/api/booking", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...f, service, mode, date, time, source: "book_page", page: window.location.pathname, attribution: getAttribution() }),
+        body: JSON.stringify({ ...f, language, forWhom, firstTime, reminder, service, mode, date, time, source: "book_page", page: window.location.pathname, attribution: getAttribution() }),
       });
       const d = await r.json();
       if (d.ok) {
         trackEvent("booking_submit", { service, mode });
+        try { if (remember) localStorage.setItem(SAVE_KEY, JSON.stringify({ name: f.name, phone: f.phone, email: f.email, dob: f.dob, tob: f.tob, pob: f.pob })); else localStorage.removeItem(SAVE_KEY); } catch {}
         router.push(`/thank-you?type=booking&ref=${d.id}&t=${d.token}`);
         return;
       }
@@ -104,6 +124,11 @@ export default function BookingWizard({ defaultService = "" }: { defaultService?
 
   return (
     <form onSubmit={submit} className="space-y-10" noValidate>
+      <ol className="grid grid-cols-3 gap-2 text-center text-xs" aria-label="Progress">
+        {[["Topic", !!service], ["Time", !!time], ["Details", f.name.trim().length > 1 && f.phone.replace(/\D/g, "").length >= 10]].map(([l, done], i) => (
+          <li key={String(l)} className={`rounded-full border px-2 py-2 font-semibold transition-colors ${done ? "border-gold-primary bg-gold-primary text-[#FFFDF8]" : "border-border-accent text-muted-text"}`}>{i + 1}. {l as string}</li>
+        ))}
+      </ol>
       {/* 1. Service and mode */}
       <section>
         <h2 className="h2 !text-2xl md:!text-3xl"><span className="text-gold-primary">1.</span> What would you like guidance on?</h2>
@@ -166,9 +191,24 @@ export default function BookingWizard({ defaultService = "" }: { defaultService?
         )}
       </section>
 
-      {/* 3. Details */}
+      {/* Preferences */}
       <section>
-        <h2 className="h2 !text-2xl md:!text-3xl"><span className="text-gold-primary">3.</span> Your details</h2>
+        <h2 className="h2 !text-2xl md:!text-3xl"><span className="text-gold-primary">3.</span> Your preferences</h2>
+        <div className="card mt-5 space-y-5 p-5 md:p-6">
+          <div><p className={label}>Who is this consultation for?</p><div className="flex flex-wrap gap-2">{WHOM.map((w) => (
+            <button key={w} type="button" aria-pressed={forWhom === w} onClick={() => setForWhom(w)} className={`min-h-[44px] rounded-full border px-4 text-sm transition-colors ${forWhom === w ? "border-gold-primary bg-gold-primary text-[#FFFDF8]" : "border-border-accent bg-surface hover:border-gold-primary"}`}>{w}</button>))}</div></div>
+          <div><p className={label}>Preferred language</p><div className="flex flex-wrap gap-2">{LANGS.map((w) => (
+            <button key={w} type="button" aria-pressed={language === w} onClick={() => setLanguage(w)} className={`min-h-[44px] rounded-full border px-4 text-sm transition-colors ${language === w ? "border-gold-primary bg-gold-primary text-[#FFFDF8]" : "border-border-accent bg-surface hover:border-gold-primary"}`}>{w}</button>))}</div></div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="flex items-center gap-3 text-sm text-cream/90"><input type="checkbox" checked={!firstTime} onChange={(e) => setFirstTime(!e.target.checked)} className="h-4 w-4 accent-[#8E6A22]" /> I have consulted before</label>
+            <label className="flex items-center gap-3 text-sm text-cream/90"><input type="checkbox" checked={reminder} onChange={(e) => setReminder(e.target.checked)} className="h-4 w-4 accent-[#8E6A22]" /> Email me a reminder on the day</label>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Details */}
+      <section>
+        <h2 className="h2 !text-2xl md:!text-3xl"><span className="text-gold-primary">4.</span> Your details</h2>
         <div className="card mt-5 grid gap-4 p-5 md:grid-cols-2 md:p-6">
           <div>
             <label className={label} htmlFor="b-name">Full name *</label>
@@ -198,6 +238,7 @@ export default function BookingWizard({ defaultService = "" }: { defaultService?
           <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden" }}>
             <label>Website<input tabIndex={-1} autoComplete="off" value={f.website} onChange={set("website")} /></label>
           </div>
+          <label className="flex items-center gap-3 text-xs text-cream/80 md:col-span-2"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="h-4 w-4 shrink-0 accent-[#8E6A22]" /> Remember my details on this device for next time</label>
           <label className="flex items-start gap-3 text-xs leading-relaxed text-cream/80 md:col-span-2">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#8E6A22]" />
             <span>I agree to be contacted about this booking and accept the <a href="/privacy" className="underline text-gold-primary">Privacy Policy</a>.</span>

@@ -8,7 +8,6 @@ import { Phone, Menu, X } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { CallLink } from "@/components/ui/ContactLinks";
 import { trackEvent } from "@/lib/tracking";
-import ThemeToggle from "@/components/ui/ThemeToggle";
 import { isBareRoute } from "@/lib/route-flags";
 
 export default function Header() {
@@ -50,7 +49,6 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle />
           <CallLink location="header" className="hidden xl:inline-flex items-center gap-2 min-h-[44px] px-3 text-sm text-cream/80 hover:text-white whitespace-nowrap">
             <Phone size={15} className="text-gold-primary" /> {SITE.phone.display}
           </CallLink>
@@ -67,7 +65,7 @@ export default function Header() {
         <div className="fixed inset-0 z-50 overflow-y-auto bg-primary-bg lg:hidden" role="dialog" aria-modal="true">
           <div className="wrap flex h-20 items-center justify-between border-b border-border-accent">
             <span className="font-display text-xl font-semibold text-white">ALFA</span>
-            <div className="flex items-center gap-2"><ThemeToggle /><button onClick={() => setOpen(false)} aria-label="Close menu" className="flex min-h-[44px] min-w-[44px] items-center justify-center text-cream"><X size={28} /></button></div>
+            <div className="flex items-center gap-2"><button onClick={() => setOpen(false)} aria-label="Close menu" className="flex min-h-[44px] min-w-[44px] items-center justify-center text-cream"><X size={28} /></button></div>
           </div>
           <nav className="wrap flex flex-col py-6" aria-label="Mobile">
             {[{ label: "Home", href: "/" }, ...links].map((l) => (

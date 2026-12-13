@@ -14,13 +14,13 @@ export const fmtWhen = (date: string, time: string) =>
   new Date(`${date}T${time}:00+05:30`).toLocaleString("en-IN", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
 
 export const STATUS_STYLE: Record<string, string> = {
-  Pending: "bg-amber-500/15 text-amber-300",
-  Confirmed: "bg-emerald-500/15 text-emerald-300",
-  Completed: "bg-sky-500/15 text-sky-300",
-  Cancelled: "bg-red-500/15 text-red-300",
-  "No-show": "bg-zinc-500/20 text-zinc-300",
-  New: "bg-amber-500/15 text-amber-300",
-  Contacted: "bg-sky-500/15 text-sky-300",
-  Booked: "bg-emerald-500/15 text-emerald-300",
-  Closed: "bg-zinc-500/20 text-zinc-300",
+  Pending: "bg-amber-500/15 text-amber-800",
+  Confirmed: "bg-emerald-500/15 text-emerald-700",
+  Completed: "bg-sky-500/15 text-sky-700",
+  Cancelled: "bg-red-500/15 text-red-600",
+  "No-show": "bg-zinc-500/20 text-zinc-600",
+  New: "bg-amber-500/15 text-amber-800",
+  Contacted: "bg-sky-500/15 text-sky-700",
+  Booked: "bg-emerald-500/15 text-emerald-700",
+  Closed: "bg-zinc-500/20 text-zinc-600",
 };

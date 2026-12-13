@@ -3,14 +3,14 @@ import { store } from "@/lib/store";
 import { SITE } from "@/lib/site";
 import { adminEmail, esc, sendMail, wrapEmail } from "@/lib/notify";
 import {
-  Booking, BookingStatus, STATUSES, MODES, MODE_LABEL, getBooking, getSettings, formatWhen, roomUrl, manageUrl,
+  Booking, BookingStatus, trackUrl, STATUSES, MODES, MODE_LABEL, getBooking, getSettings, formatWhen, roomUrl, manageUrl,
   timesForDate, isDate, isTime, toStartsAt, type Mode,
 } from "@/lib/booking";
 
 const row = (k: string, v: string) => `<tr><td style="padding:4px 12px 4px 0;color:#777">${esc(k)}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`;
 
 function summary(b: Booking) {
-  return `<table style="font-size:14px">${row("Reference", b.id)}${row("Service", b.service)}${row("When", formatWhen(b))}${row("Mode", MODE_LABEL[b.mode])}</table>`;
+  return `<table style="font-size:14px">${row("Track ID", b.id)}${row("Service", b.service)}${row("When", formatWhen(b))}${row("Mode", MODE_LABEL[b.mode])}</table>`;
 }
 
 export async function notifyNewBooking(b: Booking) {
@@ -19,7 +19,7 @@ export async function notifyNewBooking(b: Booking) {
   const adminHtml = wrapEmail(`New booking: ${b.name}`, `
     <table style="font-size:14px">${row("Name", b.name)}${row("Phone", b.phone)}${row("Email", b.email || "-")}
     ${row("Service", b.service)}${row("When", formatWhen(b))}${row("Mode", MODE_LABEL[b.mode])}
-    ${row("Birth", [b.dob, b.tob, b.pob].filter(Boolean).join(" · ") || "-")}${row("Notes", b.notes || "-")}${row("Status", b.status)}</table>
+    ${row("Birth", [b.dob, b.tob, b.pob].filter(Boolean).join(" · ") || "-")}${row("For", `${b.forWhom} · ${b.language} · ${b.firstTime ? "first consultation" : "returning client"}`)}${row("Notes", b.notes || "-")}${row("Status", b.status)}</table>
     <p><a href="${SITE.url}/admin/appointments">Open in admin panel</a></p>`);
   await sendMail({ to: adminTo, subject: `[ALFA booking] ${b.name} - ${formatWhen(b)}`, html: adminHtml, replyTo: b.email || undefined });
 
@@ -34,7 +34,8 @@ export async function notifyNewBooking(b: Booking) {
          <p>${confirmed ? "Your consultation with Manjul Malhotra is confirmed." : "Thank you. We have received your request and Manjul ji's team will confirm it shortly."}</p>
          ${summary(b)}
          ${confirmed && b.mode === "video" ? `<p><a href="${roomUrl(b)}" style="background:#8E6A22;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none">Join video room</a></p>` : ""}
-         <p><a href="${manageUrl(b)}">View or cancel your booking</a></p>`
+         <p style="background:#FAF5EA;border:1px dashed #8E6A22;border-radius:10px;padding:12px 16px;font-size:15px">Your Track ID: <b style="font-size:18px;letter-spacing:1px">${esc(b.id)}</b><br/><span style="font-size:12px;color:#777">Use it with your mobile number at <a href="${trackUrl()}">${esc(trackUrl())}</a> to check your status any time.</span></p>
+         <p><a href="${manageUrl(b)}">View, reschedule or cancel your booking</a></p>`
       ),
     });
   }
@@ -127,6 +128,30 @@ export async function cancelByClient(id: string, token: string) {
     to: s.notifyEmail || adminEmail(),
     subject: `[ALFA booking] Cancelled by client: ${b.name}`,
     html: wrapEmail("Client cancelled a booking", summary(b) + `<p>${esc(b.name)} · ${esc(b.phone)}</p>`),
+  });
+  return { ok: true as const, booking: b };
+}
+
+export async function rescheduleByClient(id: string, token: string, date: unknown, time: unknown) {
+  const b = await getBooking(id);
+  if (!b || b.token !== token) return { ok: false as const, error: "Booking not found", code: 404 };
+  if (b.status !== "Pending" && b.status !== "Confirmed") return { ok: false as const, error: "This booking can no longer be rescheduled", code: 400 };
+  if (new Date(b.startsAt).getTime() - Date.now() < 3 * 3600 * 1000) return { ok: false as const, error: "Changes are possible up to 3 hours before the session. Please call us.", code: 400 };
+  if (!isDate(date) || !isTime(time)) return { ok: false as const, error: "Invalid date or time", code: 400 };
+  if (date === b.date && time === b.time) return { ok: true as const, booking: b };
+  const s = await getSettings();
+  if (!timesForDate(date, s, await store.claimed()).includes(time)) return { ok: false as const, error: "That time is not available. Please pick another.", code: 409 };
+  if (!(await store.claim(`${date}T${time}`, b.id))) return { ok: false as const, error: "That time was just taken. Please pick another.", code: 409 };
+  const prev = formatWhen(b);
+  await store.release(`${b.date}T${b.time}`);
+  b.date = date; b.time = time; b.startsAt = toStartsAt(date, time);
+  b.status = "Pending"; // the team re-confirms the new time
+  b.updatedAt = new Date().toISOString();
+  await store.put("bookings", id, b);
+  await sendMail({
+    to: s.notifyEmail || adminEmail(),
+    subject: `[ALFA booking] Rescheduled by client: ${b.name}`,
+    html: wrapEmail("Client rescheduled a booking", `<p>Moved from ${esc(prev)}.</p>` + summary(b) + `<p>${esc(b.name)} · ${esc(b.phone)}</p><p><a href="${SITE.url}/admin/appointments">Open admin panel</a></p>`),
   });
   return { ok: true as const, booking: b };
 }

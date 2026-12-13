@@ -1,3 +1,4 @@
+import InteractiveFx from "@/components/ui/InteractiveFx";
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import Header from "@/components/layout/Header";
@@ -73,10 +74,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('alfa-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}" }} />
-      </head>
+    <html lang="en">
       <body
         className={`${cormorant.variable} ${dmSans.variable} antialiased`}
       >
@@ -87,6 +85,7 @@ export default function RootLayout({
           )}
           <Tracking />
           <SchemaMarkup />
+          <InteractiveFx />
           <Header />
           <main className="pt-24 pb-[60px] md:pb-0 min-h-screen">
             {children}

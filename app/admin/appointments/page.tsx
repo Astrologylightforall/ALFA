@@ -7,7 +7,7 @@ import { api, fmtWhen, STATUS_STYLE } from "@/components/admin/api";
 
 type B = {
   id: string; name: string; phone: string; email: string; service: string; mode: string; date: string; time: string; status: string;
-  dob: string; tob: string; pob: string; notes: string; adminNotes: string; meetingLink: string; source: string; createdAt: string;
+  language?: string; forWhom?: string; firstTime?: boolean; reminder?: boolean; dob: string; tob: string; pob: string; notes: string; adminNotes: string; meetingLink: string; source: string; createdAt: string;
   attribution: Record<string, string>;
 };
 const FILTERS = ["upcoming", "today", "Pending", "Confirmed", "Completed", "Cancelled", "No-show", "all"];
@@ -124,16 +124,16 @@ function Detail({ b, onClose, onChanged, onDeleted }: { b: B; onClose: () => voi
         </div>
 
         <dl className="mt-6 space-y-2 text-sm">
-          {([["When", fmtWhen(b.date, b.time) + " IST"], ["Service", b.service], ["Mode", b.mode], ["Phone", b.phone], ["Email", b.email || "-"], ["Birth", [b.dob, b.tob, b.pob].filter(Boolean).join(" · ") || "-"], ["Client notes", b.notes || "-"], ["Source", [b.source, b.attribution?.utm_source, b.attribution?.gclid ? "Google Ads" : ""].filter(Boolean).join(" · ") || "-"]] as [string, string][]).map(([k, v]) => (
+          {([["When", fmtWhen(b.date, b.time) + " IST"], ["Service", b.service], ["Mode", b.mode], ["Phone", b.phone], ["Email", b.email || "-"], ["Birth", [b.dob, b.tob, b.pob].filter(Boolean).join(" · ") || "-"], ["For", `${b.forWhom || "-"} · ${b.language || "-"} · ${b.firstTime === false ? "returning client" : "first consultation"}${b.reminder ? " · wants reminder" : ""}`], ["Client notes", b.notes || "-"], ["Source", [b.source, b.attribution?.utm_source, b.attribution?.gclid ? "Google Ads" : ""].filter(Boolean).join(" · ") || "-"]] as [string, string][]).map(([k, v]) => (
             <div key={k} className="flex gap-3"><dt className="w-24 shrink-0 text-cream/50">{k}</dt><dd className="min-w-0 break-words text-cream">{v}</dd></div>
           ))}
         </dl>
 
         <div className="mt-6 flex flex-wrap gap-2">
-          {b.status !== "Confirmed" && b.status !== "Completed" && <button disabled={busy} onClick={() => patch({ status: "Confirmed" }, "Confirmed. Client emailed if an address was given.")} className={`${act} !border-emerald-500/50 text-emerald-300`}>Confirm</button>}
+          {b.status !== "Confirmed" && b.status !== "Completed" && <button disabled={busy} onClick={() => patch({ status: "Confirmed" }, "Confirmed. Client emailed if an address was given.")} className={`${act} !border-emerald-500/50 text-emerald-700`}>Confirm</button>}
           {b.status === "Confirmed" && <button disabled={busy} onClick={() => patch({ status: "Completed" })} className={act}>Mark completed</button>}
           {b.status === "Confirmed" && <button disabled={busy} onClick={() => patch({ status: "No-show" })} className={act}>No-show</button>}
-          {b.status !== "Cancelled" && <button disabled={busy} onClick={() => confirm("Cancel this booking? The client is emailed.") && patch({ status: "Cancelled" })} className={`${act} !border-red-500/50 text-red-300`}>Cancel</button>}
+          {b.status !== "Cancelled" && <button disabled={busy} onClick={() => confirm("Cancel this booking? The client is emailed.") && patch({ status: "Cancelled" })} className={`${act} !border-red-500/50 text-red-600`}>Cancel</button>}
           {b.status === "Cancelled" && <button disabled={busy} onClick={() => patch({ status: "Pending" })} className={act}>Reopen</button>}
         </div>
 
@@ -148,7 +148,7 @@ function Detail({ b, onClose, onChanged, onDeleted }: { b: B; onClose: () => voi
           <button disabled={busy} onClick={() => patch({ adminNotes: notes, meetingLink: link })} className="btn btn-gold !min-h-[44px] w-full">Save notes and link</button>
           {msg && <p role="status" className="text-sm text-cream/80">{msg}</p>}
         </div>
-        <button onClick={remove} className="mt-6 flex items-center gap-2 text-xs text-red-300"><Trash2 size={14} /> Delete booking</button>
+        <button onClick={remove} className="mt-6 flex items-center gap-2 text-xs text-red-600"><Trash2 size={14} /> Delete booking</button>
       </aside>
     </div>
   );

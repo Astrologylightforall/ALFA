@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getBooking, publicView } from "@/lib/booking";
-import { cancelByClient } from "@/lib/booking-actions";
+import { cancelByClient, rescheduleByClient } from "@/lib/booking-actions";
 import { clientIp, limited } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
@@ -18,6 +18,11 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   if (limited(`manage:${clientIp(req)}`, 60)) return NextResponse.json({ ok: false }, { status: 429 });
   const body = await req.json().catch(() => ({}));
+  if (body.action === "reschedule") {
+    const r = await rescheduleByClient(String(body.id || ""), String(body.t || ""), body.date, body.time);
+    if (!r.ok) return NextResponse.json({ ok: false, error: r.error }, { status: r.code });
+    return NextResponse.json({ ok: true, booking: publicView(r.booking) });
+  }
   if (body.action !== "cancel") return NextResponse.json({ ok: false, error: "Unknown action" }, { status: 400 });
   const r = await cancelByClient(String(body.id || ""), String(body.t || ""));
   if (!r.ok) return NextResponse.json({ ok: false, error: r.error }, { status: r.code });

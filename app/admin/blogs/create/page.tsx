@@ -76,7 +76,7 @@ export default function CreateBlogPost() {
       <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
         
         {/* Core Metadata Frame */}
-        <div className="bg-surface/60 backdrop-blur-md border border-white/10 rounded-2xl p-6 lg:p-8 shadow-xl space-y-6 group">
+        <div className="bg-surface backdrop-blur-md border border-border-accent rounded-2xl p-6 lg:p-8 shadow-xl space-y-6 group">
            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                  <label className="text-[10px] uppercase tracking-widest text-gold-primary font-bold ml-1">Article Title</label>
@@ -88,7 +88,7 @@ export default function CreateBlogPost() {
                    onChange={handleChange}
                    onBlur={generateSlug}
                    placeholder="e.g. The Power of Jupiter Transit"
-                   className="w-full bg-[#111617]/80 backdrop-blur-md border border-white/10 rounded-xl px-4 py-3 text-white placeholder-cream/20 focus:outline-none focus:border-gold-primary/60 transition-all shadow-inner text-sm"
+                   className="w-full bg-surface backdrop-blur-md border border-border-accent rounded-xl px-4 py-3 text-white placeholder-cream/20 focus:outline-none focus:border-gold-primary/60 transition-all shadow-inner text-sm"
                  />
               </div>
 
@@ -101,7 +101,7 @@ export default function CreateBlogPost() {
                    value={formData.slug}
                    onChange={handleChange}
                    placeholder="the-power-of-jupiter"
-                   className="w-full bg-[#111617]/80 backdrop-blur-md border border-white/10 rounded-xl px-4 py-3 text-white placeholder-cream/20 focus:outline-none focus:border-gold-primary/60 transition-all font-mono text-sm shadow-inner"
+                   className="w-full bg-surface backdrop-blur-md border border-border-accent rounded-xl px-4 py-3 text-white placeholder-cream/20 focus:outline-none focus:border-gold-primary/60 transition-all font-mono text-sm shadow-inner"
                  />
               </div>
 
@@ -113,7 +113,7 @@ export default function CreateBlogPost() {
                    name="date"
                    value={formData.date}
                    onChange={handleChange}
-                   className="w-full bg-[#111617]/80 backdrop-blur-md border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-primary/60 transition-all text-sm shadow-inner [color-scheme:dark]"
+                   className="w-full bg-surface backdrop-blur-md border border-border-accent rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-primary/60 transition-all text-sm shadow-inner [color-scheme:dark]"
                  />
               </div>
 
@@ -123,7 +123,7 @@ export default function CreateBlogPost() {
                    name="published" 
                    value={formData.published.toString()}
                    onChange={handleChange}
-                   className="w-full bg-[#111617]/80 backdrop-blur-md border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-primary/60 transition-all text-sm shadow-inner appearance-none"
+                   className="w-full bg-surface backdrop-blur-md border border-border-accent rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-primary/60 transition-all text-sm shadow-inner appearance-none"
                  >
                     <option value="true">Published (Live)</option>
                     <option value="false">Draft (Hidden)</option>
@@ -131,7 +131,7 @@ export default function CreateBlogPost() {
               </div>
            </div>
 
-           <div className="space-y-2 border-t border-white/5 pt-6 mt-6">
+           <div className="space-y-2 border-t border-border-accent pt-6 mt-6">
                <label className="text-[10px] uppercase tracking-widest text-gold-primary font-bold ml-1 flex items-center gap-2">
                  <ImageIcon size={14} /> Featured Image Path
                </label>
@@ -141,13 +141,13 @@ export default function CreateBlogPost() {
                  value={formData.image}
                  onChange={handleChange}
                  placeholder="/images/blog1.jpg"
-                 className="w-full bg-[#111617]/80 backdrop-blur-md border border-white/10 rounded-xl px-4 py-3 text-white placeholder-cream/20 focus:outline-none focus:border-gold-primary/60 transition-all shadow-inner text-sm font-mono"
+                 className="w-full bg-surface backdrop-blur-md border border-border-accent rounded-xl px-4 py-3 text-white placeholder-cream/20 focus:outline-none focus:border-gold-primary/60 transition-all shadow-inner text-sm font-mono"
                />
            </div>
         </div>
 
         {/* Content Editor Block */}
-        <div className="bg-surface/60 backdrop-blur-md border border-white/10 rounded-2xl p-6 lg:p-8 shadow-xl flex flex-col min-h-[500px]">
+        <div className="bg-surface backdrop-blur-md border border-border-accent rounded-2xl p-6 lg:p-8 shadow-xl flex flex-col min-h-[500px]">
            <label className="text-[10px] uppercase tracking-widest text-gold-primary font-bold mb-4 flex items-center gap-2">
              <Sparkles size={14} /> Markdown Content Editor
            </label>
@@ -158,7 +158,7 @@ export default function CreateBlogPost() {
              value={formData.content}
              onChange={handleChange}
              placeholder="## Introduction...\n\nWrite your astrological insights here using Markdown syntax."
-             className="w-full flex-1 bg-[#111617]/80 backdrop-blur-xl border border-white/10 rounded-xl p-5 text-cream/90 placeholder-cream/20 focus:outline-none focus:border-gold-primary/60 transition-all font-mono text-sm leading-relaxed shadow-[inset_0_5px_30px_rgba(0,0,0,0.5)] resize-y min-h-[400px]"
+             className="w-full flex-1 bg-surface backdrop-blur-xl border border-border-accent rounded-xl p-5 text-cream/90 placeholder-cream/20 focus:outline-none focus:border-gold-primary/60 transition-all font-mono text-sm leading-relaxed shadow-[inset_0_5px_30px_rgba(0,0,0,0.5)] resize-y min-h-[400px]"
            />
         </div>
 

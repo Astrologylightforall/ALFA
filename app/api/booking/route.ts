@@ -20,7 +20,8 @@ export async function POST(req: Request) {
   try {
     const r = await createBooking(body);
     if (!r.ok) return NextResponse.json({ ok: false, error: r.error, field: r.field }, { status: r.error.includes("booked") || r.error.includes("available") ? 409 : 400 });
-    await notifyNewBooking(r.booking);
+    // The booking is already saved; a mail problem must never turn it into an error for the client.
+    await notifyNewBooking(r.booking).catch((e) => console.error("notify failed", e instanceof Error ? e.message : "unknown"));
     const b = r.booking;
     return NextResponse.json({ ok: true, id: b.id, token: b.token, status: b.status, date: b.date, time: b.time });
   } catch (e) {

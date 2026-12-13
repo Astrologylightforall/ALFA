@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
-import { store, storageMode, storageDurable, SCHEMA_VERSION } from "@/lib/store";
+import { store, storageMode, storageDurable, redisUrlOnly, SCHEMA_VERSION } from "@/lib/store";
+import { emailConfigured, mailProvider } from "@/lib/notify";
 import { DEFAULT_SETTINGS } from "@/lib/booking";
 
 export const runtime = "nodejs";
@@ -19,7 +20,7 @@ export async function GET(req: Request) {
       });
     }
     const [latencyMs, counts, meta] = await Promise.all([store.ping(), store.counts(), store.get<{ schema: number; initialisedAt: string }>("meta", "schema")]);
-    return NextResponse.json({ ok: true, mode: storageMode, durable: storageDurable, latencyMs, counts, schema: meta?.schema ?? null, initialisedAt: meta?.initialisedAt ?? null, currentSchema: SCHEMA_VERSION });
+    return NextResponse.json({ ok: true, mode: storageMode, durable: storageDurable, latencyMs, counts, schema: meta?.schema ?? null, initialisedAt: meta?.initialisedAt ?? null, currentSchema: SCHEMA_VERSION, redisUrlOnly, email: emailConfigured, mailProvider });
   } catch (e) {
     return NextResponse.json({ ok: false, error: `Database connection failed: ${e instanceof Error ? e.message : "unknown"}` }, { status: 502 });
   }

@@ -3,12 +3,26 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LayoutDashboard, CalendarDays, Users, Star, FileText, Settings, LogOut, Menu, X, Bell } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [badges, setBadges] = useState<Record<string, number>>({});
+
+  // Counts of bookings waiting for confirmation and new leads, refreshed every minute.
+  useEffect(() => {
+    if (pathname === "/admin/login") return;
+    const load = () =>
+      fetch("/api/admin/stats", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => d?.ok && setBadges({ "/admin/appointments": d.pending, "/admin/leads": d.newLeads }))
+        .catch(() => {});
+    load();
+    const t = setInterval(load, 60000);
+    return () => clearInterval(t);
+  }, [pathname]);
 
   const handleLogout = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -64,6 +78,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 font-medium text-sm ${isActive ? "bg-gold-primary text-black shadow-lg shadow-gold-primary/20" : "text-cream/60 hover:bg-white/5 hover:text-white"}`}
               >
                 {item.icon} {item.label}
+                {badges[item.href] > 0 && <span aria-label={`${badges[item.href]} new`} className="ml-auto rounded-full bg-red-500 px-2 py-0.5 text-[11px] font-bold text-white">{badges[item.href]}</span>}
               </Link>
             );
           })}

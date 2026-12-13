@@ -9,8 +9,15 @@ import path from "path";
  *  - No Redis configured: JSON files in ./.data (local development). On Vercel the disk is temporary, so this
  *    is reported as "not durable" and the admin dashboard warns about it.
  */
-const URL_ = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
-const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+// The Vercel integration can prefix the variable names (for example STORAGE_KV_REST_API_URL), so look for any matching pair.
+function findEnv(suffixes: string[]) {
+  for (const k of Object.keys(process.env)) if (suffixes.some((s) => k === s || k.endsWith(`_${s}`)) && process.env[k]) return process.env[k];
+  return undefined;
+}
+const URL_ = process.env.UPSTASH_REDIS_REST_URL || findEnv(["KV_REST_API_URL", "UPSTASH_REDIS_REST_URL"]);
+const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || findEnv(["KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN"]);
+/** Only a TCP Redis URL was provided (REDIS_URL): it cannot be used from serverless functions here. */
+export const redisUrlOnly = !(URL_ && TOKEN) && !!process.env.REDIS_URL;
 
 export const storageMode: "redis" | "file" = URL_ && TOKEN ? "redis" : "file";
 export const storageDurable = storageMode === "redis" || !process.env.VERCEL;

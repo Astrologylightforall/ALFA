@@ -31,8 +31,9 @@ export async function sendMailResult(opts: { to: string; subject: string; html: 
       const j = (await r.json().catch(() => ({}))) as { message?: string };
       return { ok: false, error: `Resend ${r.status}: ${j.message || "rejected"}` };
     }
-    const user = process.env.EMAIL_USER || process.env.GMAIL_USER;
-    const pass = process.env.EMAIL_PASS || process.env.GMAIL_APP_PASSWORD;
+    // Google shows app passwords as "abcd efgh ijkl mnop"; the spaces must not be sent.
+    const user = (process.env.EMAIL_USER || process.env.GMAIL_USER || "").trim();
+    const pass = (process.env.EMAIL_PASS || process.env.GMAIL_APP_PASSWORD || "").replace(/\s+/g, "");
     if (!user || !pass) return { ok: false, error: "Email is not configured (set RESEND_API_KEY, or EMAIL_USER and EMAIL_PASS)." };
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST || "smtp.gmail.com",
@@ -43,7 +44,10 @@ export async function sendMailResult(opts: { to: string; subject: string; html: 
     await transporter.sendMail({ from: `"ALFA" <${user}>`, to: opts.to, subject: opts.subject, html: opts.html, replyTo: opts.replyTo });
     return { ok: true };
   } catch (e) {
-    const error = e instanceof Error ? e.message : "unknown";
+    let error = e instanceof Error ? e.message : "unknown";
+    if (/Invalid login|535|Username and Password not accepted|BadCredentials/i.test(error)) {
+      error += " | Gmail rejected the login. EMAIL_PASS must be a 16-character Google App Password (not the normal Gmail password), created for the same account as EMAIL_USER, which needs 2-Step Verification turned on.";
+    }
     console.error("sendMail failed", error);
     return { ok: false, error };
   }

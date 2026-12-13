@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api } from "@/components/admin/api";
+import DatabaseCard from "@/components/admin/DatabaseCard";
 
 type S = { slotMinutes: number; opens: string; closes: string; closedWeekdays: number[]; leadHours: number; advanceDays: number; blockedDates: string[]; modes: string[]; autoConfirm: boolean; meetingLink: string; notifyEmail: string };
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -50,6 +51,8 @@ export default function SettingsPage() {
         <div><label className={label}>Default video link (optional). Empty uses the built-in private room.</label><input className="field" value={s.meetingLink} onChange={(e) => up("meetingLink", e.target.value)} placeholder="https://meet.google.com/..." /></div>
         <div><label className={label}>Send booking alerts to (optional, default is the site email)</label><input type="email" className="field" value={s.notifyEmail} onChange={(e) => up("notifyEmail", e.target.value)} /></div>
       </section>
+
+      <DatabaseCard />
 
       <div className="flex items-center gap-4"><button className="btn btn-gold">Save settings</button>{msg && <p role="status" className="text-sm text-cream/80">{msg}</p>}</div>
       <p className="text-xs text-cream/50">Admin sign-in is Google only. The allowed account is set in the hosting environment (ADMIN_EMAIL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SESSION_SECRET).</p>

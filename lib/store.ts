@@ -51,6 +51,10 @@ function writeFile(col: string, data: Record<string, string>) {
   fs.renameSync(`${f}.tmp`, f);
 }
 
+/** Every collection the site uses. Redis hashes are created on first write; this list drives status, backup and setup. */
+export const COLLECTIONS = ["bookings", "leads", "reviews", "settings", "slots", "meta"] as const;
+export const SCHEMA_VERSION = 1;
+
 export const store = {
   async list<T>(col: string): Promise<T[]> {
     let raw: string[];
@@ -122,5 +126,38 @@ export const store = {
       return s;
     }
     return new Set(Object.keys(readFile("slots")));
+  },
+
+  /** Round-trip test: write, read and delete a probe value. Returns milliseconds or throws. */
+  async ping(): Promise<number> {
+    const t = Date.now();
+    await store.put("meta", "_ping", { t });
+    const back = await store.get<{ t: number }>("meta", "_ping");
+    if (!back || back.t !== t) throw new Error("read-back mismatch");
+    await store.del("meta", "_ping");
+    return Date.now() - t;
+  },
+
+  async counts(): Promise<Record<string, number>> {
+    const out: Record<string, number> = {};
+    for (const c of COLLECTIONS) {
+      if (storageMode === "redis") out[c] = Number(await redis(["HLEN", PREFIX + c]));
+      else out[c] = Object.keys(readFile(c)).length;
+    }
+    return out;
+  },
+
+  /** Full copy of every collection (for backups). */
+  async dump(): Promise<Record<string, Record<string, unknown>>> {
+    const out: Record<string, Record<string, unknown>> = {};
+    for (const c of COLLECTIONS) {
+      const raw: Record<string, string> = {};
+      if (storageMode === "redis") {
+        const flat = ((await redis(["HGETALL", PREFIX + c])) as string[] | null) || [];
+        for (let i = 0; i + 1 < flat.length; i += 2) raw[flat[i]] = flat[i + 1];
+      } else Object.assign(raw, readFile(c));
+      out[c] = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, JSON.parse(v)]));
+    }
+    return out;
   },
 };
